@@ -1,6 +1,6 @@
 {
   "page": "3_consent_scenario.html",
-  "duration_s": 36.0,
+  "duration_s": 36,
   "arrows": [
     {
       "id": "c1",
@@ -9,12 +9,12 @@
       "width": 2.4,
       "dashed": false,
       "draw": {
-        "start": 0.0,
+        "start": 0,
         "end": 1.44,
         "fade": 0.072,
         "dim": {
           "at": 1.656,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -25,7 +25,7 @@
       },
       "label": [
         {
-          "show": 0.0,
+          "show": 0,
           "hide": 1.6596,
           "fade": 0.072
         }
@@ -43,7 +43,7 @@
         "fade": 0.072,
         "dim": {
           "at": 5.256,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -72,7 +72,7 @@
         "fade": 0.072,
         "dim": {
           "at": 8.856,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -101,7 +101,7 @@
         "fade": 0.072,
         "dim": {
           "at": 12.456,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -130,7 +130,7 @@
         "fade": 0.072,
         "dim": {
           "at": 16.056,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -150,16 +150,16 @@
     {
       "id": "c6a",
       "flow": "laa-teal",
-      "d": "M 661.73 456.90 L 451.83 127.74",
+      "d": "M 661.73 456.9 L 489.33 154.63",
       "width": 2.4,
       "dashed": false,
       "draw": {
-        "start": 18.0,
+        "start": 18,
         "end": 19.44,
         "fade": 0.072,
         "dim": {
           "at": 19.656,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -181,7 +181,7 @@
         "fade": 0.072,
         "dim": {
           "at": 21.456,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -210,7 +210,7 @@
         "fade": 0.072,
         "dim": {
           "at": 23.256,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -232,7 +232,7 @@
         "fade": 0.072,
         "dim": {
           "at": 25.056,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -261,7 +261,7 @@
         "fade": 0.072,
         "dim": {
           "at": 26.856,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -278,12 +278,12 @@
       "width": 2.4,
       "dashed": false,
       "draw": {
-        "start": 27.0,
+        "start": 27,
         "end": 28.44,
         "fade": 0.072,
         "dim": {
           "at": 28.656,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -294,7 +294,7 @@
       },
       "label": [
         {
-          "show": 27.0,
+          "show": 27,
           "hide": 28.6596,
           "fade": 0.072
         }
@@ -312,7 +312,7 @@
         "fade": 0.072,
         "dim": {
           "at": 30.456,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -341,7 +341,7 @@
         "fade": 0.072,
         "dim": {
           "at": 34.056,
-          "to": 0.2
+          "to": 0
         }
       },
       "dot": {
@@ -364,18 +364,18 @@
       "color": "var(--dgm-fiu-stroke)",
       "windows": [
         {
-          "on": 0.0,
+          "on": 0,
           "off": 3.6,
           "ramp": 0.54
         },
         {
           "on": 14.4,
-          "off": 18.0,
+          "off": 18,
           "ramp": 0.54
         },
         {
           "on": 28.8,
-          "off": 36.0,
+          "off": 36,
           "ramp": 0.54
         }
       ],
@@ -396,7 +396,7 @@
       "color": "var(--dgm-aa-core-stroke)",
       "windows": [
         {
-          "on": 18.0,
+          "on": 18,
           "off": 21.6,
           "ramp": 0.54
         }
@@ -451,7 +451,7 @@
       "color": "var(--dgm-fip-stroke)",
       "windows": [
         {
-          "on": 27.0,
+          "on": 27,
           "off": 28.8,
           "ramp": 0.54
         }
@@ -465,7 +465,7 @@
       "text": "① FIU requests consent — /Consent",
       "windows": [
         {
-          "show": 0.0,
+          "show": 0,
           "hide": 3.6,
           "fade": 0.108
         }
@@ -510,7 +510,7 @@
       "windows": [
         {
           "show": 14.4,
-          "hide": 18.0,
+          "hide": 18,
           "fade": 0.108
         }
       ]
@@ -520,7 +520,7 @@
       "text": "⑥ AA-3 sends /Consent/Notification to FIP-1 via AA-1’s gateway",
       "windows": [
         {
-          "show": 18.0,
+          "show": 18,
           "hide": 21.6,
           "fade": 0.108
         }
@@ -565,7 +565,7 @@
       "windows": [
         {
           "show": 32.4,
-          "hide": 36.0,
+          "hide": 36,
           "fade": 0.108
         }
       ]

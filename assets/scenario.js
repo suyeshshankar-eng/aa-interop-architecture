@@ -26,7 +26,7 @@
   var startedAt = 0;
 
   function animatedEls() {
-    return document.querySelectorAll('.arrow, .dot, .edge-label, .caption, .hl-node');
+    return document.querySelectorAll('.arrow, .arrow-head, .dot, .edge-label, .caption, .hl-node');
   }
 
   function durationMs() {

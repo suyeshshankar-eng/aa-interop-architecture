@@ -33,6 +33,8 @@ python3 -m http.server 8000
 | `scenarios/*.json` | **The arrow workflow** — editable timeline data per animated page |
 | `templates/*.html` | Static shells (background SVG, highlight nodes, labels) with placeholders |
 | `tools/scenario.py` | `extract` / `build`: regenerates pages 1–4 from scenarios + templates |
+| `tools/serve.py` | Local dev server: static files + save/rebuild API for the editor |
+| `editor.html` | **Drag-and-drop arrow editor** — reroute arrows visually, save back to JSON |
 
 ## How the animation works
 
@@ -41,8 +43,16 @@ entirely by CSS. Every moving part has a generated `@keyframes` block whose
 percentage stops mark its window on that clock:
 
 - **Arrows** "draw in" via the stroke-dash trick: `stroke-dasharray`/`-offset`
-  start at the path length (`--len`) and animate to 0. On pages 3–4 arrows
-  then dim to opacity 0.2 so completed steps recede.
+  start at the path length (`--len`) and animate to 0. On pages 3–4 a
+  completed arrow then fades out entirely (`draw.dim.to: 0`) so each step
+  reads on its own — set `to` above 0 if you'd rather it linger.
+- **Arrowheads** are generated `<path class="arrow-head">` elements, not
+  `marker-end`. A marker is painted at the path's end from the very first
+  frame, so the head hangs at the destination while its line is still
+  travelling toward it. As their own elements they fade in exactly when the
+  line lands, and leave with it. Position and angle are derived from the
+  path's last segment at build time; size is `HEAD_LEN`/`HEAD_HALF` in
+  `scenario.py`.
 - **Dots** ride the same path via `offset-path` + `offset-distance: 0→100%`.
 - **Node highlights** are duplicate node groups (`#foreground-nodes`) that
   scale up ~1.1× with a colored `drop-shadow` glow during their step.
@@ -80,19 +90,42 @@ nodes or edge labels need a small markup block copied inside
 `templates/<page>.html` (`#foreground-nodes` / `#edge-labels`) with a
 matching id in the JSON.
 
+### Drag-and-drop editor (easiest way to reroute)
+
+```sh
+python3 tools/serve.py                     # NOT `python3 -m http.server`
+open http://127.0.0.1:8000/editor.html
+```
+
+A plain static server can't write files, so the editor needs `serve.py`; open
+it any other way and it shows a setup screen instead of a canvas.
+
+Pick a page, click an arrow, then drag any handle. Endpoints snap to node
+edges (hold **Shift** to place freely, or untick *Snap to nodes*), and
+elbows square up against the previous point automatically. Double-click a
+line to insert a waypoint; **＋ Waypoint** / **− Remove point** do the same
+from the panel. **⇄ Reverse direction** flips the arrow, and the flow
+dropdown recolors it. ⌘Z undoes. **Save & Rebuild** writes
+`scenarios/<page>.json` and regenerates the page in one step — the server
+validates the payload first and rolls back if the rebuild fails. **Copy
+JSON** is the fallback if you'd rather paste it in by hand.
+
+The editor is geometry only — timing is shown read-only in the panel; change
+those numbers in the JSON.
+
 **Arrow direction** is point order in `d`: the arrow draws from the first
 point toward the last, the arrowhead sits on the last point, and the dot
 travels the same way. Reverse an arrow by swapping its points. Multi-hop
 routing is just more points — e.g. the orange redirect on page 1 goes
-`M 395 572.62 L 395 483.79 L 608.89 470.34` (FIU up to AA-4 GW, then across
-to AA-3 GW). `--len` is recomputed for you.
+`M 395 572.62 L 395 483.79 L 608.89 470.34` (FIU up to AA-GW-4, then across
+to AA-GW-3). `--len` is recomputed for you.
 
 `tools/scenario.py extract <page>` goes the other way (page → JSON+template);
 the extract→build round trip is timeline-identical on all four pages.
 
 ### Node labels & static markup
 
-Box labels (`FIU 4`, `FIP-1`, `AA-3 GW`, …) live in `templates/<page>.html`,
+Box labels (`FIU 4`, `FIP-1`, `AA-GW-3`, …) live in `templates/<page>.html`,
 usually twice — once in `#background` and once in the `#foreground-nodes`
 highlight copy. Change both, then rebuild.
 

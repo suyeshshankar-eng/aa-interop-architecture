@@ -1,6 +1,6 @@
 {
   "page": "1_Priya_finds_her_customerAA.html",
-  "duration_s": 8.0,
+  "duration_s": 8,
   "arrows": [
     {
       "id": "a1",
@@ -9,7 +9,7 @@
       "width": 2.4,
       "dashed": false,
       "draw": {
-        "start": 0.0,
+        "start": 0,
         "end": 0.64,
         "fade": 0.024
       },
@@ -23,7 +23,7 @@
     {
       "id": "a2",
       "flow": "request",
-      "d": "M 340.65 572.62 L 335.84 483.79",
+      "d": "M 340.65 572.62 L 340.65 483.79",
       "width": 2.4,
       "dashed": false,
       "draw": {
@@ -48,7 +48,7 @@
     {
       "id": "a3",
       "flow": "discovery",
-      "d": "M 403.68 443.45 L 608.89 443.45",
+      "d": "M 403.68 469.84 L 608.89 464.15",
       "width": 2.4,
       "dashed": false,
       "draw": {
@@ -66,7 +66,7 @@
     {
       "id": "a4",
       "flow": "consent",
-      "d": "M 365.84 483.79 L 370.65 572.62",
+      "d": "M 365.84 483.79 L 365.84 572.62",
       "width": 2.4,
       "dashed": true,
       "draw": {
@@ -91,7 +91,7 @@
     {
       "id": "a5",
       "flow": "consent",
-      "d": "M 395.00 572.62 L 395.00 483.79 L 608.89 470.34",
+      "d": "M 395 572.62 L 395 483.79 L 608.89 479.67",
       "width": 2.4,
       "dashed": false,
       "draw": {
@@ -112,7 +112,7 @@
       "color": "var(--dgm-ink)",
       "windows": [
         {
-          "on": 0.0,
+          "on": 0,
           "off": 1.6,
           "ramp": 0.16
         }
@@ -122,13 +122,13 @@
       "color": "var(--dgm-fiu-stroke)",
       "windows": [
         {
-          "on": 0.0,
+          "on": 0,
           "off": 3.2,
           "ramp": 0.16
         },
         {
           "on": 4.8,
-          "off": 8.0,
+          "off": 8,
           "ramp": 0.16
         }
       ]
@@ -163,7 +163,7 @@
         },
         {
           "on": 6.4,
-          "off": 8.0,
+          "off": 8,
           "ramp": 0.16
         }
       ]
@@ -178,7 +178,7 @@
         },
         {
           "on": 6.4,
-          "off": 8.0,
+          "off": 8,
           "ramp": 0.16
         }
       ]
@@ -190,7 +190,7 @@
       "text": "① Priya connects to FIU and queries L-AA for her account",
       "windows": [
         {
-          "show": 0.0,
+          "show": 0,
           "hide": 3.2,
           "fade": 0.16
         }
@@ -202,7 +202,7 @@
       "windows": [
         {
           "show": 3.2,
-          "hide": 8.0,
+          "hide": 8,
           "fade": 0.16
         }
       ]

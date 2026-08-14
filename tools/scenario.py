@@ -10,7 +10,7 @@ so this tool splits each page into:
 
   templates/<page>.html   — static shell: chrome, background SVG, highlight
                             node copies, edge-label markup. Placeholders:
-                            {{GEN_ANIM_CSS}} {{GEN_MARKERS}} {{GEN_ARROWS}}
+                            {{GEN_ANIM_CSS}} {{GEN_ARROWS}}
                             {{GEN_CAPTIONS}} {{DURATION_MS}}
   scenarios/<page>.json   — THE WORKFLOW: ordered arrows (path, flow color,
                             dash), their draw/dot windows in SECONDS, label
@@ -168,17 +168,30 @@ def dot_window(stops, dur):
 # --------------------------------------------------------------------------
 PATH_RE = re.compile(
     r'<path id="([\w-]+)" class="arrow([^"]*)" d="([^"]+)" stroke="(#[0-9a-fA-F]+)" '
-    r'stroke-width="([\d.]+)" fill="none" marker-end="url\(#head-[\w-]+\)" style="--len:([\d.]+);"\s*/>')
+    r'stroke-width="([\d.]+)" fill="none"(?: marker-end="url\(#head-[\w-]+\)")?'
+    r' style="--len:([\d.]+);"\s*/>')
 CIRCLE_RE = re.compile(r'<circle\b[^>]*class="dot"[^>]*/>')
 
 def parse_circle(tag):
     attr = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
     dpath = re.search(r"offset-path: path\(\x27([^\x27]+)\x27\)", attr["style"]).group(1)
     return attr["r"], attr["fill"], attr["id"][4:], dpath  # id is "dot-<aid>"
-MARKER_RE = re.compile(
-    r'<marker id="head-([\w-]+)" viewBox="0 0 10 10" refX="8" refY="5" '
-    r'markerWidth="([\d.]+)" markerHeight="([\d.]+)" orient="auto-start-reverse">'
-    r'<path d="M0,0 L10,5 L0,10 z" fill="(#[0-9a-fA-F]+)"/></marker>')
+AHEAD_RE = re.compile(r'<path id="ahead-[\w-]+" class="arrow-head"[^>]*/>')
+
+# Arrowheads are drawn as their own elements rather than SVG marker-end, so
+# each can fade in exactly when its line finishes drawing. A marker would be
+# painted at the path's end from the first frame, leaving a triangle floating
+# at the destination while the line is still travelling toward it.
+HEAD_LEN = 9.0     # user units, tip to base
+HEAD_HALF = 3.6    # half-width at the base
+
+def head_geometry(d):
+    """End point of a path and the heading (deg) of its final segment."""
+    nums = [float(n) for n in re.findall(r"-?\d*\.?\d+", d)]
+    pts = list(zip(nums[0::2], nums[1::2]))
+    ex, ey = pts[-1]
+    px, py = pts[-2] if len(pts) > 1 else pts[-1]
+    return ex, ey, math.degrees(math.atan2(ey - py, ex - px))
 CAPTION_RE = re.compile(
     r'<div (?:id="(cap-[\w-]+)" class="caption"|class="caption" id="(cap-[\w-]+)")>(.*?)</div>', re.S)
 
@@ -256,11 +269,11 @@ def extract(page):
                 anim_owner[m.group(1)] = ident
 
     arrows_m = re.search(r'<g id="foreground-arrows">\s*(.*?)\s*</g>', html, re.S)
-    markers = {mid: dict(w=w, h=h, fill=f) for mid, w, h, f in MARKER_RE.findall(html)}
     paths = {p[0]: p for p in PATH_RE.findall(arrows_m.group(1))}
     dots = {c[2]: c for c in (parse_circle(t) for t in CIRCLE_RE.findall(arrows_m.group(1)))}
-    order = re.findall(r'<path id="([\w-]+)"', arrows_m.group(1))
-    leftover = re.sub(PATH_RE, "", re.sub(CIRCLE_RE, "", arrows_m.group(1))).strip()
+    order = [i for i in re.findall(r'<path id="([\w-]+)"', arrows_m.group(1))
+             if not i.startswith("ahead-")]
+    leftover = AHEAD_RE.sub("", re.sub(PATH_RE, "", re.sub(CIRCLE_RE, "", arrows_m.group(1)))).strip()
     assert not leftover, f"{page}: unrecognized markup in foreground-arrows: {leftover[:200]}"
 
     arrows = []
@@ -270,11 +283,6 @@ def extract(page):
             "id": aid, "flow": flow_of(stroke), "d": d, "width": float(width),
             "dashed": "arrow-dash" in cls,
         }
-        mk = markers[aid]
-        if mk["fill"] != stroke:
-            entry["head_flow"] = flow_of(mk["fill"])
-        if (mk["w"], mk["h"]) != ("7", "7"):
-            entry["head_size"] = [float(mk["w"]), float(mk["h"])]
         s, e, fade, dim = draw_window(frames[f"draw-{aid}"], dur)
         entry["draw"] = {"start": s, "end": e, "fade": fade}
         if dim:
@@ -315,7 +323,7 @@ def extract(page):
     # sanity: every animated rule must be accounted for
     known = set()
     for a in arrows:
-        known |= {a["id"], "dot-" + a["id"], "label-" + a["id"],
+        known |= {a["id"], "dot-" + a["id"], "label-" + a["id"], "ahead-" + a["id"],
                   a.get("label_id", "label-" + a["id"])}
     known |= set(glows) | {c["id"] for c in captions}
     for ident, bodies in rules.items():
@@ -327,9 +335,6 @@ def extract(page):
 
     # ---- template ----
     tpl = html.replace(style_block, style_head + "\n{{GEN_ANIM_CSS}}\n</style>")
-    first_marker = MARKER_RE.search(tpl)
-    tpl = MARKER_RE.sub("", tpl)
-    tpl = tpl[:first_marker.start()] + "{{GEN_MARKERS}}" + tpl[first_marker.start():]
     tpl = re.sub(r'(<g id="foreground-arrows">)\s*.*?\s*(</g>)',
                  r"\1{{GEN_ARROWS}}\2", tpl, flags=re.S)
     first_cap = CAPTION_RE.search(tpl)
@@ -377,23 +382,23 @@ def build(page):
     tpl = (ROOT / "templates" / f"{stem}.html").read_text()
     dur = data["duration_s"]
     anim = ANIM.format(d=dur)
-    css, markers, arrows_svg = [], [], []
+    css, arrows_svg = [], []
 
     for a in data["arrows"]:
         aid, d = a["id"], a["d"]
         stroke = hex_of(a["flow"])
         length = path_length(d)
         head = hex_of(a.get("head_flow", a["flow"]))
-        hw, hh = a.get("head_size", [7, 7])
-        markers.append(
-            f'<marker id="head-{aid}" viewBox="0 0 10 10" refX="8" refY="5" '
-            f'markerWidth="{hw:g}" markerHeight="{hh:g}" orient="auto-start-reverse">'
-            f'<path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker>')
         cls = "arrow arrow-dash" if a["dashed"] else "arrow"
         arrows_svg.append(
             f'<path id="{aid}" class="{cls}" d="{d}" stroke="{stroke}" '
-            f'stroke-width="{a["width"]:g}" fill="none" marker-end="url(#head-{aid})" '
+            f'stroke-width="{a["width"]:g}" fill="none" '
             f'style="--len:{length};"/>')
+        hx, hy, ang = head_geometry(d)
+        arrows_svg.append(
+            f'<path id="ahead-{aid}" class="arrow-head" '
+            f'd="M {-HEAD_LEN:g} {-HEAD_HALF:g} L 0 0 L {-HEAD_LEN:g} {HEAD_HALF:g} z" '
+            f'fill="{head}" transform="translate({hx:.2f} {hy:.2f}) rotate({ang:.2f})"/>')
         s, e, fade = a["draw"]["start"], a["draw"]["end"], a["draw"]["fade"]
         dim = a["draw"].get("dim")
         tail = (f"  {pct(dim['at'], dur)} {{ stroke-dashoffset: 0; opacity: 1; }}\n"
@@ -411,6 +416,18 @@ def build(page):
             + tail)
         if a["dashed"]:
             css.append(f"#{aid} {{ stroke-dasharray: 8 5; }}")
+        # head appears only once its line has landed, and leaves with it
+        htail = (f"  {pct(dim['at'], dur)} {{ opacity: 1; }}\n"
+                 f"  {pct(dim['at'], dur, bump=0.010)} {{ opacity: {dim['to']}; }}\n"
+                 f"  100% {{ opacity: {dim['to']}; }}\n}}") if dim else \
+                "  100% { opacity: 1; }\n}"
+        css.append(
+            f"#ahead-{aid} {{ opacity: 0; animation-name: ahead-{aid}; {anim} }}\n"
+            f"@keyframes ahead-{aid} {{\n"
+            f"  0% {{ opacity: 0; }}\n"
+            f"  {pct(e, dur)} {{ opacity: 0; }}\n"
+            f"  {pct(min(e + max(fade, 0.04), dur), dur)} {{ opacity: 1; }}\n"
+            + htail)
         if "dot" in a:
             dot = a["dot"]
             dfill = hex_of(dot.get("flow", a["flow"]))
@@ -465,7 +482,6 @@ def build(page):
                    + kf_opacity(c["id"], c["windows"], dur))
 
     out = (tpl.replace("{{GEN_ANIM_CSS}}", "\n".join(css))
-              .replace("{{GEN_MARKERS}}", "".join(markers))
               .replace("{{GEN_ARROWS}}", "".join(arrows_svg))
               .replace("{{GEN_CAPTIONS}}", "".join(caps_html))
               .replace("{{DURATION_MS}}", str(int(dur * 1000))))

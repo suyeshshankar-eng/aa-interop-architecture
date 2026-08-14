@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arrow Editor — AA Interop Diagrams</title>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/diagram-colors.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+               background: var(--page-bg); color: var(--text-primary); }
+  body { display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+           border-bottom: 1px solid var(--border); background: var(--sidebar-bg); flex: 0 0 auto; }
+  header h1 { font-size: 13px; font-weight: 700; margin: 0 8px 0 0; white-space: nowrap; }
+  select, button { font-family: inherit; font-size: 12.5px; border-radius: 6px; cursor: pointer; }
+  select { padding: 6px 8px; border: 1px solid var(--border); background: var(--page-bg); color: var(--text-primary); }
+  button { padding: 6px 12px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-weight: 600; }
+  button:hover:not(:disabled) { background: var(--accent); color: var(--page-bg); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--accent); color: var(--page-bg); }
+  button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .spacer { flex: 1 1 auto; }
+  .status { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .status.err { color: #c0392b; font-weight: 600; }
+  .status.ok { color: #1e7e34; font-weight: 600; }
+  .dirty-dot { color: #c07c00; font-weight: 700; }
+  label.check { font-size: 12px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  main { flex: 1 1 auto; display: flex; min-height: 0; }
+  aside { flex: 0 0 250px; overflow-y: auto; border-right: 1px solid var(--border);
+          background: var(--sidebar-bg); padding: 10px; }
+  aside.right { border-right: none; border-left: 1px solid var(--border); flex-basis: 290px; }
+  .panel-label { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+                 color: var(--text-secondary); margin: 4px 0 8px; }
+
+  .arrow-row { display: flex; align-items: center; gap: 8px; padding: 6px 7px; border-radius: 6px;
+               cursor: pointer; border: 1px solid transparent; font-size: 12px; }
+  .arrow-row:hover { background: var(--border); }
+  .arrow-row.sel { background: var(--accent-bg); border-color: var(--accent); }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; flex: 0 0 auto; }
+  .arrow-row code { font-weight: 700; }
+  .arrow-row .t { margin-left: auto; color: var(--text-secondary); font-size: 11px; }
+
+  #canvasWrap { flex: 1 1 auto; overflow: auto; padding: 16px; min-width: 0;
+                background: var(--card-bg, #fff); }
+  svg#stage { width: 100%; height: auto; display: block; touch-action: none; }
+
+  /* editor-only chrome drawn over the diagram */
+  #handles circle { cursor: grab; }
+  #handles circle.ctrl { cursor: crosshair; }
+  .ed-arrow { cursor: pointer; }
+  .ed-arrow.sel { filter: drop-shadow(0 0 4px var(--accent)); }
+  .hit { stroke: transparent; stroke-width: 14; fill: none; cursor: pointer; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 3px; }
+  .field select, .field input { width: 100%; padding: 5px 7px; font-size: 12px; border-radius: 5px;
+                                border: 1px solid var(--border); background: var(--page-bg); color: var(--text-primary); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .btn-row button { flex: 1 1 auto; padding: 6px 8px; }
+  pre.d { font-size: 10.5px; line-height: 1.5; background: var(--page-bg); border: 1px solid var(--border);
+          border-radius: 6px; padding: 8px; white-space: pre-wrap; word-break: break-all; margin: 0; }
+  .hint { font-size: 11px; color: var(--text-secondary); line-height: 1.55; }
+  .empty { font-size: 12px; color: var(--text-secondary); padding: 8px 4px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Arrow Editor</h1>
+  <select id="pageSel"></select>
+  <label class="check"><input type="checkbox" id="snapChk" checked> Snap to nodes</label>
+  <button id="undoBtn" disabled>↶ Undo</button>
+  <span class="spacer"></span>
+  <span class="status" id="status">loading…</span>
+  <button id="copyBtn">Copy JSON</button>
+  <button id="saveBtn" class="primary" disabled>Save &amp; Rebuild</button>
+</header>
+
+<main>
+  <aside>
+    <p class="panel-label">Arrows</p>
+    <div id="arrowList"></div>
+  </aside>
+
+  <div id="canvasWrap">
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <aside class="right">
+    <p class="panel-label">Selected arrow</p>
+    <div id="inspector"><p class="empty">Click an arrow on the canvas or in the list.</p></div>
+  </aside>
+</main>
+
+<script>
+/* ===========================================================================
+   Arrow endpoint editor.
+
+   Reads scenarios/<stem>.json (the workflow) and templates/<stem>.html (for
+   the node backdrop), draws the arrows with a draggable handle on every path
+   point, and POSTs the edited JSON back to tools/serve.py, which rewrites the
+   file and rebuilds the page.
+
+   Geometry only: this edits each arrow's `d` (plus flow/dashed/direction).
+   Timing stays in the JSON — the panel shows it read-only for reference.
+   =========================================================================== */
+
+var FLOW_HEX = {};                 // filled from /api/flows (source: scenario.py)
+var PAGES = [];
+var stage = document.getElementById('stage');
+var statusEl = document.getElementById('status');
+
+var S = {                          // editor state
+  stem: null, data: null, nodes: [], viewBox: null,
+  sel: null,                       // selected arrow id
+  selPt: null,                     // [segIdx, ptIdx] of selected handle
+  dirty: false, undo: []
+};
+
+/* ---------- path model: keep command types so curves survive editing ------ */
+var ARGC = { M: 2, L: 2, Q: 4, C: 6, Z: 0 };
+
+function parsePath(d) {
+  var toks = d.match(/[MLQCZz]|-?\d*\.?\d+/g) || [];
+  var segs = [], i = 0, cmd = null;
+  while (i < toks.length) {
+    if (/[MLQCZz]/.test(toks[i])) { cmd = toks[i].toUpperCase(); i++; }
+    var n = ARGC[cmd];
+    if (n === 0) { segs.push({ cmd: cmd, pts: [] }); continue; }
+    var pts = [];
+    for (var k = 0; k < n; k += 2) {
+      pts.push([parseFloat(toks[i + k]), parseFloat(toks[i + k + 1])]);
+    }
+    segs.push({ cmd: cmd, pts: pts });
+    i += n;
+  }
+  return segs;
+}
+
+function serializePath(segs) {
+  return segs.map(function (s) {
+    if (!s.pts.length) return s.cmd;
+    return s.cmd + ' ' + s.pts.map(function (p) {
+      return round(p[0]) + ' ' + round(p[1]);
+    }).join(' ');
+  }).join(' ');
+}
+
+function round(n) { return Math.round(n * 100) / 100; }
+
+/* Anchor points are the ones an arrow actually passes through (the last point
+   of each segment); Q/C control points are the earlier ones. */
+function isAnchor(seg, ptIdx) { return ptIdx === seg.pts.length - 1; }
+
+/* ---------- loading ------------------------------------------------------- */
+function setStatus(msg, cls) {
+  statusEl.textContent = msg;
+  statusEl.className = 'status' + (cls ? ' ' + cls : '');
+}
+
+function showSetupHelp() {
+  setStatus('editor server not running', 'err');
+  document.getElementById('copyBtn').disabled = true;
+  document.getElementById('saveBtn').disabled = true;
+  document.getElementById('pageSel').disabled = true;
+  document.getElementById('canvasWrap').innerHTML =
+    '<div style="max-width:620px;margin:8vh auto;font-size:13px;line-height:1.65">' +
+    '<h2 style="font-size:16px;margin:0 0 10px">Start the editor server</h2>' +
+    '<p style="margin:0 0 12px;color:var(--text-secondary)">This page saves your arrow edits back to ' +
+    '<code>scenarios/*.json</code>, which a plain static file server cannot do. ' +
+    'It needs <code>tools/serve.py</code> — a browser tab opened from <code>file://</code> ' +
+    'or from <code>python3 -m http.server</code> will land on this screen.</p>' +
+    '<pre style="background:var(--sidebar-bg);border:1px solid var(--border);border-radius:8px;' +
+    'padding:12px;overflow-x:auto;margin:0 0 12px">cd ' + '~/scratch-projects/aa-interop-architecture\n' +
+    'python3 tools/serve.py</pre>' +
+    '<p style="margin:0;color:var(--text-secondary)">Then open ' +
+    '<a href="http://127.0.0.1:8000/editor.html">http://127.0.0.1:8000/editor.html</a>. ' +
+    'Pass a port as an argument if 8000 is busy.</p></div>';
+}
+
+async function boot() {
+  try {
+    var fRes = await fetch('/api/flows');
+    var pRes = await fetch('/api/pages');
+    if (!fRes.ok || !pRes.ok) throw new Error('api unavailable');
+    FLOW_HEX = await fRes.json();
+    PAGES = await pRes.json();
+  } catch (e) {
+    showSetupHelp();
+    return;
+  }
+  var sel = document.getElementById('pageSel');
+  PAGES.forEach(function (p) {
+    var o = document.createElement('option');
+    o.value = p.replace(/\.html$/, '');
+    o.textContent = p.replace(/\.html$/, '').replace(/_/g, ' ');
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', function () { guardedLoad(sel.value); });
+  await loadPage(PAGES[0].replace(/\.html$/, ''));
+}
+
+function guardedLoad(stem) {
+  if (S.dirty && !confirm('Discard unsaved arrow changes?')) {
+    document.getElementById('pageSel').value = S.stem;
+    return;
+  }
+  loadPage(stem);
+}
+
+async function loadPage(stem) {
+  setStatus('loading ' + stem + '…');
+  var bust = '?t=' + Date.now();
+  var data = await (await fetch('scenarios/' + stem + '.json' + bust)).json();
+  var tpl = await (await fetch('templates/' + stem + '.html' + bust)).text();
+
+  var doc = new DOMParser().parseFromString(tpl, 'text/html');
+  var srcSvg = doc.querySelector('svg');
+  S.stem = stem;
+  S.data = data;
+  S.viewBox = srcSvg.getAttribute('viewBox');
+  S.sel = null; S.selPt = null; S.dirty = false; S.undo = [];
+
+  var bg = doc.querySelector('#background');
+  S.nodes = [].slice.call(bg.querySelectorAll('rect')).map(function (r) {
+    return { x: +r.getAttribute('x'), y: +r.getAttribute('y'),
+             w: +r.getAttribute('width'), h: +r.getAttribute('height') };
+  });
+
+  stage.setAttribute('viewBox', S.viewBox);
+  stage.innerHTML =
+    '<defs>' + markerDefs() + '</defs>' +
+    '<g id="background">' + bg.innerHTML + '</g>' +
+    '<g id="foreground-arrows"></g>' +
+    '<g id="handles"></g>';
+
+  render();
+  markClean();
+  setStatus('loaded ' + data.arrows.length + ' arrows · ' + data.duration_s + 's clock');
+}
+
+function markerDefs() {
+  return Object.keys(FLOW_HEX).map(function (f) {
+    return '<marker id="ed-head-' + f + '" viewBox="0 0 10 10" refX="8" refY="5" ' +
+           'markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+           '<path d="M0,0 L10,5 L0,10 z" fill="' + FLOW_HEX[f] + '"/></marker>';
+  }).join('');
+}
+
+/* ---------- rendering ----------------------------------------------------- */
+function render() {
+  var g = stage.querySelector('#foreground-arrows');
+  var h = stage.querySelector('#handles');
+  g.innerHTML = S.data.arrows.map(function (a) {
+    var hex = FLOW_HEX[a.flow] || '#888';
+    var dash = a.dashed ? ' stroke-dasharray="8 5"' : '';
+    var cls = 'ed-arrow' + (a.id === S.sel ? ' sel' : '');
+    return '<path class="hit" data-id="' + a.id + '" d="' + a.d + '"/>' +
+           '<path class="' + cls + '" data-id="' + a.id + '" d="' + a.d + '" stroke="' + hex +
+           '" stroke-width="' + (a.width || 2.4) + '" fill="none"' + dash +
+           ' marker-end="url(#ed-head-' + a.flow + ')"/>';
+  }).join('');
+
+  h.innerHTML = '';
+  var a = current();
+  if (a) {
+    var segs = parsePath(a.d);
+    segs.forEach(function (seg, si) {
+      seg.pts.forEach(function (p, pi) {
+        var anchor = isAnchor(seg, pi);
+        var on = S.selPt && S.selPt[0] === si && S.selPt[1] === pi;
+        h.innerHTML +=
+          '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (anchor ? 5.5 : 4) + '"' +
+          ' class="' + (anchor ? '' : 'ctrl') + '"' +
+          ' fill="' + (on ? 'var(--accent)' : (anchor ? '#fff' : '#ffd')) + '"' +
+          ' stroke="var(--accent)" stroke-width="2"' +
+          ' data-seg="' + si + '" data-pt="' + pi + '"/>';
+      });
+    });
+  }
+  renderList();
+  renderInspector();
+}
+
+function renderList() {
+  var box = document.getElementById('arrowList');
+  box.innerHTML = S.data.arrows.map(function (a) {
+    return '<div class="arrow-row' + (a.id === S.sel ? ' sel' : '') + '" data-id="' + a.id + '">' +
+           '<span class="swatch" style="background:' + (FLOW_HEX[a.flow] || '#888') + '"></span>' +
+           '<code>' + a.id + '</code>' +
+           '<span class="t">' + a.draw.start + '–' + a.draw.end + 's</span></div>';
+  }).join('');
+}
+
+function fmtWindows(list, k1, k2) {
+  return list.map(function (w) {
+    return w[k1] + '→' + (w[k2] === null ? 'end' : w[k2]) + 's';
+  }).join(', ');
+}
+
+function renderInspector() {
+  var box = document.getElementById('inspector');
+  var a = current();
+  if (!a) { box.innerHTML = '<p class="empty">Click an arrow on the canvas or in the list.</p>'; return; }
+  var segs = parsePath(a.d);
+  var anchors = segs.reduce(function (n, s) { return n + (s.pts.length ? 1 : 0); }, 0);
+  var canDelete = S.selPt !== null && isAnchor(segs[S.selPt[0]], S.selPt[1]) &&
+                  S.selPt[0] > 0 && S.selPt[0] < segs.length - 1;
+  box.innerHTML =
+    '<div class="field"><label>id</label><input value="' + a.id + '" readonly></div>' +
+    '<div class="field"><label>flow (color)</label><select id="flowSel">' +
+      Object.keys(FLOW_HEX).map(function (f) {
+        return '<option value="' + f + '"' + (f === a.flow ? ' selected' : '') + '>' + f + '</option>';
+      }).join('') + '</select></div>' +
+    '<div class="field"><label class="check"><input type="checkbox" id="dashChk"' +
+      (a.dashed ? ' checked' : '') + '> dashed</label></div>' +
+    '<div class="btn-row">' +
+      '<button id="revBtn">⇄ Reverse direction</button>' +
+      '<button id="addBtn">＋ Waypoint</button>' +
+      '<button id="delBtn"' + (canDelete ? '' : ' disabled') + '>− Remove point</button>' +
+    '</div>' +
+    '<p class="hint">Drag a handle to move it. Double-click the line to insert a waypoint there. ' +
+      'Hold <b>Shift</b> while dragging to ignore snapping. ' + anchors + ' points.</p>' +
+    '<p class="panel-label" style="margin-top:14px">Timing (edit in JSON)</p>' +
+    '<p class="hint">draw ' + a.draw.start + '→' + a.draw.end + 's' +
+      (a.draw.dim ? ' · dim at ' + a.draw.dim.at + 's' : '') +
+      (a.dot ? '<br>dot ' + a.dot.start + '→' + a.dot.end + 's' : '') +
+      (a.label ? '<br>label ' + fmtWindows(a.label, 'show', 'hide') : '') + '</p>' +
+    '<p class="panel-label" style="margin-top:14px">Path</p>' +
+    '<pre class="d">' + a.d + '</pre>';
+
+  document.getElementById('flowSel').addEventListener('change', function (e) {
+    pushUndo(); a.flow = e.target.value; markDirty(); render();
+  });
+  document.getElementById('dashChk').addEventListener('change', function (e) {
+    pushUndo(); a.dashed = e.target.checked; markDirty(); render();
+  });
+  document.getElementById('revBtn').addEventListener('click', reverseArrow);
+  document.getElementById('addBtn').addEventListener('click', function () { addWaypoint(null); });
+  document.getElementById('delBtn').addEventListener('click', removePoint);
+}
+
+function current() {
+  return S.data ? S.data.arrows.filter(function (a) { return a.id === S.sel; })[0] : null;
+}
+
+/* ---------- editing ------------------------------------------------------- */
+function pushUndo() {
+  S.undo.push(JSON.stringify(S.data.arrows));
+  if (S.undo.length > 50) S.undo.shift();
+  document.getElementById('undoBtn').disabled = false;
+}
+
+function undo() {
+  if (!S.undo.length) return;
+  S.data.arrows = JSON.parse(S.undo.pop());
+  document.getElementById('undoBtn').disabled = !S.undo.length;
+  markDirty(); render();
+}
+
+function markDirty() {
+  S.dirty = true;
+  document.getElementById('saveBtn').disabled = false;
+  setStatus('unsaved changes', 'dirty-dot');
+}
+
+function markClean() {
+  S.dirty = false;
+  document.getElementById('saveBtn').disabled = true;
+}
+
+function reverseArrow() {
+  var a = current(); if (!a) return;
+  pushUndo();
+  var segs = parsePath(a.d);
+  var pts = [];                                   // flatten anchors + controls
+  segs.forEach(function (s) { s.pts.forEach(function (p) { pts.push(p); }); });
+  pts.reverse();
+  var out = [{ cmd: 'M', pts: [pts[0]] }];        // rebuild, preserving arity
+  var i = 1;
+  for (var s = segs.length - 1; s >= 1; s--) {
+    var n = segs[s].pts.length;
+    out.push({ cmd: segs[s].cmd, pts: pts.slice(i, i + n) });
+    i += n;
+  }
+  a.d = serializePath(out);
+  markDirty(); render();
+}
+
+/* Insert a waypoint: at `at` (SVG coords) if given, else at the midpoint of
+   the longest straight segment. */
+function addWaypoint(at) {
+  var a = current(); if (!a) return;
+  pushUndo();
+  var segs = parsePath(a.d);
+  var idx = 1, pt = at;
+  if (at) {
+    idx = nearestSegmentIndex(segs, at);
+  } else {
+    var best = -1;
+    for (var i = 1; i < segs.length; i++) {
+      var p0 = segs[i - 1].pts[segs[i - 1].pts.length - 1], p1 = segs[i].pts[segs[i].pts.length - 1];
+      var len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+      if (len > best) { best = len; idx = i; }
+    }
+    var a0 = segs[idx - 1].pts[segs[idx - 1].pts.length - 1];
+    var a1 = segs[idx].pts[segs[idx].pts.length - 1];
+    pt = [(a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2];
+  }
+  segs.splice(idx, 0, { cmd: 'L', pts: [[round(pt[0]), round(pt[1])]] });
+  a.d = serializePath(segs);
+  S.selPt = [idx, 0];
+  markDirty(); render();
+}
+
+function nearestSegmentIndex(segs, p) {
+  var best = 1, bestD = Infinity;
+  for (var i = 1; i < segs.length; i++) {
+    var p0 = segs[i - 1].pts[segs[i - 1].pts.length - 1];
+    var p1 = segs[i].pts[segs[i].pts.length - 1];
+    var d = distToSegment(p, p0, p1);
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  return best;
+}
+
+function distToSegment(p, a, b) {
+  var dx = b[0] - a[0], dy = b[1] - a[1];
+  var L2 = dx * dx + dy * dy;
+  var t = L2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)) : 0;
+  return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+}
+
+function removePoint() {
+  var a = current(); if (!a || S.selPt === null) return;
+  var segs = parsePath(a.d);
+  if (S.selPt[0] === 0 || S.selPt[0] >= segs.length) return;   // keep start
+  if (segs.length <= 2) return;                                // keep a line
+  pushUndo();
+  segs.splice(S.selPt[0], 1);
+  a.d = serializePath(segs);
+  S.selPt = null;
+  markDirty(); render();
+}
+
+/* ---------- snapping ------------------------------------------------------ */
+function snap(x, y, prev) {
+  if (!document.getElementById('snapChk').checked) return [x, y];
+  var TOL = 9;
+  var best = null, bestD = TOL;
+  S.nodes.forEach(function (r) {
+    var p = nearestOnRect(x, y, r);
+    var d = Math.hypot(p[0] - x, p[1] - y);
+    if (d < bestD) { bestD = d; best = p; }
+  });
+  var out = best || [x, y];
+  if (prev) {                       // keep elbows square against the previous point
+    if (Math.abs(out[0] - prev[0]) < 4) out = [prev[0], out[1]];
+    if (Math.abs(out[1] - prev[1]) < 4) out = [out[0], prev[1]];
+  }
+  return out;
+}
+
+function nearestOnRect(x, y, r) {
+  var x2 = r.x + r.w, y2 = r.y + r.h;
+  var inside = x >= r.x && x <= x2 && y >= r.y && y <= y2;
+  if (!inside) return [Math.min(Math.max(x, r.x), x2), Math.min(Math.max(y, r.y), y2)];
+  var dl = x - r.x, dr = x2 - x, dt = y - r.y, db = y2 - y;
+  var m = Math.min(dl, dr, dt, db);
+  if (m === dl) return [r.x, y];
+  if (m === dr) return [x2, y];
+  if (m === dt) return [x, r.y];
+  return [x, y2];
+}
+
+/* ---------- pointer interaction ------------------------------------------ */
+function toSvg(evt) {
+  var pt = stage.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  var p = pt.matrixTransform(stage.getScreenCTM().inverse());
+  return [p.x, p.y];
+}
+
+var drag = null;
+
+stage.addEventListener('pointerdown', function (e) {
+  var t = e.target;
+  if (t.tagName === 'circle' && t.hasAttribute('data-seg')) {
+    var si = +t.getAttribute('data-seg'), pi = +t.getAttribute('data-pt');
+    S.selPt = [si, pi];
+    pushUndo();
+    drag = { si: si, pi: pi, moved: false };
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    render();
+    e.preventDefault();
+    return;
+  }
+  var id = t.getAttribute && t.getAttribute('data-id');
+  if (id) { S.sel = id; S.selPt = null; render(); }
+});
+
+stage.addEventListener('pointermove', function (e) {
+  if (!drag) return;
+  var a = current(); if (!a) return;
+  var segs = parsePath(a.d);
+  var p = toSvg(e);
+  var prevAnchor = drag.si > 0 ? segs[drag.si - 1].pts[segs[drag.si - 1].pts.length - 1] : null;
+  var xy = e.shiftKey ? p : snap(p[0], p[1], prevAnchor);
+  segs[drag.si].pts[drag.pi] = [round(xy[0]), round(xy[1])];
+  a.d = serializePath(segs);
+  drag.moved = true;
+  markDirty();
+  render();
+});
+
+stage.addEventListener('pointerup', function (e) {
+  if (drag) {
+    if (!drag.moved) S.undo.pop();     // a click, not a drag — nothing to undo
+    drag = null;
+    try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+});
+
+stage.addEventListener('dblclick', function (e) {
+  var id = e.target.getAttribute && e.target.getAttribute('data-id');
+  if (!id) return;
+  S.sel = id;
+  addWaypoint(toSvg(e));
+});
+
+document.getElementById('arrowList').addEventListener('click', function (e) {
+  var row = e.target.closest('.arrow-row');
+  if (row) { S.sel = row.getAttribute('data-id'); S.selPt = null; render(); }
+});
+
+document.getElementById('undoBtn').addEventListener('click', undo);
+document.addEventListener('keydown', function (e) {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); undo(); }
+});
+
+/* ---------- save ---------------------------------------------------------- */
+document.getElementById('saveBtn').addEventListener('click', async function () {
+  var btn = this;
+  btn.disabled = true;
+  setStatus('saving…');
+  try {
+    var res = await fetch('/api/scenario/' + S.stem, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(S.data, null, 2)
+    });
+    var out = await res.json();
+    if (out.ok) { markClean(); setStatus(out.message, 'ok'); }
+    else { btn.disabled = false; setStatus(out.error, 'err'); }
+  } catch (err) {
+    btn.disabled = false;
+    setStatus('save failed: ' + err.message, 'err');
+  }
+});
+
+document.getElementById('copyBtn').addEventListener('click', function () {
+  if (!S.data) return;
+  navigator.clipboard.writeText(JSON.stringify(S.data, null, 2))
+    .then(function () { setStatus('JSON copied — paste over scenarios/' + S.stem + '.json', 'ok'); })
+    .catch(function (e) { setStatus('copy failed: ' + e.message, 'err'); });
+});
+
+window.addEventListener('beforeunload', function (e) {
+  if (S.dirty) { e.preventDefault(); e.returnValue = ''; }
+});
+
+boot();
+</script>
+</body>
+</html>

@@ -45,8 +45,8 @@ svg { width: 100%; height: auto; display: block; }
 .dotline { width: 20px; height: 0; border-top: 3px solid; display: inline-block; }
 
 /* Animations stay paused until the Play button adds body.playing */
-.arrow, .dot, .edge-label, .caption, .hl-node { animation-play-state: paused; }
-body.playing .arrow, body.playing .dot, body.playing .edge-label, body.playing .caption, body.playing .hl-node {
+.arrow, .arrow-head, .dot, .edge-label, .caption, .hl-node { animation-play-state: paused; }
+body.playing .arrow, body.playing .arrow-head, body.playing .dot, body.playing .edge-label, body.playing .caption, body.playing .hl-node {
   animation-play-state: running;
 }
 

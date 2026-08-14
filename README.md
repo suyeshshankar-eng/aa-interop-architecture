@@ -29,6 +29,7 @@ python3 -m http.server 8000
 | `assets/theme.css` | Shell + mesh page design tokens (light + dark) |
 | `assets/scenario.css` | Shared chrome (layout, header, play button, captions, legend) for the four animated pages |
 | `assets/diagram-colors.css` | **Scenario diagram palette** — node & flow colors as CSS variables |
+| `assets/scenario.js` | Playback controls (Animate / Pause / Stop) shared by pages 1–4 |
 | `scenarios/*.json` | **The arrow workflow** — editable timeline data per animated page |
 | `templates/*.html` | Static shells (background SVG, highlight nodes, labels) with placeholders |
 | `tools/scenario.py` | `extract` / `build`: regenerates pages 1–4 from scenarios + templates |
@@ -46,8 +47,16 @@ percentage stops mark its window on that clock:
 - **Node highlights** are duplicate node groups (`#foreground-nodes`) that
   scale up ~1.1× with a colored `drop-shadow` glow during their step.
 - **Captions & edge labels** are stacked elements fading in/out on cue.
-- Everything sits at `animation-play-state: paused` until the Animate button
-  restarts the animations and adds `body.playing` (see `playOnce()`).
+- Everything sits at `animation-play-state: paused` until `body.playing` is
+  set. That single class is the whole transport, driven by
+  `assets/scenario.js`:
+  - **Animate** — rewind to zero and run
+  - **Pause** — freeze in place (toggles to Resume); useful for inspecting
+    one moment while reviewing a sequence
+  - **Stop** — halt and rewind to the empty starting frame
+
+  The clock length reaches the script as `<body data-duration-ms="…">`,
+  stamped by the builder from `duration_s` in the scenario JSON.
 
 ## Changing the arrow workflow (feedback loop)
 

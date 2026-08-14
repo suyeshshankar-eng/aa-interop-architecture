@@ -37,17 +37,17 @@ ALL_PAGES = ["index.html", "0_aa_full_mesh_17_nodes.html"] + PAGES
 # Browsers happily serve a stale assets/*.css after an edit, which looks exactly
 # like "my change didn't work". Stamping each link with a hash of the file's
 # contents makes the URL change whenever the file does.
-CSS_LINK_RE = re.compile(r'href="(assets/[\w.-]+\.css)(?:\?v=[^"]*)?"')
+ASSET_LINK_RE = re.compile(r'\b(href|src)="(assets/[\w.-]+\.(?:css|js))(?:\?v=[^"]*)?"')
 
 def stamp_assets(text):
     def repl(m):
-        p = ROOT / m.group(1)
+        p = ROOT / m.group(2)
         h = hashlib.md5(p.read_bytes()).hexdigest()[:8] if p.exists() else "0"
-        return f'href="{m.group(1)}?v={h}"'
-    return CSS_LINK_RE.sub(repl, text)
+        return f'{m.group(1)}="{m.group(2)}?v={h}"'
+    return ASSET_LINK_RE.sub(repl, text)
 
 def unstamp_assets(text):
-    return CSS_LINK_RE.sub(r'href="\1"', text)
+    return ASSET_LINK_RE.sub(r'\1="\2"', text)
 
 # Original hexes are keys understood by assets/diagram-colors.css, which
 # remaps them to CSS variables — JSON stores the readable role names.
@@ -335,7 +335,7 @@ def extract(page):
     first_cap = CAPTION_RE.search(tpl)
     tpl = CAPTION_RE.sub("", tpl)
     tpl = tpl[:first_cap.start()] + "{{GEN_CAPTIONS}}" + tpl[first_cap.start():]
-    tpl = re.sub(r"\}, \d+\);", "}, {{DURATION_MS}});", tpl)
+    tpl = re.sub(r'(<body[^>]*\bdata-duration-ms=")\d+(")', r"\g<1>{{DURATION_MS}}\g<2>", tpl)
     tpl = unstamp_assets(tpl)  # templates stay version-free; build stamps them
 
     (ROOT / "scenarios").mkdir(exist_ok=True)

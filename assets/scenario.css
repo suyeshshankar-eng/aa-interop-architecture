@@ -50,11 +50,18 @@ body.playing .arrow, body.playing .dot, body.playing .edge-label, body.playing .
   animation-play-state: running;
 }
 
-button#playBtn {
+/* Playback controls: Animate / Pause / Stop (wired up in scenario.js) */
+.controls { display: flex; align-items: center; gap: 8px; }
+.controls button {
   border: 1px solid var(--btn-bg); background: var(--btn-bg); color: var(--btn-text);
   font-size: 13px; font-weight: 600;
   padding: 7px 16px; border-radius: 6px; cursor: pointer; font-family: inherit; white-space: nowrap;
 }
-button#playBtn:hover { background: var(--btn-bg-hover); }
-button#playBtn:active { transform: translateY(1px); }
-button#playBtn:disabled { opacity: 0.6; cursor: default; }
+.controls button:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); }
+.controls button:active { transform: translateY(1px); }
+.controls button:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+/* Pause/Stop are outlined so Animate stays the primary action */
+.controls button.secondary { background: transparent; color: var(--btn-bg); }
+.controls button.secondary:hover:not(:disabled) { background: var(--btn-bg); color: var(--btn-text); }
+.controls button.secondary:disabled:hover { background: transparent; color: var(--btn-bg); }

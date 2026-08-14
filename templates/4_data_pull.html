@@ -13,14 +13,18 @@
 {{GEN_ANIM_CSS}}
 </style>
 </head>
-<body>
+<body data-duration-ms="{{DURATION_MS}}">
 <div class="wrap">
   <div class="header">
     <div>
       <h1>The Data Pull — full request, notification &amp; fetch round trip through AA-3</h1>
       <div class="subtitle">FIU sends /FI/Request to AA-3, which fans it out via AA-1, AA-2 &amp; AA-17 to their FIPs; each FIP notifies back the same way and AA-3 relays to the FIU; then the FIU fetches the actual data from each branch in turn, each returning a 200 OK data packet. Press Animate to play through one full round.</div>
     </div>
-    <button id="playBtn" onclick="playOnce()">▶ Animate</button>
+    <div class="controls">
+      <button id="playBtn" type="button">▶ Animate</button>
+      <button id="pauseBtn" type="button" class="secondary" disabled>⏸ Pause</button>
+      <button id="stopBtn" type="button" class="secondary" disabled>⏹ Stop</button>
+    </div>
   </div>
   <div class="canvas">
     <svg viewBox="-16.08 -50.00 964.08 823.90" xmlns="http://www.w3.org/2000/svg">
@@ -53,22 +57,6 @@
     <span><i class="dotline" style="border-color:#9c36b5;"></i>AA-3 &harr; AA-17 &harr; FIP-6</span>
   </div>
 </div>
-<script>
-  function playOnce() {
-    var btn = document.getElementById('playBtn');
-    var els = document.querySelectorAll('.arrow, .dot, .edge-label, .caption, .hl-node');
-    document.body.classList.remove('playing');
-    btn.disabled = true;
-    els.forEach(function(el) { el.style.animation = 'none'; });
-    void document.body.offsetHeight;
-    els.forEach(function(el) { el.style.animation = ''; });
-    requestAnimationFrame(function() {
-      requestAnimationFrame(function() {
-        document.body.classList.add('playing');
-      });
-    });
-    setTimeout(function() { btn.disabled = false; }, {{DURATION_MS}});
-  }
-</script>
+<script src="assets/scenario.js"></script>
 </body>
 </html>

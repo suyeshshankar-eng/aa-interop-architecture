@@ -25,12 +25,29 @@ Workflow-change loop: edit scenarios/<page>.json (reorder arrows, retime
 windows, change captions/flows), then `build`. All times are seconds on the
 master clock; percentages are recomputed automatically.
 """
-import json, math, re, sys
+import hashlib, json, math, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["1_Priya_finds_her_customerAA.html", "2_discovery_scenario.html",
          "3_consent_scenario.html", "4_data_pull.html"]
+ALL_PAGES = ["index.html", "0_aa_full_mesh_17_nodes.html"] + PAGES
+
+# --- asset cache-busting -----------------------------------------------------
+# Browsers happily serve a stale assets/*.css after an edit, which looks exactly
+# like "my change didn't work". Stamping each link with a hash of the file's
+# contents makes the URL change whenever the file does.
+CSS_LINK_RE = re.compile(r'href="(assets/[\w.-]+\.css)(?:\?v=[^"]*)?"')
+
+def stamp_assets(text):
+    def repl(m):
+        p = ROOT / m.group(1)
+        h = hashlib.md5(p.read_bytes()).hexdigest()[:8] if p.exists() else "0"
+        return f'href="{m.group(1)}?v={h}"'
+    return CSS_LINK_RE.sub(repl, text)
+
+def unstamp_assets(text):
+    return CSS_LINK_RE.sub(r'href="\1"', text)
 
 # Original hexes are keys understood by assets/diagram-colors.css, which
 # remaps them to CSS variables — JSON stores the readable role names.
@@ -319,6 +336,7 @@ def extract(page):
     tpl = CAPTION_RE.sub("", tpl)
     tpl = tpl[:first_cap.start()] + "{{GEN_CAPTIONS}}" + tpl[first_cap.start():]
     tpl = re.sub(r"\}, \d+\);", "}, {{DURATION_MS}});", tpl)
+    tpl = unstamp_assets(tpl)  # templates stay version-free; build stamps them
 
     (ROOT / "scenarios").mkdir(exist_ok=True)
     (ROOT / "templates").mkdir(exist_ok=True)
@@ -451,12 +469,25 @@ def build(page):
               .replace("{{GEN_ARROWS}}", "".join(arrows_svg))
               .replace("{{GEN_CAPTIONS}}", "".join(caps_html))
               .replace("{{DURATION_MS}}", str(int(dur * 1000))))
-    (ROOT / page).write_text(out)
+    (ROOT / page).write_text(stamp_assets(out))
     print(f"built {page} ({len(data['arrows'])} arrows on a {dur}s clock)")
 
+def stamp(page):
+    p = ROOT / page
+    before = p.read_text()
+    after = stamp_assets(before)
+    if after != before:
+        p.write_text(after)
+        print(f"stamped {page}")
+
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("extract", "build"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("extract", "build", "stamp"):
         sys.exit(__doc__)
-    targets = PAGES if sys.argv[2] == "--all" else [sys.argv[2]]
-    for t in targets:
-        (extract if sys.argv[1] == "extract" else build)(t)
+    cmd = sys.argv[1]
+    arg = sys.argv[2] if len(sys.argv) > 2 else "--all"
+    if cmd == "stamp":
+        for t in (ALL_PAGES if arg == "--all" else [arg]):
+            stamp(t)
+    else:
+        for t in (PAGES if arg == "--all" else [arg]):
+            (extract if cmd == "extract" else build)(t)

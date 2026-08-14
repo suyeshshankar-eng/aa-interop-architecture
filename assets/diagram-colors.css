@@ -22,7 +22,7 @@
 
 :root {
   /* Node tiles — harmonized with the theme.css families */
-  --dgm-fip-fill: #4F8A1E;      --dgm-fip-stroke: #2D5A12;
+  --dgm-fip-fill: #47801B;      --dgm-fip-stroke: #2D5A12;   /* 4.8:1 vs white label text */
   --dgm-fiu-fill: #2F5FC4;      --dgm-fiu-stroke: #1D3F8F;
   --dgm-aa-core-fill: #F1EFE8;  --dgm-aa-core-stroke: #5F5E5A;
   --dgm-aa-gw-fill: #E6F1FB;    --dgm-aa-gw-stroke: #185FA5;

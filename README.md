@@ -71,8 +71,34 @@ nodes or edge labels need a small markup block copied inside
 `templates/<page>.html` (`#foreground-nodes` / `#edge-labels`) with a
 matching id in the JSON.
 
+**Arrow direction** is point order in `d`: the arrow draws from the first
+point toward the last, the arrowhead sits on the last point, and the dot
+travels the same way. Reverse an arrow by swapping its points. Multi-hop
+routing is just more points — e.g. the orange redirect on page 1 goes
+`M 395 572.62 L 395 483.79 L 608.89 470.34` (FIU up to AA-4 GW, then across
+to AA-3 GW). `--len` is recomputed for you.
+
 `tools/scenario.py extract <page>` goes the other way (page → JSON+template);
 the extract→build round trip is timeline-identical on all four pages.
+
+### Node labels & static markup
+
+Box labels (`FIU 4`, `FIP-1`, `AA-3 GW`, …) live in `templates/<page>.html`,
+usually twice — once in `#background` and once in the `#foreground-nodes`
+highlight copy. Change both, then rebuild.
+
+### If a change doesn't show up
+
+`build` and `stamp` append a content hash to each stylesheet link
+(`assets/scenario.css?v=8859a697`), so an edited CSS file gets a new URL and
+browsers can't serve a stale copy. After editing a stylesheet by hand, run:
+
+```sh
+python3 tools/scenario.py stamp --all      # covers index.html + all 5 diagrams
+```
+
+If a page still looks unchanged, it's the HTML itself being cached — hard
+refresh (⌘⇧R), and note the diagram inside `index.html` lives in an iframe.
 
 ## Where to change what
 
@@ -92,6 +118,11 @@ the extract→build round trip is timeline-identical on all four pages.
 
 ## Notes
 
+- **No dimming.** The context ecosystem renders at full opacity
+  (`.bg-node` / `.bg-edge` in `scenario.css`) so every box and label keeps
+  proper contrast. Emphasis comes from the animated colored arrows and the
+  scale+glow on active nodes. Tile fills are chosen to clear 4.5:1 against
+  their label text.
 - Pages 1–4 are light-only by design; chrome colors live in the
   `--scenario-*` variables in `theme.css`.
 - The current diagram palette is a harmonized refresh of the original

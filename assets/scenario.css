@@ -22,8 +22,12 @@ h1 { font-size: 16.5px; font-weight: 600; margin: 0 0 2px; color: var(--scenario
 .subtitle { font-size: 12.5px; color: var(--scenario-muted); margin-bottom: 12px; }
 .canvas { position: relative; background: var(--scenario-canvas-bg); border: 1px solid var(--scenario-canvas-border); border-radius: 10px; padding: 8px; }
 svg { width: 100%; height: auto; display: block; }
-.bg-node { opacity: 0.22; }
-.bg-edge { opacity: 0.18; }
+/* Context layer: full ecosystem, rendered at FULL strength so every box and
+   label keeps proper contrast. Emphasis comes from the animated colored
+   arrows and the scale+glow on active nodes — never from dimming, which
+   destroys text legibility. */
+.bg-node { opacity: 1; }
+.bg-edge { opacity: 1; }
 .edge-label { opacity: 0; }
 .caption-box { position: relative; margin-top: 10px; }
 .caption {

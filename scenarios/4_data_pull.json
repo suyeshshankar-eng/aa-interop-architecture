@@ -1,0 +1,1314 @@
+{
+  "page": "4_data_pull.html",
+  "duration_s": 56.0,
+  "arrows": [
+    {
+      "id": "d1",
+      "flow": "request",
+      "d": "M 413.29 587.75 L 661.73 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 0.0,
+        "end": 0.728,
+        "fade": 0.0336,
+        "dim": {
+          "at": 0.84,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 0.0616,
+        "end": 0.728,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 0.0,
+          "hide": 0.8456,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-d1"
+    },
+    {
+      "id": "d2a",
+      "flow": "green",
+      "d": "M 661.73 456.9 L 451.83 127.74",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 3.2939,
+        "end": 4.0219,
+        "fade": 0.0336,
+        "dim": {
+          "at": 4.1339,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 3.3555,
+        "end": 4.0219,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 3.2939,
+          "hide": 4.1395,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-d2a"
+    },
+    {
+      "id": "d2b",
+      "flow": "green",
+      "d": "M 451.83 100.85 L 298.12 50.43",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 4.9414,
+        "end": 5.6694,
+        "fade": 0.0336,
+        "dim": {
+          "at": 5.7814,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 5.003,
+        "end": 5.6694,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 4.9414,
+          "hide": 5.787,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-d2b"
+    },
+    {
+      "id": "d3a",
+      "flow": "orange",
+      "d": "M 661.73 456.9 L 689.42 305.66",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 6.5884,
+        "end": 7.3164,
+        "fade": 0.0336,
+        "dim": {
+          "at": 7.4284,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 6.65,
+        "end": 7.3164,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 6.5884,
+          "hide": 7.434,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-d3a"
+    },
+    {
+      "id": "d3b",
+      "flow": "orange",
+      "d": "M 742.26 278.77 L 782.71 352.98",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 8.2354,
+        "end": 8.9634,
+        "fade": 0.0336,
+        "dim": {
+          "at": 9.0754,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 8.297,
+        "end": 8.9634,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 8.2354,
+          "hide": 9.081,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-d3b"
+    },
+    {
+      "id": "d4a",
+      "flow": "violet",
+      "d": "M 608.89 470.34 L 355.76 298.69",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 9.8823,
+        "end": 10.6103,
+        "fade": 0.0336,
+        "dim": {
+          "at": 10.7223,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 9.9439,
+        "end": 10.6103,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 9.8823,
+          "hide": 10.7279,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-d4a"
+    },
+    {
+      "id": "d4b",
+      "flow": "violet",
+      "d": "M 250.08 291.96 L 149.21 367.85",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 11.5293,
+        "end": 12.2573,
+        "fade": 0.0336,
+        "dim": {
+          "at": 12.3693,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 11.5909,
+        "end": 12.2573,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 11.5293,
+          "hide": 12.3749,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-d4b"
+    },
+    {
+      "id": "e1a",
+      "flow": "green",
+      "d": "M 298.12 50.43 L 451.83 100.85",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 13.1762,
+        "end": 13.9042,
+        "fade": 0.0336,
+        "dim": {
+          "at": 14.0162,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 13.2378,
+        "end": 13.9042,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 13.1762,
+          "hide": 14.0218,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-e1a"
+    },
+    {
+      "id": "e1b",
+      "flow": "green",
+      "d": "M 451.83 127.74 L 661.73 456.9",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 14.8238,
+        "end": 15.5518,
+        "fade": 0.0336,
+        "dim": {
+          "at": 15.6638,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 14.8854,
+        "end": 15.5518,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 14.8238,
+          "hide": 15.6694,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-e1b"
+    },
+    {
+      "id": "e2a",
+      "flow": "orange",
+      "d": "M 782.71 352.98 L 742.26 278.77",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 16.4707,
+        "end": 17.1987,
+        "fade": 0.0336,
+        "dim": {
+          "at": 17.3107,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 16.5323,
+        "end": 17.1987,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 16.4707,
+          "hide": 17.3163,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-e2a"
+    },
+    {
+      "id": "e2b",
+      "flow": "orange",
+      "d": "M 689.42 305.66 L 661.73 456.9",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 18.1177,
+        "end": 18.8457,
+        "fade": 0.0336,
+        "dim": {
+          "at": 18.9577,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 18.1793,
+        "end": 18.8457,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 18.1177,
+          "hide": 18.9633,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-e2b"
+    },
+    {
+      "id": "e3a",
+      "flow": "violet",
+      "d": "M 149.21 367.85 L 250.08 291.96",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 19.7646,
+        "end": 20.4926,
+        "fade": 0.0336,
+        "dim": {
+          "at": 20.6046,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 19.8262,
+        "end": 20.4926,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 19.7646,
+          "hide": 20.6102,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-e3a"
+    },
+    {
+      "id": "e3b",
+      "flow": "violet",
+      "d": "M 355.76 298.69 L 608.89 470.34",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 21.4116,
+        "end": 22.1396,
+        "fade": 0.0336,
+        "dim": {
+          "at": 22.2516,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 21.4732,
+        "end": 22.1396,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 21.4116,
+          "hide": 22.2572,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-e3b"
+    },
+    {
+      "id": "e4",
+      "flow": "request",
+      "d": "M 661.73 483.79 L 413.29 587.75",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 23.0586,
+        "end": 23.7866,
+        "fade": 0.0336,
+        "dim": {
+          "at": 23.8986,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 23.1202,
+        "end": 23.7866,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 23.0586,
+          "hide": 23.9042,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-e4"
+    },
+    {
+      "id": "f1",
+      "flow": "green",
+      "d": "M 413.29 587.75 L 661.73 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 26.353,
+        "end": 27.081,
+        "fade": 0.0336,
+        "dim": {
+          "at": 27.193,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 26.4146,
+        "end": 27.081,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 26.353,
+          "hide": 27.1986,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-f1"
+    },
+    {
+      "id": "f2a",
+      "flow": "green",
+      "d": "M 661.73 456.9 L 451.83 127.74",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 29.647,
+        "end": 30.375,
+        "fade": 0.0336,
+        "dim": {
+          "at": 30.487,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 29.7086,
+        "end": 30.375,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 29.647,
+          "hide": 30.4926,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-f2a"
+    },
+    {
+      "id": "f2b",
+      "flow": "green",
+      "d": "M 451.83 100.85 L 298.12 50.43",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 31.2939,
+        "end": 32.0219,
+        "fade": 0.0336,
+        "dim": {
+          "at": 32.1339,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 31.3555,
+        "end": 32.0219,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 31.2939,
+          "hide": 32.1395,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-f2b"
+    },
+    {
+      "id": "f3a",
+      "flow": "green",
+      "d": "M 298.12 50.43 L 451.83 100.85",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 32.9414,
+        "end": 33.6694,
+        "fade": 0.0336,
+        "dim": {
+          "at": 33.7814,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 33.003,
+        "end": 33.6694,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 32.9414,
+          "hide": 33.787,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-f3a"
+    },
+    {
+      "id": "f3b",
+      "flow": "green",
+      "d": "M 451.83 127.74 L 661.73 456.9",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 34.039,
+        "end": 34.767,
+        "fade": 0.0336,
+        "dim": {
+          "at": 34.879,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 34.1006,
+        "end": 34.767,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 34.039,
+          "hide": 34.8846,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-f3b"
+    },
+    {
+      "id": "f3c",
+      "flow": "green",
+      "d": "M 661.73 483.79 L 413.29 587.75",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 35.1372,
+        "end": 35.8652,
+        "fade": 0.0336,
+        "dim": {
+          "at": 35.9772,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 35.1988,
+        "end": 35.8652,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 35.1372,
+          "hide": 35.9828,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-f3c"
+    },
+    {
+      "id": "g1",
+      "flow": "orange",
+      "d": "M 413.29 587.75 L 661.73 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 36.2354,
+        "end": 36.9634,
+        "fade": 0.0336,
+        "dim": {
+          "at": 37.0754,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 36.297,
+        "end": 36.9634,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 36.2354,
+          "hide": 37.081,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-g1"
+    },
+    {
+      "id": "g2a",
+      "flow": "orange",
+      "d": "M 661.73 456.9 L 689.42 305.66",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 39.5293,
+        "end": 40.2573,
+        "fade": 0.0336,
+        "dim": {
+          "at": 40.3693,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 39.5909,
+        "end": 40.2573,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 39.5293,
+          "hide": 40.3749,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-g2a"
+    },
+    {
+      "id": "g2b",
+      "flow": "orange",
+      "d": "M 742.26 278.77 L 782.71 352.98",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 41.1762,
+        "end": 41.9042,
+        "fade": 0.0336,
+        "dim": {
+          "at": 42.0162,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 41.2378,
+        "end": 41.9042,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 41.1762,
+          "hide": 42.0218,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-g2b"
+    },
+    {
+      "id": "g3a",
+      "flow": "orange",
+      "d": "M 782.71 352.98 L 742.26 278.77",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 42.8238,
+        "end": 43.5518,
+        "fade": 0.0336,
+        "dim": {
+          "at": 43.6638,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 42.8854,
+        "end": 43.5518,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 42.8238,
+          "hide": 43.6694,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-g3a"
+    },
+    {
+      "id": "g3b",
+      "flow": "orange",
+      "d": "M 689.42 305.66 L 661.73 456.9",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 43.9214,
+        "end": 44.6494,
+        "fade": 0.0336,
+        "dim": {
+          "at": 44.7614,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 43.983,
+        "end": 44.6494,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 43.9214,
+          "hide": 44.767,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-g3b"
+    },
+    {
+      "id": "g3c",
+      "flow": "orange",
+      "d": "M 661.73 483.79 L 413.29 587.75",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 45.0195,
+        "end": 45.7475,
+        "fade": 0.0336,
+        "dim": {
+          "at": 45.8595,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 45.0811,
+        "end": 45.7475,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 45.0195,
+          "hide": 45.8651,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-g3c"
+    },
+    {
+      "id": "h1",
+      "flow": "violet",
+      "d": "M 413.29 587.75 L 661.73 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 46.1177,
+        "end": 46.8457,
+        "fade": 0.0336,
+        "dim": {
+          "at": 46.9577,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 46.1793,
+        "end": 46.8457,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 46.1177,
+          "hide": 46.9633,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-h1"
+    },
+    {
+      "id": "h2a",
+      "flow": "violet",
+      "d": "M 608.89 470.34 L 355.76 298.69",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 49.4116,
+        "end": 50.1396,
+        "fade": 0.0336,
+        "dim": {
+          "at": 50.2516,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 49.4732,
+        "end": 50.1396,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 49.4116,
+          "hide": 50.2572,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-h2a"
+    },
+    {
+      "id": "h2b",
+      "flow": "violet",
+      "d": "M 250.08 291.96 L 149.21 367.85",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 51.0586,
+        "end": 51.7866,
+        "fade": 0.0336,
+        "dim": {
+          "at": 51.8986,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 51.1202,
+        "end": 51.7866,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 51.0586,
+          "hide": 51.9042,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-h2b"
+    },
+    {
+      "id": "h3a",
+      "flow": "violet",
+      "d": "M 149.21 367.85 L 250.08 291.96",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 52.7061,
+        "end": 53.4341,
+        "fade": 0.0336,
+        "dim": {
+          "at": 53.5461,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 52.7677,
+        "end": 53.4341,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 52.7061,
+          "hide": 53.5517,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-h3a"
+    },
+    {
+      "id": "h3b",
+      "flow": "violet",
+      "d": "M 355.76 298.69 L 608.89 470.34",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 53.8037,
+        "end": 54.5317,
+        "fade": 0.0336,
+        "dim": {
+          "at": 54.6437,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 53.8653,
+        "end": 54.5317,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 53.8037,
+          "hide": 54.6493,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-h3b"
+    },
+    {
+      "id": "h3c",
+      "flow": "violet",
+      "d": "M 661.73 483.79 L 413.29 587.75",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 54.9018,
+        "end": 55.6298,
+        "fade": 0.0336,
+        "dim": {
+          "at": 55.7418,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 54.9634,
+        "end": 55.6298,
+        "fade_in": 0.084,
+        "fade_out": 0.112
+      },
+      "label": [
+        {
+          "show": 54.9018,
+          "hide": 55.7474,
+          "fade": 0.0336
+        }
+      ],
+      "label_id": "lbl-h3c"
+    }
+  ],
+  "glows": {
+    "hl-32": {
+      "color": "var(--dgm-fiu-stroke)",
+      "windows": [
+        {
+          "on": 0.0,
+          "off": 3.2939,
+          "ramp": 0.168
+        },
+        {
+          "on": 23.0586,
+          "off": 29.647,
+          "ramp": 0.168
+        },
+        {
+          "on": 32.9414,
+          "off": 39.5293,
+          "ramp": 0.168
+        },
+        {
+          "on": 42.8238,
+          "off": 49.4116,
+          "ramp": 0.168
+        },
+        {
+          "on": 52.7061,
+          "off": 56.0,
+          "ramp": 0.168
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-3": {
+      "color": "var(--dgm-aa-core-stroke)",
+      "windows": [
+        {
+          "on": 3.2939,
+          "off": 6.5884,
+          "ramp": 0.168
+        },
+        {
+          "on": 13.1762,
+          "off": 16.4707,
+          "ramp": 0.168
+        },
+        {
+          "on": 29.647,
+          "off": 36.2354,
+          "ramp": 0.168
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-13": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 3.2939,
+          "off": 6.5884,
+          "ramp": 0.168
+        },
+        {
+          "on": 13.1762,
+          "off": 16.4707,
+          "ramp": 0.168
+        },
+        {
+          "on": 29.647,
+          "off": 36.2354,
+          "ramp": 0.168
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-6": {
+      "color": "var(--dgm-aa-gw-stroke)",
+      "windows": [
+        {
+          "on": 6.5884,
+          "off": 9.8823,
+          "ramp": 0.168
+        },
+        {
+          "on": 16.4707,
+          "off": 19.7646,
+          "ramp": 0.168
+        },
+        {
+          "on": 39.5293,
+          "off": 46.1177,
+          "ramp": 0.168
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-18": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 6.5884,
+          "off": 9.8823,
+          "ramp": 0.168
+        },
+        {
+          "on": 16.4707,
+          "off": 19.7646,
+          "ramp": 0.168
+        },
+        {
+          "on": 39.5293,
+          "off": 46.1177,
+          "ramp": 0.168
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-12": {
+      "color": "var(--dgm-aa-gw-stroke)",
+      "windows": [
+        {
+          "on": 9.8823,
+          "off": 13.1762,
+          "ramp": 0.168
+        },
+        {
+          "on": 19.7646,
+          "off": 23.0586,
+          "ramp": 0.168
+        },
+        {
+          "on": 49.4116,
+          "off": 56.0,
+          "ramp": 0.168
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-27": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 9.8823,
+          "off": 13.1762,
+          "ramp": 0.168
+        },
+        {
+          "on": 19.7646,
+          "off": 23.0586,
+          "ramp": 0.168
+        },
+        {
+          "on": 49.4116,
+          "off": 56.0,
+          "ramp": 0.168
+        }
+      ],
+      "scale": 1.1
+    }
+  },
+  "captions": [
+    {
+      "id": "cap-top0",
+      "text": "① FIU requests financial information — /FI/Request",
+      "windows": [
+        {
+          "show": 0.0,
+          "hide": 3.2939,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top1",
+      "text": "② AA-3 sends /FI/Request to FIP-1 via AA-1's gateway",
+      "windows": [
+        {
+          "show": 3.2939,
+          "hide": 6.5884,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top2",
+      "text": "③ AA-3 sends /FI/Request to FIP-4 via AA-2's gateway",
+      "windows": [
+        {
+          "show": 6.5884,
+          "hide": 9.8823,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top3",
+      "text": "④ AA-3 sends /FI/Request to FIP-6 via AA-17's gateway",
+      "windows": [
+        {
+          "show": 9.8823,
+          "hide": 13.1762,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top4",
+      "text": "⑤ FIP-1 sends /FI/Notification back to AA-3 via AA-1's gateway",
+      "windows": [
+        {
+          "show": 13.1762,
+          "hide": 16.4707,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top5",
+      "text": "⑥ FIP-4 sends /FI/Notification back to AA-3 via AA-2's gateway",
+      "windows": [
+        {
+          "show": 16.4707,
+          "hide": 19.7646,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top6",
+      "text": "⑦ FIP-6 sends /FI/Notification back to AA-3 via AA-17's gateway",
+      "windows": [
+        {
+          "show": 19.7646,
+          "hide": 23.0586,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top7",
+      "text": "⑧ AA-3 sends /FI/Notification to the FIU",
+      "windows": [
+        {
+          "show": 23.0586,
+          "hide": 26.353,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top8",
+      "text": "⑨ FIU sends /FI/Fetch to AA-3 (AA-1 branch)",
+      "windows": [
+        {
+          "show": 26.353,
+          "hide": 29.647,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top9",
+      "text": "⑩ AA-3 forwards /FI/Fetch to FIP-1 via AA-1’s gateway",
+      "windows": [
+        {
+          "show": 29.647,
+          "hide": 32.9414,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top10",
+      "text": "⑪ FIP-1 returns 200 OK (data packet) to the FIU via AA-1 and AA-3",
+      "windows": [
+        {
+          "show": 32.9414,
+          "hide": 36.2354,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top11",
+      "text": "⑫ FIU sends /FI/Fetch to AA-3 (AA-2 branch)",
+      "windows": [
+        {
+          "show": 36.2354,
+          "hide": 39.5293,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top12",
+      "text": "⑬ AA-3 forwards /FI/Fetch to FIP-4 via AA-2’s gateway",
+      "windows": [
+        {
+          "show": 39.5293,
+          "hide": 42.8238,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top13",
+      "text": "⑭ FIP-4 returns 200 OK (data packet) to the FIU via AA-2 and AA-3",
+      "windows": [
+        {
+          "show": 42.8238,
+          "hide": 46.1177,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top14",
+      "text": "⑮ FIU sends /FI/Fetch to AA-3 (AA-17 branch)",
+      "windows": [
+        {
+          "show": 46.1177,
+          "hide": 49.4116,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top15",
+      "text": "⑯ AA-3 forwards /FI/Fetch to FIP-6 via AA-17’s gateway",
+      "windows": [
+        {
+          "show": 49.4116,
+          "hide": 52.7061,
+          "fade": 0.14
+        }
+      ]
+    },
+    {
+      "id": "cap-top16",
+      "text": "⑰ FIP-6 returns 200 OK (data packet) to the FIU via AA-17 and AA-3",
+      "windows": [
+        {
+          "show": 52.7061,
+          "hide": 56.0,
+          "fade": 0.14
+        }
+      ]
+    }
+  ]
+}

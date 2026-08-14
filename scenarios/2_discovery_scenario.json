@@ -1,0 +1,306 @@
+{
+  "page": "2_discovery_scenario.html",
+  "duration_s": 10.0,
+  "arrows": [
+    {
+      "id": "s1",
+      "flow": "request",
+      "d": "M 350.84 673.47 L 661.73 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 0.0,
+        "end": 0.5,
+        "fade": 0.03
+      },
+      "dot": {
+        "start": 0.05,
+        "end": 0.5,
+        "fade_in": 0.03,
+        "fade_out": 0.06
+      },
+      "label": [
+        {
+          "show": 0.0,
+          "hide": null,
+          "fade": 0.03
+        }
+      ]
+    },
+    {
+      "id": "s2a",
+      "flow": "green",
+      "d": "M 661.73 456.90 L 451.83 127.74",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 2.5,
+        "end": 3.0,
+        "fade": 0.03
+      },
+      "dot": {
+        "start": 2.55,
+        "end": 3.0,
+        "fade_in": 0.03,
+        "fade_out": 0.06
+      },
+      "label": [
+        {
+          "show": 2.5,
+          "hide": null,
+          "fade": 0.03
+        }
+      ]
+    },
+    {
+      "id": "s2b",
+      "flow": "green",
+      "d": "M 451.83 100.85 L 298.12 50.43",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 3.75,
+        "end": 4.25,
+        "fade": 0.03
+      },
+      "dot": {
+        "start": 3.8,
+        "end": 4.25,
+        "fade_in": 0.03,
+        "fade_out": 0.06
+      },
+      "label": [
+        {
+          "show": 3.75,
+          "hide": null,
+          "fade": 0.03
+        }
+      ]
+    },
+    {
+      "id": "s3a",
+      "flow": "orange",
+      "d": "M 661.73 456.90 L 689.42 305.66",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 5.0,
+        "end": 5.5,
+        "fade": 0.03
+      },
+      "dot": {
+        "start": 5.05,
+        "end": 5.5,
+        "fade_in": 0.03,
+        "fade_out": 0.06
+      },
+      "label": [
+        {
+          "show": 5.0,
+          "hide": null,
+          "fade": 0.03
+        }
+      ]
+    },
+    {
+      "id": "s3b",
+      "flow": "orange",
+      "d": "M 742.26 278.77 L 782.71 352.98",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 6.25,
+        "end": 6.75,
+        "fade": 0.03
+      },
+      "dot": {
+        "start": 6.3,
+        "end": 6.75,
+        "fade_in": 0.03,
+        "fade_out": 0.06
+      },
+      "label": [
+        {
+          "show": 6.25,
+          "hide": null,
+          "fade": 0.03
+        }
+      ]
+    },
+    {
+      "id": "s4a",
+      "flow": "violet",
+      "d": "M 608.89 470.34 L 355.76 298.69",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 7.5,
+        "end": 8.0,
+        "fade": 0.03
+      },
+      "dot": {
+        "start": 7.55,
+        "end": 8.0,
+        "fade_in": 0.03,
+        "fade_out": 0.06
+      },
+      "label": [
+        {
+          "show": 7.5,
+          "hide": null,
+          "fade": 0.03
+        }
+      ]
+    },
+    {
+      "id": "s4b",
+      "flow": "violet",
+      "d": "M 250.08 291.96 L 149.21 367.85",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 8.75,
+        "end": 9.25,
+        "fade": 0.03
+      },
+      "dot": {
+        "start": 8.8,
+        "end": 9.25,
+        "fade_in": 0.03,
+        "fade_out": 0.06
+      },
+      "label": [
+        {
+          "show": 8.75,
+          "hide": null,
+          "fade": 0.03
+        }
+      ]
+    }
+  ],
+  "glows": {
+    "hl-31": {
+      "color": "var(--dgm-ink)",
+      "windows": [
+        {
+          "on": 0.0,
+          "off": 2.5,
+          "ramp": 0.2
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-3": {
+      "color": "var(--dgm-aa-core-stroke)",
+      "windows": [
+        {
+          "on": 2.5,
+          "off": 5.0,
+          "ramp": 0.2
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-13": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 3.75,
+          "off": 5.0,
+          "ramp": 0.2
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-6": {
+      "color": "var(--dgm-aa-gw-stroke)",
+      "windows": [
+        {
+          "on": 5.0,
+          "off": 7.5,
+          "ramp": 0.2
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-18": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 6.25,
+          "off": 7.5,
+          "ramp": 0.2
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-12": {
+      "color": "var(--dgm-aa-gw-stroke)",
+      "windows": [
+        {
+          "on": 7.5,
+          "off": 10.0,
+          "ramp": 0.2
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-27": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 8.75,
+          "off": 10.0,
+          "ramp": 0.2
+        }
+      ],
+      "scale": 1.1
+    }
+  },
+  "captions": [
+    {
+      "id": "cap-step0",
+      "text": "<div>① Priya uses AA to discover her accounts",
+      "windows": [
+        {
+          "show": 0.0,
+          "hide": 2.5,
+          "fade": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cap-step1",
+      "text": "<div>② AA-3 asks AA-1 to discover Priya’s accounts",
+      "windows": [
+        {
+          "show": 2.5,
+          "hide": 5.0,
+          "fade": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cap-step2",
+      "text": "<div>③ AA-3 asks AA-2 to discover Priya’s accounts",
+      "windows": [
+        {
+          "show": 5.0,
+          "hide": 7.5,
+          "fade": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cap-step3",
+      "text": "<div>④ AA-3 asks AA-17 to discover Priya’s accounts",
+      "windows": [
+        {
+          "show": 7.5,
+          "hide": 10.0,
+          "fade": 0.2
+        }
+      ]
+    }
+  ]
+}

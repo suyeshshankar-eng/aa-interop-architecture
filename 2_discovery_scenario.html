@@ -5,383 +5,278 @@
 <title>AA Ecosystem — The Discovery Scenario</title>
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/scenario.css">
+<link rel="stylesheet" href="assets/diagram-colors.css">
 <style>
   /* Page-specific caption sizing; shared chrome lives in assets/scenario.css */
   .caption-box { min-height: 56px; }
   .caption { font-size: 13.5px; padding: 8px 14px; line-height: 1.5; }
-
-  
-    #s1 {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-      opacity: 0;
-      animation-name: draw-s1; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
-    }
-    @keyframes draw-s1 {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      0.00% { opacity: 0; stroke-dashoffset: var(--len); }
-      0.30% { opacity: 1; }
-      5.00% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
-    }
-
-        @keyframes label-s1 {
-          0%   { opacity: 0; }
-          0.00% { opacity: 0; }
-          0.30% { opacity: 1; }
-          100% { opacity: 1; }
-        }
-            
-
-    @keyframes dot-s1 {
-      0%   { offset-distance: 0%; opacity: 0; }
-      0.50% { offset-distance: 0%; opacity: 0; }
-      0.80% { opacity: 1; }
-      5.00% { offset-distance: 100%; opacity: 1; }
-      5.60% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #s2a {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-      opacity: 0;
-      animation-name: draw-s2a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
-    }
-    @keyframes draw-s2a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      25.00% { opacity: 0; stroke-dashoffset: var(--len); }
-      25.30% { opacity: 1; }
-      30.00% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
-    }
-        @keyframes label-s2a {
-          0%   { opacity: 0; }
-          25.00% { opacity: 0; }
-          25.30% { opacity: 1; }
-          100% { opacity: 1; }
-        }
-        
-    
-
-    @keyframes dot-s2a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      25.50% { offset-distance: 0%; opacity: 0; }
-      25.80% { opacity: 1; }
-      30.00% { offset-distance: 100%; opacity: 1; }
-      30.60% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #s2b {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-      opacity: 0;
-      animation-name: draw-s2b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
-    }
-    @keyframes draw-s2b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      37.50% { opacity: 0; stroke-dashoffset: var(--len); }
-      37.80% { opacity: 1; }
-      42.50% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
-    }
-    
-
-    @keyframes dot-s2b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      38.00% { offset-distance: 0%; opacity: 0; }
-      38.30% { opacity: 1; }
-      42.50% { offset-distance: 100%; opacity: 1; }
-      43.10% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        @keyframes label-s2b {
-          0%   { opacity: 0; }
-          37.50% { opacity: 0; }
-          37.80% { opacity: 1; }
-          100% { opacity: 1; }
-        }
-        
-
-    #s3a {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-      opacity: 0;
-      animation-name: draw-s3a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
-    }
-    @keyframes draw-s3a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      50.00% { opacity: 0; stroke-dashoffset: var(--len); }
-      50.30% { opacity: 1; }
-      55.00% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
-    }
-        @keyframes label-s3a {
-          0%   { opacity: 0; }
-          50.00% { opacity: 0; }
-          50.30% { opacity: 1; }
-          100% { opacity: 1; }
-        }
-        
-    
-
-    @keyframes dot-s3a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      50.50% { offset-distance: 0%; opacity: 0; }
-      50.80% { opacity: 1; }
-      55.00% { offset-distance: 100%; opacity: 1; }
-      55.60% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #s3b {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-      opacity: 0;
-      animation-name: draw-s3b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
-    }
-    @keyframes draw-s3b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      62.50% { opacity: 0; stroke-dashoffset: var(--len); }
-      62.80% { opacity: 1; }
-      67.50% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
-    }
-    
-
-    @keyframes dot-s3b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      63.00% { offset-distance: 0%; opacity: 0; }
-      63.30% { opacity: 1; }
-      67.50% { offset-distance: 100%; opacity: 1; }
-      68.10% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        @keyframes label-s3b {
-          0%   { opacity: 0; }
-          62.50% { opacity: 0; }
-          62.80% { opacity: 1; }
-          100% { opacity: 1; }
-        }
-        
-
-    #s4a {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-      opacity: 0;
-      animation-name: draw-s4a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
-    }
-    @keyframes draw-s4a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      75.00% { opacity: 0; stroke-dashoffset: var(--len); }
-      75.30% { opacity: 1; }
-      80.00% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
-    }
-        @keyframes label-s4a {
-          0%   { opacity: 0; }
-          75.00% { opacity: 0; }
-          75.30% { opacity: 1; }
-          100% { opacity: 1; }
-        }
-        
-    
-
-    @keyframes dot-s4a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      75.50% { offset-distance: 0%; opacity: 0; }
-      75.80% { opacity: 1; }
-      80.00% { offset-distance: 100%; opacity: 1; }
-      80.60% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #s4b {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-      opacity: 0;
-      animation-name: draw-s4b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
-    }
-    @keyframes draw-s4b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      87.50% { opacity: 0; stroke-dashoffset: var(--len); }
-      87.80% { opacity: 1; }
-      92.50% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
-    }
-    
-
-    @keyframes dot-s4b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      88.00% { offset-distance: 0%; opacity: 0; }
-      88.30% { opacity: 1; }
-      92.50% { offset-distance: 100%; opacity: 1; }
-      93.10% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        @keyframes label-s4b {
-          0%   { opacity: 0; }
-          87.50% { opacity: 0; }
-          87.80% { opacity: 1; }
-          100% { opacity: 1; }
-        }
-        
-
-    #hl-31 { animation-name: glow-31; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-31 {
-      0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      2.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #333333); }
-      23.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #333333); }
-      25.00% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-        #hl-7 { filter: drop-shadow(0 0 6px #d79b00); }
-        
-
-        #hl-8 { filter: drop-shadow(0 0 6px #d79b00); }
-        
-
-    #hl-3 { animation-name: glow-3; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-3 {
-      0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      25.00% { transform: scale(1); filter: none; }
-      27.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      48.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      50.00% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-13 { animation-name: glow-13; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-13 {
-      0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      37.50% { transform: scale(1); filter: none; }
-      39.50% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      48.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      50.00% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-6 { animation-name: glow-6; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-6 {
-      0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      50.00% { transform: scale(1); filter: none; }
-      52.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      73.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      75.00% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-18 { animation-name: glow-18; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-18 {
-      0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      62.50% { transform: scale(1); filter: none; }
-      64.50% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      73.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      75.00% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-12 { animation-name: glow-12; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-12 {
-      0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      75.00% { transform: scale(1); filter: none; }
-      77.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      98.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      100.00% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-27 { animation-name: glow-27; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-27 {
-      0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      87.50% { transform: scale(1); filter: none; }
-      89.50% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      98.00% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      100.00% { transform: scale(1); filter: none; }
-    }
-    
-
-    @keyframes cap-step0 {
-      0% { opacity: 0; }
-      0.00% { opacity: 0; }
-      2.00% { opacity: 1; }
-      23.00% { opacity: 1; }
-      25.00% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    @keyframes cap-step1 {
-      0% { opacity: 0; }
-      25.00% { opacity: 0; }
-      27.00% { opacity: 1; }
-      48.00% { opacity: 1; }
-      50.00% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    @keyframes cap-step2 {
-      0% { opacity: 0; }
-      50.00% { opacity: 0; }
-      52.00% { opacity: 1; }
-      73.00% { opacity: 1; }
-      75.00% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    @keyframes cap-step3 {
-      0% { opacity: 0; }
-      75.00% { opacity: 0; }
-      77.00% { opacity: 1; }
-      98.00% { opacity: 1; }
-      100.00% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-    #dot-s1 { animation-name: dot-s1; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #dot-s2a { animation-name: dot-s2a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #dot-s2b { animation-name: dot-s2b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #dot-s3a { animation-name: dot-s3a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #dot-s3b { animation-name: dot-s3b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #dot-s4a { animation-name: dot-s4a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #dot-s4b { animation-name: dot-s4b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #label-s2a { animation-name: label-s2a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #label-s2b { animation-name: label-s2b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #label-s3a { animation-name: label-s3a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #label-s3b { animation-name: label-s3b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #label-s4a { animation-name: label-s4a; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #label-s4b { animation-name: label-s4b; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #cap-step0 { animation-name: cap-step0; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #cap-step1 { animation-name: cap-step1; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #cap-step2 { animation-name: cap-step2; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #cap-step3 { animation-name: cap-step3; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    #label-s1 { animation-name: label-s1; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+#s1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-s1; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-s1 {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  0.000% { opacity: 0; stroke-dashoffset: var(--len); }
+  0.300% { opacity: 1; }
+  5.000% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+#dot-s1 { animation-name: dot-s1; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-s1 {
+  0% { offset-distance: 0%; opacity: 0; }
+  0.500% { offset-distance: 0%; opacity: 0; }
+  0.800% { opacity: 1; }
+  5.000% { offset-distance: 100%; opacity: 1; }
+  5.600% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#label-s1 { animation-name: label-s1; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-s1 {
+  0% { opacity: 0; }
+  0.000% { opacity: 0; }
+  0.300% { opacity: 1; }
+  100% { opacity: 1; }
+}
+#s2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-s2a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-s2a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  25.000% { opacity: 0; stroke-dashoffset: var(--len); }
+  25.300% { opacity: 1; }
+  30.000% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+#dot-s2a { animation-name: dot-s2a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-s2a {
+  0% { offset-distance: 0%; opacity: 0; }
+  25.500% { offset-distance: 0%; opacity: 0; }
+  25.800% { opacity: 1; }
+  30.000% { offset-distance: 100%; opacity: 1; }
+  30.600% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#label-s2a { animation-name: label-s2a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-s2a {
+  0% { opacity: 0; }
+  25.000% { opacity: 0; }
+  25.300% { opacity: 1; }
+  100% { opacity: 1; }
+}
+#s2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-s2b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-s2b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  37.500% { opacity: 0; stroke-dashoffset: var(--len); }
+  37.800% { opacity: 1; }
+  42.500% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+#dot-s2b { animation-name: dot-s2b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-s2b {
+  0% { offset-distance: 0%; opacity: 0; }
+  38.000% { offset-distance: 0%; opacity: 0; }
+  38.300% { opacity: 1; }
+  42.500% { offset-distance: 100%; opacity: 1; }
+  43.100% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#label-s2b { animation-name: label-s2b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-s2b {
+  0% { opacity: 0; }
+  37.500% { opacity: 0; }
+  37.800% { opacity: 1; }
+  100% { opacity: 1; }
+}
+#s3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-s3a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-s3a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  50.000% { opacity: 0; stroke-dashoffset: var(--len); }
+  50.300% { opacity: 1; }
+  55.000% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+#dot-s3a { animation-name: dot-s3a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-s3a {
+  0% { offset-distance: 0%; opacity: 0; }
+  50.500% { offset-distance: 0%; opacity: 0; }
+  50.800% { opacity: 1; }
+  55.000% { offset-distance: 100%; opacity: 1; }
+  55.600% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#label-s3a { animation-name: label-s3a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-s3a {
+  0% { opacity: 0; }
+  50.000% { opacity: 0; }
+  50.300% { opacity: 1; }
+  100% { opacity: 1; }
+}
+#s3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-s3b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-s3b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  62.500% { opacity: 0; stroke-dashoffset: var(--len); }
+  62.800% { opacity: 1; }
+  67.500% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+#dot-s3b { animation-name: dot-s3b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-s3b {
+  0% { offset-distance: 0%; opacity: 0; }
+  63.000% { offset-distance: 0%; opacity: 0; }
+  63.300% { opacity: 1; }
+  67.500% { offset-distance: 100%; opacity: 1; }
+  68.100% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#label-s3b { animation-name: label-s3b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-s3b {
+  0% { opacity: 0; }
+  62.500% { opacity: 0; }
+  62.800% { opacity: 1; }
+  100% { opacity: 1; }
+}
+#s4a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-s4a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-s4a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  75.000% { opacity: 0; stroke-dashoffset: var(--len); }
+  75.300% { opacity: 1; }
+  80.000% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+#dot-s4a { animation-name: dot-s4a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-s4a {
+  0% { offset-distance: 0%; opacity: 0; }
+  75.500% { offset-distance: 0%; opacity: 0; }
+  75.800% { opacity: 1; }
+  80.000% { offset-distance: 100%; opacity: 1; }
+  80.600% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#label-s4a { animation-name: label-s4a; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-s4a {
+  0% { opacity: 0; }
+  75.000% { opacity: 0; }
+  75.300% { opacity: 1; }
+  100% { opacity: 1; }
+}
+#s4b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-s4b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-s4b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  87.500% { opacity: 0; stroke-dashoffset: var(--len); }
+  87.800% { opacity: 1; }
+  92.500% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+#dot-s4b { animation-name: dot-s4b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-s4b {
+  0% { offset-distance: 0%; opacity: 0; }
+  88.000% { offset-distance: 0%; opacity: 0; }
+  88.300% { opacity: 1; }
+  92.500% { offset-distance: 100%; opacity: 1; }
+  93.100% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#label-s4b { animation-name: label-s4b; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-s4b {
+  0% { opacity: 0; }
+  87.500% { opacity: 0; }
+  87.800% { opacity: 1; }
+  100% { opacity: 1; }
+}
+#hl-31 { animation-name: glow-31; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-31 {
+  0% { transform: scale(1); filter: none; }
+  0.000% { transform: scale(1); filter: none; }
+  2.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-ink)); }
+  23.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-ink)); }
+  25.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-3 { animation-name: glow-3; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-3 {
+  0% { transform: scale(1); filter: none; }
+  25.000% { transform: scale(1); filter: none; }
+  27.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  48.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  50.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-13 { animation-name: glow-13; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-13 {
+  0% { transform: scale(1); filter: none; }
+  37.500% { transform: scale(1); filter: none; }
+  39.500% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  48.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  50.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-6 { animation-name: glow-6; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-6 {
+  0% { transform: scale(1); filter: none; }
+  50.000% { transform: scale(1); filter: none; }
+  52.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  73.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  75.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-18 { animation-name: glow-18; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-18 {
+  0% { transform: scale(1); filter: none; }
+  62.500% { transform: scale(1); filter: none; }
+  64.500% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  73.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  75.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-12 { animation-name: glow-12; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-12 {
+  0% { transform: scale(1); filter: none; }
+  75.000% { transform: scale(1); filter: none; }
+  77.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  98.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  100.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-27 { animation-name: glow-27; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-27 {
+  0% { transform: scale(1); filter: none; }
+  87.500% { transform: scale(1); filter: none; }
+  89.500% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  98.000% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  100.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#cap-step0 { animation-name: cap-step0; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-step0 {
+  0% { opacity: 0; }
+  0.000% { opacity: 0; }
+  2.000% { opacity: 1; }
+  23.000% { opacity: 1; }
+  25.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-step1 { animation-name: cap-step1; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-step1 {
+  0% { opacity: 0; }
+  25.000% { opacity: 0; }
+  27.000% { opacity: 1; }
+  48.000% { opacity: 1; }
+  50.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-step2 { animation-name: cap-step2; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-step2 {
+  0% { opacity: 0; }
+  50.000% { opacity: 0; }
+  52.000% { opacity: 1; }
+  73.000% { opacity: 1; }
+  75.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-step3 { animation-name: cap-step3; animation-duration: 10.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-step3 {
+  0% { opacity: 0; }
+  75.000% { opacity: 0; }
+  77.000% { opacity: 1; }
+  98.000% { opacity: 1; }
+  100.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
 </style>
 </head>
 <body>
@@ -404,9 +299,7 @@
       <g id="background">
         <g class="bg-node"><rect x="398.99" y="100.85" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="116.55">AA-1 Core</tspan></text></g><g class="bg-node"><rect x="398.99" y="127.74" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="143.44">AA-1 GW</tspan></text></g><g class="bg-node"><rect x="636.58" y="251.88" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="267.57">AA-2 Core</tspan></text></g><g class="bg-node"><rect x="636.58" y="278.77" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="294.47">AA-2 GW</tspan></text></g><g class="bg-node"><rect x="608.89" y="430.00" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="445.70">AA-3 Core</tspan></text></g><g class="bg-node"><rect x="608.89" y="456.90" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="466.94">AA-3 GW</tspan><tspan x="661.73" y="477.57">(C-AA)</tspan></text></g><g class="bg-node"><rect x="298.00" y="430.00" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="445.70">AA-4 Core</tspan></text></g><g class="bg-node"><rect x="298.00" y="456.90" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="466.94">AA-4 GW</tspan><tspan x="350.84" y="477.57">(L-AA)</tspan></text></g><g class="bg-node"><rect x="250.08" y="258.35" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="274.04">AA-17 Core</tspan></text></g><g class="bg-node"><rect x="250.08" y="285.24" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="300.94">AA-17 GW</tspan></text></g><g class="bg-node"><rect x="240.47" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="298.12" y="28.36">FIP-1</tspan></text></g><g class="bg-node"><rect x="782.71" y="252.13" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="280.49">FIP-3</tspan></text></g><g class="bg-node"><rect x="394.19" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="28.36">FIP-2</tspan></text></g><g class="bg-node"><rect x="547.91" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="605.55" y="28.36">FIP-3</tspan></text></g><g class="bg-node"><rect x="782.71" y="176.49" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="204.85">FIP-2</tspan></text></g><g class="bg-node"><rect x="782.71" y="327.77" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="356.13">FIP-4</tspan></text></g><g class="bg-node"><rect x="33.92" y="267.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="295.36">FIP-5</tspan></text></g><g class="bg-node"><rect x="33.92" y="191.36" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="219.73">FIP-4</tspan></text></g><g class="bg-node"><rect x="33.92" y="342.64" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="371.00">FIP-6</tspan></text></g><g class="bg-node"><circle cx="350.84" cy="681.54" r="8.07" fill="none" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="689.61" x2="350.84" y2="704.74" stroke="#333" stroke-width="1.6"/><line x1="336.43" y1="693.40" x2="365.25" y2="693.40" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="336.43" y2="723.90" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="365.25" y2="723.90" stroke="#333" stroke-width="1.6"/><text x="350.84" y="737.90" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Priya</text></g><g class="bg-node"><rect x="298.00" y="572.62" width="115.29" height="50.43" fill="#0050ef" stroke="#001DBC" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="355.65" y="600.99">FIU</tspan></text></g><path class="bg-edge" d="M 451.83 100.85 L 298.12 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 451.83 100.85 L 451.83 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 451.83 100.85 L 605.55 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 201.70" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 277.34" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 352.98" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 285.24 L 149.21 216.58" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 285.24 L 149.21 292.21" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 291.96 L 149.21 367.85" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/>
       </g>
-      <g id="foreground-arrows">
-        <path id="s1" class="arrow" d="M 350.84 673.47 L 661.73 483.79" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-s1)" style="--len:364.19;"/><circle r="5" fill="#3b6fd6" id="dot-s1" class="dot" style="offset-path: path('M 350.84 673.47 L 661.73 483.79');"/><path id="s2a" class="arrow" d="M 661.73 456.90 L 451.83 127.74" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-s2a)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" id="dot-s2a" class="dot" style="offset-path: path('M 661.73 456.90 L 451.83 127.74');"/><path id="s2b" class="arrow" d="M 451.83 100.85 L 298.12 50.43" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-s2b)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" id="dot-s2b" class="dot" style="offset-path: path('M 451.83 100.85 L 298.12 50.43');"/><path id="s3a" class="arrow" d="M 661.73 456.90 L 689.42 305.66" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-s3a)" style="--len:153.75;"/><circle r="5" fill="#e8590c" id="dot-s3a" class="dot" style="offset-path: path('M 661.73 456.90 L 689.42 305.66');"/><path id="s3b" class="arrow" d="M 742.26 278.77 L 782.71 352.98" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-s3b)" style="--len:84.52;"/><circle r="5" fill="#e8590c" id="dot-s3b" class="dot" style="offset-path: path('M 742.26 278.77 L 782.71 352.98');"/><path id="s4a" class="arrow" d="M 608.89 470.34 L 355.76 298.69" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-s4a)" style="--len:305.85;"/><circle r="5" fill="#9c36b5" id="dot-s4a" class="dot" style="offset-path: path('M 608.89 470.34 L 355.76 298.69');"/><path id="s4b" class="arrow" d="M 250.08 291.96 L 149.21 367.85" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-s4b)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" id="dot-s4b" class="dot" style="offset-path: path('M 250.08 291.96 L 149.21 367.85');"/>
-      </g>
+      <g id="foreground-arrows"><path id="s1" class="arrow" d="M 350.84 673.47 L 661.73 483.79" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-s1)" style="--len:364.19;"/><circle r="5" fill="#3b6fd6" id="dot-s1" class="dot" style="offset-path: path('M 350.84 673.47 L 661.73 483.79');"/><path id="s2a" class="arrow" d="M 661.73 456.90 L 451.83 127.74" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-s2a)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" id="dot-s2a" class="dot" style="offset-path: path('M 661.73 456.90 L 451.83 127.74');"/><path id="s2b" class="arrow" d="M 451.83 100.85 L 298.12 50.43" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-s2b)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" id="dot-s2b" class="dot" style="offset-path: path('M 451.83 100.85 L 298.12 50.43');"/><path id="s3a" class="arrow" d="M 661.73 456.90 L 689.42 305.66" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-s3a)" style="--len:153.75;"/><circle r="5" fill="#e8590c" id="dot-s3a" class="dot" style="offset-path: path('M 661.73 456.90 L 689.42 305.66');"/><path id="s3b" class="arrow" d="M 742.26 278.77 L 782.71 352.98" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-s3b)" style="--len:84.52;"/><circle r="5" fill="#e8590c" id="dot-s3b" class="dot" style="offset-path: path('M 742.26 278.77 L 782.71 352.98');"/><path id="s4a" class="arrow" d="M 608.89 470.34 L 355.76 298.69" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-s4a)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" id="dot-s4a" class="dot" style="offset-path: path('M 608.89 470.34 L 355.76 298.69');"/><path id="s4b" class="arrow" d="M 250.08 291.96 L 149.21 367.85" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-s4b)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" id="dot-s4b" class="dot" style="offset-path: path('M 250.08 291.96 L 149.21 367.85');"/></g>
       <g id="foreground-nodes">
         <g id="hl-31" class="hl-node" style="transform-origin:350.84px 698.69px;"><circle cx="350.84" cy="681.54" r="8.07" fill="none" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="689.61" x2="350.84" y2="704.74" stroke="#333" stroke-width="1.6"/><line x1="336.43" y1="693.40" x2="365.25" y2="693.40" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="336.43" y2="723.90" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="365.25" y2="723.90" stroke="#333" stroke-width="1.6"/><text x="350.84" y="737.90" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Priya</text></g><g id="hl-7" class="hl-node" style="transform-origin:661.73px 443.45px;"><rect x="608.89" y="430.00" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="445.70">AA-3 Core</tspan></text></g><g id="hl-8" class="hl-node" style="transform-origin:661.73px 470.34px;"><rect x="608.89" y="456.90" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="466.94">AA-3 GW</tspan><tspan x="661.73" y="477.57">(C-AA)</tspan></text></g><g id="hl-3" class="hl-node" style="transform-origin:451.83px 114.30px;"><rect x="398.99" y="100.85" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="116.55">AA-1 Core</tspan></text></g><g id="hl-13" class="hl-node" style="transform-origin:298.12px 25.21px;"><rect x="240.47" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="298.12" y="28.36">FIP-1</tspan></text></g><g id="hl-6" class="hl-node" style="transform-origin:689.42px 292.22px;"><rect x="636.58" y="278.77" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="294.47">AA-2 GW</tspan></text></g><g id="hl-18" class="hl-node" style="transform-origin:840.36px 352.98px;"><rect x="782.71" y="327.77" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="356.13">FIP-4</tspan></text></g><g id="hl-12" class="hl-node" style="transform-origin:302.92px 298.69px;"><rect x="250.08" y="285.24" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="300.94">AA-17 GW</tspan></text></g><g id="hl-27" class="hl-node" style="transform-origin:91.56px 367.85px;"><rect x="33.92" y="342.64" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="371.00">FIP-6</tspan></text></g>
       </g>
@@ -416,7 +309,7 @@
     </svg>
   </div>
   <div class="caption-box">
-    <div id="cap-step0" class="caption"><div>① Priya uses AA to discover her accounts</div></div><div id="cap-step1" class="caption"><div>② AA-3 asks AA-1 to discover Priya’s accounts</div><div>② AA-1 calls /Discover on FIP-1</div></div><div id="cap-step2" class="caption"><div>③ AA-3 asks AA-2 to discover Priya’s accounts</div><div>③ AA-2 calls /Discover on FIP-4</div></div><div id="cap-step3" class="caption"><div>④ AA-3 asks AA-17 to discover Priya’s accounts</div><div>④ AA-17 calls /Discover on FIP-6</div></div>
+    <div id="cap-step0" class="caption"><div>① Priya uses AA to discover her accounts</div><div id="cap-step1" class="caption"><div>② AA-3 asks AA-1 to discover Priya’s accounts</div><div id="cap-step2" class="caption"><div>③ AA-3 asks AA-2 to discover Priya’s accounts</div><div id="cap-step3" class="caption"><div>④ AA-3 asks AA-17 to discover Priya’s accounts</div></div><div>② AA-1 calls /Discover on FIP-1</div></div><div>③ AA-2 calls /Discover on FIP-4</div></div><div>④ AA-17 calls /Discover on FIP-6</div></div>
   </div>
   <div class="legend">
     <span><i class="dotline" style="border-color:#3b6fd6;"></i>Priya → AA-3 request</span>

@@ -1,0 +1,211 @@
+{
+  "page": "1_Priya_finds_her_customerAA.html",
+  "duration_s": 8.0,
+  "arrows": [
+    {
+      "id": "a1",
+      "flow": "request",
+      "d": "M 350.84 673.47 L 355.65 623.05",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 0.0,
+        "end": 0.64,
+        "fade": 0.024
+      },
+      "dot": {
+        "start": 0.16,
+        "end": 1.12,
+        "fade_in": 0.04,
+        "fade_out": 0.08
+      }
+    },
+    {
+      "id": "a2",
+      "flow": "request",
+      "d": "M 340.65 572.62 L 335.84 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 1.6,
+        "end": 2.24,
+        "fade": 0.024
+      },
+      "dot": {
+        "start": 1.76,
+        "end": 2.72,
+        "fade_in": 0.04,
+        "fade_out": 0.08
+      },
+      "label": [
+        {
+          "show": 1.6,
+          "hide": null,
+          "fade": 0.024
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "flow": "discovery",
+      "d": "M 403.68 443.45 L 608.89 443.45",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 3.2,
+        "end": 3.84,
+        "fade": 0.024
+      },
+      "dot": {
+        "start": 3.36,
+        "end": 4.32,
+        "fade_in": 0.04,
+        "fade_out": 0.08
+      }
+    },
+    {
+      "id": "a4",
+      "flow": "consent",
+      "d": "M 365.84 483.79 L 370.65 572.62",
+      "width": 2.4,
+      "dashed": true,
+      "draw": {
+        "start": 4.8,
+        "end": 5.44,
+        "fade": 0.024
+      },
+      "dot": {
+        "start": 4.96,
+        "end": 5.92,
+        "fade_in": 0.04,
+        "fade_out": 0.08
+      },
+      "label": [
+        {
+          "show": 4.8,
+          "hide": null,
+          "fade": 0.024
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "flow": "consent",
+      "d": "M 413.29 592.79 L 661.73 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 6.4,
+        "end": 7.04,
+        "fade": 0.024
+      },
+      "dot": {
+        "start": 6.56,
+        "end": 7.52,
+        "fade_in": 0.04,
+        "fade_out": 0.08
+      }
+    }
+  ],
+  "glows": {
+    "hl-31": {
+      "color": "var(--dgm-ink)",
+      "windows": [
+        {
+          "on": 0.0,
+          "off": 1.6,
+          "ramp": 0.16
+        }
+      ]
+    },
+    "hl-32": {
+      "color": "var(--dgm-fiu-stroke)",
+      "windows": [
+        {
+          "on": 0.0,
+          "off": 3.2,
+          "ramp": 0.16
+        },
+        {
+          "on": 4.8,
+          "off": 8.0,
+          "ramp": 0.16
+        }
+      ]
+    },
+    "hl-9": {
+      "color": "var(--dgm-laa-stroke)",
+      "windows": [
+        {
+          "on": 1.6,
+          "off": 6.4,
+          "ramp": 0.16
+        }
+      ]
+    },
+    "hl-10": {
+      "color": "var(--dgm-laa-stroke)",
+      "windows": [
+        {
+          "on": 1.6,
+          "off": 6.4,
+          "ramp": 0.16
+        }
+      ]
+    },
+    "hl-7": {
+      "color": "var(--flow-consent)",
+      "windows": [
+        {
+          "on": 3.2,
+          "off": 4.8,
+          "ramp": 0.16
+        },
+        {
+          "on": 6.4,
+          "off": 8.0,
+          "ramp": 0.16
+        }
+      ]
+    },
+    "hl-8": {
+      "color": "var(--flow-consent)",
+      "windows": [
+        {
+          "on": 3.2,
+          "off": 4.8,
+          "ramp": 0.16
+        },
+        {
+          "on": 6.4,
+          "off": 8.0,
+          "ramp": 0.16
+        }
+      ]
+    }
+  },
+  "captions": [
+    {
+      "id": "cap-step0",
+      "text": "① Priya connects to FIU and queries L-AA for her account",
+      "windows": [
+        {
+          "show": 0.0,
+          "hide": 3.2,
+          "fade": 0.16
+        }
+      ]
+    },
+    {
+      "id": "cap-step1",
+      "text": "② L-AA finds the account in AA-3 and redirects the FIU to connect to AA-3 (C-AA)",
+      "windows": [
+        {
+          "show": 3.2,
+          "hide": 8.0,
+          "fade": 0.16
+        }
+      ]
+    }
+  ]
+}

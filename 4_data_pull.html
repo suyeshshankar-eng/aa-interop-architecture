@@ -5,1430 +5,1187 @@
 <title>AA Ecosystem — The Data Pull</title>
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/scenario.css">
+<link rel="stylesheet" href="assets/diagram-colors.css">
 <style>
   /* Page-specific caption sizing; shared chrome lives in assets/scenario.css */
   .caption-box { min-height: 40px; }
   .caption { font-size: 13.5px; padding: 8px 14px; }
-
-    #d1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #d1 { animation-name: draw-d1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-d1 {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      0.000% { opacity: 0; stroke-dashoffset: var(--len); }
-      0.060% { opacity: 1; }
-      1.300% { stroke-dashoffset: 0; opacity: 1; }
-      1.500% { stroke-dashoffset: 0; opacity: 1; }
-      1.510% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-d1 { animation-name: dot-d1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-d1 {
-      0%   { offset-distance: 0%; opacity: 0; }
-      0.110% { offset-distance: 0%; opacity: 0; }
-      0.260% { opacity: 1; }
-      1.300% { offset-distance: 100%; opacity: 1; }
-      1.500% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-d1 { animation-name: label-d1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-d1 {
-          0%   { opacity: 0; }
-          0.000% { opacity: 0; }
-          0.060% { opacity: 1; }
-          1.500% { opacity: 1; }
-          1.510% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #d2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #d2a { animation-name: draw-d2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-d2a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      5.882% { opacity: 0; stroke-dashoffset: var(--len); }
-      5.942% { opacity: 1; }
-      7.182% { stroke-dashoffset: 0; opacity: 1; }
-      7.382% { stroke-dashoffset: 0; opacity: 1; }
-      7.392% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-d2a { animation-name: dot-d2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-d2a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      5.992% { offset-distance: 0%; opacity: 0; }
-      6.142% { opacity: 1; }
-      7.182% { offset-distance: 100%; opacity: 1; }
-      7.382% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-d2a { animation-name: label-d2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-d2a {
-          0%   { opacity: 0; }
-          5.882% { opacity: 0; }
-          5.942% { opacity: 1; }
-          7.382% { opacity: 1; }
-          7.392% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #d2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #d2b { animation-name: draw-d2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-d2b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      8.824% { opacity: 0; stroke-dashoffset: var(--len); }
-      8.884% { opacity: 1; }
-      10.124% { stroke-dashoffset: 0; opacity: 1; }
-      10.324% { stroke-dashoffset: 0; opacity: 1; }
-      10.334% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-d2b { animation-name: dot-d2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-d2b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      8.934% { offset-distance: 0%; opacity: 0; }
-      9.084% { opacity: 1; }
-      10.124% { offset-distance: 100%; opacity: 1; }
-      10.324% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-d2b { animation-name: label-d2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-d2b {
-          0%   { opacity: 0; }
-          8.824% { opacity: 0; }
-          8.884% { opacity: 1; }
-          10.324% { opacity: 1; }
-          10.334% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #d3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #d3a { animation-name: draw-d3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-d3a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      11.765% { opacity: 0; stroke-dashoffset: var(--len); }
-      11.825% { opacity: 1; }
-      13.065% { stroke-dashoffset: 0; opacity: 1; }
-      13.265% { stroke-dashoffset: 0; opacity: 1; }
-      13.275% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-d3a { animation-name: dot-d3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-d3a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      11.875% { offset-distance: 0%; opacity: 0; }
-      12.025% { opacity: 1; }
-      13.065% { offset-distance: 100%; opacity: 1; }
-      13.265% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-d3a { animation-name: label-d3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-d3a {
-          0%   { opacity: 0; }
-          11.765% { opacity: 0; }
-          11.825% { opacity: 1; }
-          13.265% { opacity: 1; }
-          13.275% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #d3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #d3b { animation-name: draw-d3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-d3b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      14.706% { opacity: 0; stroke-dashoffset: var(--len); }
-      14.766% { opacity: 1; }
-      16.006% { stroke-dashoffset: 0; opacity: 1; }
-      16.206% { stroke-dashoffset: 0; opacity: 1; }
-      16.216% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-d3b { animation-name: dot-d3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-d3b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      14.816% { offset-distance: 0%; opacity: 0; }
-      14.966% { opacity: 1; }
-      16.006% { offset-distance: 100%; opacity: 1; }
-      16.206% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-d3b { animation-name: label-d3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-d3b {
-          0%   { opacity: 0; }
-          14.706% { opacity: 0; }
-          14.766% { opacity: 1; }
-          16.206% { opacity: 1; }
-          16.216% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #d4a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #d4a { animation-name: draw-d4a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-d4a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      17.647% { opacity: 0; stroke-dashoffset: var(--len); }
-      17.707% { opacity: 1; }
-      18.947% { stroke-dashoffset: 0; opacity: 1; }
-      19.147% { stroke-dashoffset: 0; opacity: 1; }
-      19.157% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-d4a { animation-name: dot-d4a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-d4a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      17.757% { offset-distance: 0%; opacity: 0; }
-      17.907% { opacity: 1; }
-      18.947% { offset-distance: 100%; opacity: 1; }
-      19.147% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-d4a { animation-name: label-d4a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-d4a {
-          0%   { opacity: 0; }
-          17.647% { opacity: 0; }
-          17.707% { opacity: 1; }
-          19.147% { opacity: 1; }
-          19.157% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #d4b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #d4b { animation-name: draw-d4b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-d4b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      20.588% { opacity: 0; stroke-dashoffset: var(--len); }
-      20.648% { opacity: 1; }
-      21.888% { stroke-dashoffset: 0; opacity: 1; }
-      22.088% { stroke-dashoffset: 0; opacity: 1; }
-      22.098% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-d4b { animation-name: dot-d4b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-d4b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      20.698% { offset-distance: 0%; opacity: 0; }
-      20.848% { opacity: 1; }
-      21.888% { offset-distance: 100%; opacity: 1; }
-      22.088% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-d4b { animation-name: label-d4b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-d4b {
-          0%   { opacity: 0; }
-          20.588% { opacity: 0; }
-          20.648% { opacity: 1; }
-          22.088% { opacity: 1; }
-          22.098% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #e1a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #e1a { animation-name: draw-e1a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-e1a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      23.529% { opacity: 0; stroke-dashoffset: var(--len); }
-      23.589% { opacity: 1; }
-      24.829% { stroke-dashoffset: 0; opacity: 1; }
-      25.029% { stroke-dashoffset: 0; opacity: 1; }
-      25.039% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-e1a { animation-name: dot-e1a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-e1a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      23.639% { offset-distance: 0%; opacity: 0; }
-      23.789% { opacity: 1; }
-      24.829% { offset-distance: 100%; opacity: 1; }
-      25.029% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-e1a { animation-name: label-e1a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-e1a {
-          0%   { opacity: 0; }
-          23.529% { opacity: 0; }
-          23.589% { opacity: 1; }
-          25.029% { opacity: 1; }
-          25.039% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #e1b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #e1b { animation-name: draw-e1b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-e1b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      26.471% { opacity: 0; stroke-dashoffset: var(--len); }
-      26.531% { opacity: 1; }
-      27.771% { stroke-dashoffset: 0; opacity: 1; }
-      27.971% { stroke-dashoffset: 0; opacity: 1; }
-      27.981% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-e1b { animation-name: dot-e1b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-e1b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      26.581% { offset-distance: 0%; opacity: 0; }
-      26.731% { opacity: 1; }
-      27.771% { offset-distance: 100%; opacity: 1; }
-      27.971% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-e1b { animation-name: label-e1b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-e1b {
-          0%   { opacity: 0; }
-          26.471% { opacity: 0; }
-          26.531% { opacity: 1; }
-          27.971% { opacity: 1; }
-          27.981% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #e2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #e2a { animation-name: draw-e2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-e2a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      29.412% { opacity: 0; stroke-dashoffset: var(--len); }
-      29.472% { opacity: 1; }
-      30.712% { stroke-dashoffset: 0; opacity: 1; }
-      30.912% { stroke-dashoffset: 0; opacity: 1; }
-      30.922% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-e2a { animation-name: dot-e2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-e2a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      29.522% { offset-distance: 0%; opacity: 0; }
-      29.672% { opacity: 1; }
-      30.712% { offset-distance: 100%; opacity: 1; }
-      30.912% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-e2a { animation-name: label-e2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-e2a {
-          0%   { opacity: 0; }
-          29.412% { opacity: 0; }
-          29.472% { opacity: 1; }
-          30.912% { opacity: 1; }
-          30.922% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #e2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #e2b { animation-name: draw-e2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-e2b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      32.353% { opacity: 0; stroke-dashoffset: var(--len); }
-      32.413% { opacity: 1; }
-      33.653% { stroke-dashoffset: 0; opacity: 1; }
-      33.853% { stroke-dashoffset: 0; opacity: 1; }
-      33.863% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-e2b { animation-name: dot-e2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-e2b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      32.463% { offset-distance: 0%; opacity: 0; }
-      32.613% { opacity: 1; }
-      33.653% { offset-distance: 100%; opacity: 1; }
-      33.853% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-e2b { animation-name: label-e2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-e2b {
-          0%   { opacity: 0; }
-          32.353% { opacity: 0; }
-          32.413% { opacity: 1; }
-          33.853% { opacity: 1; }
-          33.863% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #e3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #e3a { animation-name: draw-e3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-e3a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      35.294% { opacity: 0; stroke-dashoffset: var(--len); }
-      35.354% { opacity: 1; }
-      36.594% { stroke-dashoffset: 0; opacity: 1; }
-      36.794% { stroke-dashoffset: 0; opacity: 1; }
-      36.804% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-e3a { animation-name: dot-e3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-e3a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      35.404% { offset-distance: 0%; opacity: 0; }
-      35.554% { opacity: 1; }
-      36.594% { offset-distance: 100%; opacity: 1; }
-      36.794% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-e3a { animation-name: label-e3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-e3a {
-          0%   { opacity: 0; }
-          35.294% { opacity: 0; }
-          35.354% { opacity: 1; }
-          36.794% { opacity: 1; }
-          36.804% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #e3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #e3b { animation-name: draw-e3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-e3b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      38.235% { opacity: 0; stroke-dashoffset: var(--len); }
-      38.295% { opacity: 1; }
-      39.535% { stroke-dashoffset: 0; opacity: 1; }
-      39.735% { stroke-dashoffset: 0; opacity: 1; }
-      39.745% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-e3b { animation-name: dot-e3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-e3b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      38.345% { offset-distance: 0%; opacity: 0; }
-      38.495% { opacity: 1; }
-      39.535% { offset-distance: 100%; opacity: 1; }
-      39.735% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-e3b { animation-name: label-e3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-e3b {
-          0%   { opacity: 0; }
-          38.235% { opacity: 0; }
-          38.295% { opacity: 1; }
-          39.735% { opacity: 1; }
-          39.745% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #e4 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #e4 { animation-name: draw-e4; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-e4 {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      41.176% { opacity: 0; stroke-dashoffset: var(--len); }
-      41.236% { opacity: 1; }
-      42.476% { stroke-dashoffset: 0; opacity: 1; }
-      42.676% { stroke-dashoffset: 0; opacity: 1; }
-      42.686% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-e4 { animation-name: dot-e4; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-e4 {
-      0%   { offset-distance: 0%; opacity: 0; }
-      41.286% { offset-distance: 0%; opacity: 0; }
-      41.436% { opacity: 1; }
-      42.476% { offset-distance: 100%; opacity: 1; }
-      42.676% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-e4 { animation-name: label-e4; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-e4 {
-          0%   { opacity: 0; }
-          41.176% { opacity: 0; }
-          41.236% { opacity: 1; }
-          42.676% { opacity: 1; }
-          42.686% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #f1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #f1 { animation-name: draw-f1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-f1 {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      47.059% { opacity: 0; stroke-dashoffset: var(--len); }
-      47.119% { opacity: 1; }
-      48.359% { stroke-dashoffset: 0; opacity: 1; }
-      48.559% { stroke-dashoffset: 0; opacity: 1; }
-      48.569% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-f1 { animation-name: dot-f1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-f1 {
-      0%   { offset-distance: 0%; opacity: 0; }
-      47.169% { offset-distance: 0%; opacity: 0; }
-      47.319% { opacity: 1; }
-      48.359% { offset-distance: 100%; opacity: 1; }
-      48.559% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-f1 { animation-name: label-f1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-f1 {
-          0%   { opacity: 0; }
-          47.059% { opacity: 0; }
-          47.119% { opacity: 1; }
-          48.559% { opacity: 1; }
-          48.569% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #f2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #f2a { animation-name: draw-f2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-f2a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      52.941% { opacity: 0; stroke-dashoffset: var(--len); }
-      53.001% { opacity: 1; }
-      54.241% { stroke-dashoffset: 0; opacity: 1; }
-      54.441% { stroke-dashoffset: 0; opacity: 1; }
-      54.451% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-f2a { animation-name: dot-f2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-f2a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      53.051% { offset-distance: 0%; opacity: 0; }
-      53.201% { opacity: 1; }
-      54.241% { offset-distance: 100%; opacity: 1; }
-      54.441% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-f2a { animation-name: label-f2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-f2a {
-          0%   { opacity: 0; }
-          52.941% { opacity: 0; }
-          53.001% { opacity: 1; }
-          54.441% { opacity: 1; }
-          54.451% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #f2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #f2b { animation-name: draw-f2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-f2b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      55.882% { opacity: 0; stroke-dashoffset: var(--len); }
-      55.942% { opacity: 1; }
-      57.182% { stroke-dashoffset: 0; opacity: 1; }
-      57.382% { stroke-dashoffset: 0; opacity: 1; }
-      57.392% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-f2b { animation-name: dot-f2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-f2b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      55.992% { offset-distance: 0%; opacity: 0; }
-      56.142% { opacity: 1; }
-      57.182% { offset-distance: 100%; opacity: 1; }
-      57.382% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-f2b { animation-name: label-f2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-f2b {
-          0%   { opacity: 0; }
-          55.882% { opacity: 0; }
-          55.942% { opacity: 1; }
-          57.382% { opacity: 1; }
-          57.392% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #f3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #f3a { animation-name: draw-f3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-f3a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      58.824% { opacity: 0; stroke-dashoffset: var(--len); }
-      58.884% { opacity: 1; }
-      60.124% { stroke-dashoffset: 0; opacity: 1; }
-      60.324% { stroke-dashoffset: 0; opacity: 1; }
-      60.334% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-f3a { animation-name: dot-f3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-f3a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      58.934% { offset-distance: 0%; opacity: 0; }
-      59.084% { opacity: 1; }
-      60.124% { offset-distance: 100%; opacity: 1; }
-      60.324% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-f3a { animation-name: label-f3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-f3a {
-          0%   { opacity: 0; }
-          58.824% { opacity: 0; }
-          58.884% { opacity: 1; }
-          60.324% { opacity: 1; }
-          60.334% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #f3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #f3b { animation-name: draw-f3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-f3b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      60.784% { opacity: 0; stroke-dashoffset: var(--len); }
-      60.844% { opacity: 1; }
-      62.084% { stroke-dashoffset: 0; opacity: 1; }
-      62.284% { stroke-dashoffset: 0; opacity: 1; }
-      62.294% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-f3b { animation-name: dot-f3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-f3b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      60.894% { offset-distance: 0%; opacity: 0; }
-      61.044% { opacity: 1; }
-      62.084% { offset-distance: 100%; opacity: 1; }
-      62.284% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-f3b { animation-name: label-f3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-f3b {
-          0%   { opacity: 0; }
-          60.784% { opacity: 0; }
-          60.844% { opacity: 1; }
-          62.284% { opacity: 1; }
-          62.294% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #f3c { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #f3c { animation-name: draw-f3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-f3c {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      62.745% { opacity: 0; stroke-dashoffset: var(--len); }
-      62.805% { opacity: 1; }
-      64.045% { stroke-dashoffset: 0; opacity: 1; }
-      64.245% { stroke-dashoffset: 0; opacity: 1; }
-      64.255% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-f3c { animation-name: dot-f3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-f3c {
-      0%   { offset-distance: 0%; opacity: 0; }
-      62.855% { offset-distance: 0%; opacity: 0; }
-      63.005% { opacity: 1; }
-      64.045% { offset-distance: 100%; opacity: 1; }
-      64.245% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-f3c { animation-name: label-f3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-f3c {
-          0%   { opacity: 0; }
-          62.745% { opacity: 0; }
-          62.805% { opacity: 1; }
-          64.245% { opacity: 1; }
-          64.255% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #g1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #g1 { animation-name: draw-g1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-g1 {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      64.706% { opacity: 0; stroke-dashoffset: var(--len); }
-      64.766% { opacity: 1; }
-      66.006% { stroke-dashoffset: 0; opacity: 1; }
-      66.206% { stroke-dashoffset: 0; opacity: 1; }
-      66.216% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-g1 { animation-name: dot-g1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-g1 {
-      0%   { offset-distance: 0%; opacity: 0; }
-      64.816% { offset-distance: 0%; opacity: 0; }
-      64.966% { opacity: 1; }
-      66.006% { offset-distance: 100%; opacity: 1; }
-      66.206% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-g1 { animation-name: label-g1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-g1 {
-          0%   { opacity: 0; }
-          64.706% { opacity: 0; }
-          64.766% { opacity: 1; }
-          66.206% { opacity: 1; }
-          66.216% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #g2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #g2a { animation-name: draw-g2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-g2a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      70.588% { opacity: 0; stroke-dashoffset: var(--len); }
-      70.648% { opacity: 1; }
-      71.888% { stroke-dashoffset: 0; opacity: 1; }
-      72.088% { stroke-dashoffset: 0; opacity: 1; }
-      72.098% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-g2a { animation-name: dot-g2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-g2a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      70.698% { offset-distance: 0%; opacity: 0; }
-      70.848% { opacity: 1; }
-      71.888% { offset-distance: 100%; opacity: 1; }
-      72.088% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-g2a { animation-name: label-g2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-g2a {
-          0%   { opacity: 0; }
-          70.588% { opacity: 0; }
-          70.648% { opacity: 1; }
-          72.088% { opacity: 1; }
-          72.098% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #g2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #g2b { animation-name: draw-g2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-g2b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      73.529% { opacity: 0; stroke-dashoffset: var(--len); }
-      73.589% { opacity: 1; }
-      74.829% { stroke-dashoffset: 0; opacity: 1; }
-      75.029% { stroke-dashoffset: 0; opacity: 1; }
-      75.039% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-g2b { animation-name: dot-g2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-g2b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      73.639% { offset-distance: 0%; opacity: 0; }
-      73.789% { opacity: 1; }
-      74.829% { offset-distance: 100%; opacity: 1; }
-      75.029% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-g2b { animation-name: label-g2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-g2b {
-          0%   { opacity: 0; }
-          73.529% { opacity: 0; }
-          73.589% { opacity: 1; }
-          75.029% { opacity: 1; }
-          75.039% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #g3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #g3a { animation-name: draw-g3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-g3a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      76.471% { opacity: 0; stroke-dashoffset: var(--len); }
-      76.531% { opacity: 1; }
-      77.771% { stroke-dashoffset: 0; opacity: 1; }
-      77.971% { stroke-dashoffset: 0; opacity: 1; }
-      77.981% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-g3a { animation-name: dot-g3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-g3a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      76.581% { offset-distance: 0%; opacity: 0; }
-      76.731% { opacity: 1; }
-      77.771% { offset-distance: 100%; opacity: 1; }
-      77.971% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-g3a { animation-name: label-g3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-g3a {
-          0%   { opacity: 0; }
-          76.471% { opacity: 0; }
-          76.531% { opacity: 1; }
-          77.971% { opacity: 1; }
-          77.981% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #g3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #g3b { animation-name: draw-g3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-g3b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      78.431% { opacity: 0; stroke-dashoffset: var(--len); }
-      78.491% { opacity: 1; }
-      79.731% { stroke-dashoffset: 0; opacity: 1; }
-      79.931% { stroke-dashoffset: 0; opacity: 1; }
-      79.941% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-g3b { animation-name: dot-g3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-g3b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      78.541% { offset-distance: 0%; opacity: 0; }
-      78.691% { opacity: 1; }
-      79.731% { offset-distance: 100%; opacity: 1; }
-      79.931% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-g3b { animation-name: label-g3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-g3b {
-          0%   { opacity: 0; }
-          78.431% { opacity: 0; }
-          78.491% { opacity: 1; }
-          79.931% { opacity: 1; }
-          79.941% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #g3c { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #g3c { animation-name: draw-g3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-g3c {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      80.392% { opacity: 0; stroke-dashoffset: var(--len); }
-      80.452% { opacity: 1; }
-      81.692% { stroke-dashoffset: 0; opacity: 1; }
-      81.892% { stroke-dashoffset: 0; opacity: 1; }
-      81.902% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-g3c { animation-name: dot-g3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-g3c {
-      0%   { offset-distance: 0%; opacity: 0; }
-      80.502% { offset-distance: 0%; opacity: 0; }
-      80.652% { opacity: 1; }
-      81.692% { offset-distance: 100%; opacity: 1; }
-      81.892% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-g3c { animation-name: label-g3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-g3c {
-          0%   { opacity: 0; }
-          80.392% { opacity: 0; }
-          80.452% { opacity: 1; }
-          81.892% { opacity: 1; }
-          81.902% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #h1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #h1 { animation-name: draw-h1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-h1 {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      82.353% { opacity: 0; stroke-dashoffset: var(--len); }
-      82.413% { opacity: 1; }
-      83.653% { stroke-dashoffset: 0; opacity: 1; }
-      83.853% { stroke-dashoffset: 0; opacity: 1; }
-      83.863% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-h1 { animation-name: dot-h1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-h1 {
-      0%   { offset-distance: 0%; opacity: 0; }
-      82.463% { offset-distance: 0%; opacity: 0; }
-      82.613% { opacity: 1; }
-      83.653% { offset-distance: 100%; opacity: 1; }
-      83.853% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-h1 { animation-name: label-h1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-h1 {
-          0%   { opacity: 0; }
-          82.353% { opacity: 0; }
-          82.413% { opacity: 1; }
-          83.853% { opacity: 1; }
-          83.863% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #h2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #h2a { animation-name: draw-h2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-h2a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      88.235% { opacity: 0; stroke-dashoffset: var(--len); }
-      88.295% { opacity: 1; }
-      89.535% { stroke-dashoffset: 0; opacity: 1; }
-      89.735% { stroke-dashoffset: 0; opacity: 1; }
-      89.745% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-h2a { animation-name: dot-h2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-h2a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      88.345% { offset-distance: 0%; opacity: 0; }
-      88.495% { opacity: 1; }
-      89.535% { offset-distance: 100%; opacity: 1; }
-      89.735% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-h2a { animation-name: label-h2a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-h2a {
-          0%   { opacity: 0; }
-          88.235% { opacity: 0; }
-          88.295% { opacity: 1; }
-          89.735% { opacity: 1; }
-          89.745% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #h2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #h2b { animation-name: draw-h2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-h2b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      91.176% { opacity: 0; stroke-dashoffset: var(--len); }
-      91.236% { opacity: 1; }
-      92.476% { stroke-dashoffset: 0; opacity: 1; }
-      92.676% { stroke-dashoffset: 0; opacity: 1; }
-      92.686% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-h2b { animation-name: dot-h2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-h2b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      91.286% { offset-distance: 0%; opacity: 0; }
-      91.436% { opacity: 1; }
-      92.476% { offset-distance: 100%; opacity: 1; }
-      92.676% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-h2b { animation-name: label-h2b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-h2b {
-          0%   { opacity: 0; }
-          91.176% { opacity: 0; }
-          91.236% { opacity: 1; }
-          92.676% { opacity: 1; }
-          92.686% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #h3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #h3a { animation-name: draw-h3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-h3a {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      94.118% { opacity: 0; stroke-dashoffset: var(--len); }
-      94.178% { opacity: 1; }
-      95.418% { stroke-dashoffset: 0; opacity: 1; }
-      95.618% { stroke-dashoffset: 0; opacity: 1; }
-      95.628% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-h3a { animation-name: dot-h3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-h3a {
-      0%   { offset-distance: 0%; opacity: 0; }
-      94.228% { offset-distance: 0%; opacity: 0; }
-      94.378% { opacity: 1; }
-      95.418% { offset-distance: 100%; opacity: 1; }
-      95.618% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-h3a { animation-name: label-h3a; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-h3a {
-          0%   { opacity: 0; }
-          94.118% { opacity: 0; }
-          94.178% { opacity: 1; }
-          95.618% { opacity: 1; }
-          95.628% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #h3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #h3b { animation-name: draw-h3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-h3b {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      96.078% { opacity: 0; stroke-dashoffset: var(--len); }
-      96.138% { opacity: 1; }
-      97.378% { stroke-dashoffset: 0; opacity: 1; }
-      97.578% { stroke-dashoffset: 0; opacity: 1; }
-      97.588% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-h3b { animation-name: dot-h3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-h3b {
-      0%   { offset-distance: 0%; opacity: 0; }
-      96.188% { offset-distance: 0%; opacity: 0; }
-      96.338% { opacity: 1; }
-      97.378% { offset-distance: 100%; opacity: 1; }
-      97.578% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-h3b { animation-name: label-h3b; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-h3b {
-          0%   { opacity: 0; }
-          96.078% { opacity: 0; }
-          96.138% { opacity: 1; }
-          97.578% { opacity: 1; }
-          97.588% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #h3c { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
-    #h3c { animation-name: draw-h3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes draw-h3c {
-      0%   { opacity: 0; stroke-dashoffset: var(--len); }
-      98.039% { opacity: 0; stroke-dashoffset: var(--len); }
-      98.099% { opacity: 1; }
-      99.339% { stroke-dashoffset: 0; opacity: 1; }
-      99.539% { stroke-dashoffset: 0; opacity: 1; }
-      99.549% { opacity: 0.2; }
-      100% { opacity: 0.2; }
-    }
-
-    #dot-h3c { animation-name: dot-h3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes dot-h3c {
-      0%   { offset-distance: 0%; opacity: 0; }
-      98.149% { offset-distance: 0%; opacity: 0; }
-      98.299% { opacity: 1; }
-      99.339% { offset-distance: 100%; opacity: 1; }
-      99.539% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-        #lbl-h3c { animation-name: label-h3c; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-        @keyframes label-h3c {
-          0%   { opacity: 0; }
-          98.039% { opacity: 0; }
-          98.099% { opacity: 1; }
-          99.539% { opacity: 1; }
-          99.549% { opacity: 0; }
-          100% { opacity: 0; }
-        }
-        
-
-    #cap-top0 { animation-name: cap-top0; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top0 {
-      0% { opacity: 0; }
-      0.000% { opacity: 0; }
-      0.250% { opacity: 1; }
-      5.582% { opacity: 1; }
-      5.882% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top1 { animation-name: cap-top1; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top1 {
-      0% { opacity: 0; }
-      5.882% { opacity: 0; }
-      6.132% { opacity: 1; }
-      11.465% { opacity: 1; }
-      11.765% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top2 { animation-name: cap-top2; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top2 {
-      0% { opacity: 0; }
-      11.765% { opacity: 0; }
-      12.015% { opacity: 1; }
-      17.347% { opacity: 1; }
-      17.647% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top3 { animation-name: cap-top3; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top3 {
-      0% { opacity: 0; }
-      17.647% { opacity: 0; }
-      17.897% { opacity: 1; }
-      23.229% { opacity: 1; }
-      23.529% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top4 { animation-name: cap-top4; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top4 {
-      0% { opacity: 0; }
-      23.529% { opacity: 0; }
-      23.779% { opacity: 1; }
-      29.112% { opacity: 1; }
-      29.412% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top5 { animation-name: cap-top5; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top5 {
-      0% { opacity: 0; }
-      29.412% { opacity: 0; }
-      29.662% { opacity: 1; }
-      34.994% { opacity: 1; }
-      35.294% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top6 { animation-name: cap-top6; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top6 {
-      0% { opacity: 0; }
-      35.294% { opacity: 0; }
-      35.544% { opacity: 1; }
-      40.876% { opacity: 1; }
-      41.176% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top7 { animation-name: cap-top7; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top7 {
-      0% { opacity: 0; }
-      41.176% { opacity: 0; }
-      41.426% { opacity: 1; }
-      46.759% { opacity: 1; }
-      47.059% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top8 { animation-name: cap-top8; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top8 {
-      0% { opacity: 0; }
-      47.059% { opacity: 0; }
-      47.309% { opacity: 1; }
-      52.641% { opacity: 1; }
-      52.941% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top9 { animation-name: cap-top9; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top9 {
-      0% { opacity: 0; }
-      52.941% { opacity: 0; }
-      53.191% { opacity: 1; }
-      58.524% { opacity: 1; }
-      58.824% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top10 { animation-name: cap-top10; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top10 {
-      0% { opacity: 0; }
-      58.824% { opacity: 0; }
-      59.074% { opacity: 1; }
-      64.406% { opacity: 1; }
-      64.706% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top11 { animation-name: cap-top11; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top11 {
-      0% { opacity: 0; }
-      64.706% { opacity: 0; }
-      64.956% { opacity: 1; }
-      70.288% { opacity: 1; }
-      70.588% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top12 { animation-name: cap-top12; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top12 {
-      0% { opacity: 0; }
-      70.588% { opacity: 0; }
-      70.838% { opacity: 1; }
-      76.171% { opacity: 1; }
-      76.471% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top13 { animation-name: cap-top13; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top13 {
-      0% { opacity: 0; }
-      76.471% { opacity: 0; }
-      76.721% { opacity: 1; }
-      82.053% { opacity: 1; }
-      82.353% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top14 { animation-name: cap-top14; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top14 {
-      0% { opacity: 0; }
-      82.353% { opacity: 0; }
-      82.603% { opacity: 1; }
-      87.935% { opacity: 1; }
-      88.235% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top15 { animation-name: cap-top15; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top15 {
-      0% { opacity: 0; }
-      88.235% { opacity: 0; }
-      88.485% { opacity: 1; }
-      93.818% { opacity: 1; }
-      94.118% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #cap-top16 { animation-name: cap-top16; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes cap-top16 {
-      0% { opacity: 0; }
-      94.118% { opacity: 0; }
-      94.368% { opacity: 1; }
-      99.700% { opacity: 1; }
-      100.000% { opacity: 0; }
-      100.00% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    
-
-    #hl-32 { animation-name: glow-32; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-32 {
-            0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      0.300% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      5.582% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      5.882% { transform: scale(1); filter: none; }
-      41.176% { transform: scale(1); filter: none; }
-      41.476% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      52.641% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      52.941% { transform: scale(1); filter: none; }
-      58.824% { transform: scale(1); filter: none; }
-      59.124% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      70.288% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      70.588% { transform: scale(1); filter: none; }
-      76.471% { transform: scale(1); filter: none; }
-      76.771% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      87.935% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      88.235% { transform: scale(1); filter: none; }
-      94.118% { transform: scale(1); filter: none; }
-      94.418% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      99.700% { transform: scale(1.1); filter: drop-shadow(0 0 7px #001DBC); }
-      100.000% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-3 { animation-name: glow-3; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-3 {
-            0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      5.882% { transform: scale(1); filter: none; }
-      6.182% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      11.465% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      11.765% { transform: scale(1); filter: none; }
-      23.529% { transform: scale(1); filter: none; }
-      23.829% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      29.112% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      29.412% { transform: scale(1); filter: none; }
-      52.941% { transform: scale(1); filter: none; }
-      53.241% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      64.406% { transform: scale(1.1); filter: drop-shadow(0 0 7px #666666); }
-      64.706% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-13 { animation-name: glow-13; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-13 {
-            0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      5.882% { transform: scale(1); filter: none; }
-      6.182% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      11.465% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      11.765% { transform: scale(1); filter: none; }
-      23.529% { transform: scale(1); filter: none; }
-      23.829% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      29.112% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      29.412% { transform: scale(1); filter: none; }
-      52.941% { transform: scale(1); filter: none; }
-      53.241% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      64.406% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      64.706% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-6 { animation-name: glow-6; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-6 {
-            0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      11.765% { transform: scale(1); filter: none; }
-      12.065% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      17.347% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      17.647% { transform: scale(1); filter: none; }
-      29.412% { transform: scale(1); filter: none; }
-      29.712% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      34.994% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      35.294% { transform: scale(1); filter: none; }
-      70.588% { transform: scale(1); filter: none; }
-      70.888% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      82.053% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      82.353% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-18 { animation-name: glow-18; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-18 {
-            0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      11.765% { transform: scale(1); filter: none; }
-      12.065% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      17.347% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      17.647% { transform: scale(1); filter: none; }
-      29.412% { transform: scale(1); filter: none; }
-      29.712% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      34.994% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      35.294% { transform: scale(1); filter: none; }
-      70.588% { transform: scale(1); filter: none; }
-      70.888% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      82.053% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      82.353% { transform: scale(1); filter: none; }
-      100% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-12 { animation-name: glow-12; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-12 {
-            0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      17.647% { transform: scale(1); filter: none; }
-      17.947% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      23.229% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      23.529% { transform: scale(1); filter: none; }
-      35.294% { transform: scale(1); filter: none; }
-      35.594% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      40.876% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      41.176% { transform: scale(1); filter: none; }
-      88.235% { transform: scale(1); filter: none; }
-      88.535% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      99.700% { transform: scale(1.1); filter: drop-shadow(0 0 7px #6c8ebf); }
-      100.000% { transform: scale(1); filter: none; }
-    }
-    
-
-    #hl-27 { animation-name: glow-27; animation-duration: 56s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
-    @keyframes glow-27 {
-            0% { transform: scale(1); filter: none; }
-      0.00% { transform: scale(1); filter: none; }
-      17.647% { transform: scale(1); filter: none; }
-      17.947% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      23.229% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      23.529% { transform: scale(1); filter: none; }
-      35.294% { transform: scale(1); filter: none; }
-      35.594% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      40.876% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      41.176% { transform: scale(1); filter: none; }
-      88.235% { transform: scale(1); filter: none; }
-      88.535% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      99.700% { transform: scale(1.1); filter: drop-shadow(0 0 7px #2D7600); }
-      100.000% { transform: scale(1); filter: none; }
-    }
-    
+#d1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-d1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-d1 {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  0.000% { opacity: 0; stroke-dashoffset: var(--len); }
+  0.060% { opacity: 1; }
+  1.300% { stroke-dashoffset: 0; opacity: 1; }
+  1.500% { stroke-dashoffset: 0; opacity: 1; }
+  1.510% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-d1 { animation-name: dot-d1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-d1 {
+  0% { offset-distance: 0%; opacity: 0; }
+  0.110% { offset-distance: 0%; opacity: 0; }
+  0.260% { opacity: 1; }
+  1.300% { offset-distance: 100%; opacity: 1; }
+  1.500% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-d1 { animation-name: label-d1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-d1 {
+  0% { opacity: 0; }
+  0.000% { opacity: 0; }
+  0.060% { opacity: 1; }
+  1.450% { opacity: 1; }
+  1.510% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#d2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-d2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-d2a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  5.882% { opacity: 0; stroke-dashoffset: var(--len); }
+  5.942% { opacity: 1; }
+  7.182% { stroke-dashoffset: 0; opacity: 1; }
+  7.382% { stroke-dashoffset: 0; opacity: 1; }
+  7.392% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-d2a { animation-name: dot-d2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-d2a {
+  0% { offset-distance: 0%; opacity: 0; }
+  5.992% { offset-distance: 0%; opacity: 0; }
+  6.142% { opacity: 1; }
+  7.182% { offset-distance: 100%; opacity: 1; }
+  7.382% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-d2a { animation-name: label-d2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-d2a {
+  0% { opacity: 0; }
+  5.882% { opacity: 0; }
+  5.942% { opacity: 1; }
+  7.332% { opacity: 1; }
+  7.392% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#d2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-d2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-d2b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  8.824% { opacity: 0; stroke-dashoffset: var(--len); }
+  8.884% { opacity: 1; }
+  10.124% { stroke-dashoffset: 0; opacity: 1; }
+  10.324% { stroke-dashoffset: 0; opacity: 1; }
+  10.334% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-d2b { animation-name: dot-d2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-d2b {
+  0% { offset-distance: 0%; opacity: 0; }
+  8.934% { offset-distance: 0%; opacity: 0; }
+  9.084% { opacity: 1; }
+  10.124% { offset-distance: 100%; opacity: 1; }
+  10.324% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-d2b { animation-name: label-d2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-d2b {
+  0% { opacity: 0; }
+  8.824% { opacity: 0; }
+  8.884% { opacity: 1; }
+  10.274% { opacity: 1; }
+  10.334% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#d3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-d3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-d3a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  11.765% { opacity: 0; stroke-dashoffset: var(--len); }
+  11.825% { opacity: 1; }
+  13.065% { stroke-dashoffset: 0; opacity: 1; }
+  13.265% { stroke-dashoffset: 0; opacity: 1; }
+  13.275% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-d3a { animation-name: dot-d3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-d3a {
+  0% { offset-distance: 0%; opacity: 0; }
+  11.875% { offset-distance: 0%; opacity: 0; }
+  12.025% { opacity: 1; }
+  13.065% { offset-distance: 100%; opacity: 1; }
+  13.265% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-d3a { animation-name: label-d3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-d3a {
+  0% { opacity: 0; }
+  11.765% { opacity: 0; }
+  11.825% { opacity: 1; }
+  13.215% { opacity: 1; }
+  13.275% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#d3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-d3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-d3b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  14.706% { opacity: 0; stroke-dashoffset: var(--len); }
+  14.766% { opacity: 1; }
+  16.006% { stroke-dashoffset: 0; opacity: 1; }
+  16.206% { stroke-dashoffset: 0; opacity: 1; }
+  16.216% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-d3b { animation-name: dot-d3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-d3b {
+  0% { offset-distance: 0%; opacity: 0; }
+  14.816% { offset-distance: 0%; opacity: 0; }
+  14.966% { opacity: 1; }
+  16.006% { offset-distance: 100%; opacity: 1; }
+  16.206% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-d3b { animation-name: label-d3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-d3b {
+  0% { opacity: 0; }
+  14.706% { opacity: 0; }
+  14.766% { opacity: 1; }
+  16.156% { opacity: 1; }
+  16.216% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#d4a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-d4a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-d4a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  17.647% { opacity: 0; stroke-dashoffset: var(--len); }
+  17.707% { opacity: 1; }
+  18.947% { stroke-dashoffset: 0; opacity: 1; }
+  19.147% { stroke-dashoffset: 0; opacity: 1; }
+  19.157% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-d4a { animation-name: dot-d4a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-d4a {
+  0% { offset-distance: 0%; opacity: 0; }
+  17.757% { offset-distance: 0%; opacity: 0; }
+  17.907% { opacity: 1; }
+  18.947% { offset-distance: 100%; opacity: 1; }
+  19.147% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-d4a { animation-name: label-d4a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-d4a {
+  0% { opacity: 0; }
+  17.647% { opacity: 0; }
+  17.707% { opacity: 1; }
+  19.097% { opacity: 1; }
+  19.157% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#d4b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-d4b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-d4b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  20.588% { opacity: 0; stroke-dashoffset: var(--len); }
+  20.648% { opacity: 1; }
+  21.888% { stroke-dashoffset: 0; opacity: 1; }
+  22.088% { stroke-dashoffset: 0; opacity: 1; }
+  22.098% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-d4b { animation-name: dot-d4b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-d4b {
+  0% { offset-distance: 0%; opacity: 0; }
+  20.698% { offset-distance: 0%; opacity: 0; }
+  20.848% { opacity: 1; }
+  21.888% { offset-distance: 100%; opacity: 1; }
+  22.088% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-d4b { animation-name: label-d4b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-d4b {
+  0% { opacity: 0; }
+  20.588% { opacity: 0; }
+  20.648% { opacity: 1; }
+  22.038% { opacity: 1; }
+  22.098% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#e1a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-e1a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-e1a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  23.529% { opacity: 0; stroke-dashoffset: var(--len); }
+  23.589% { opacity: 1; }
+  24.829% { stroke-dashoffset: 0; opacity: 1; }
+  25.029% { stroke-dashoffset: 0; opacity: 1; }
+  25.039% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-e1a { animation-name: dot-e1a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-e1a {
+  0% { offset-distance: 0%; opacity: 0; }
+  23.639% { offset-distance: 0%; opacity: 0; }
+  23.789% { opacity: 1; }
+  24.829% { offset-distance: 100%; opacity: 1; }
+  25.029% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-e1a { animation-name: label-e1a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-e1a {
+  0% { opacity: 0; }
+  23.529% { opacity: 0; }
+  23.589% { opacity: 1; }
+  24.979% { opacity: 1; }
+  25.039% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#e1b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-e1b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-e1b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  26.471% { opacity: 0; stroke-dashoffset: var(--len); }
+  26.531% { opacity: 1; }
+  27.771% { stroke-dashoffset: 0; opacity: 1; }
+  27.971% { stroke-dashoffset: 0; opacity: 1; }
+  27.981% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-e1b { animation-name: dot-e1b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-e1b {
+  0% { offset-distance: 0%; opacity: 0; }
+  26.581% { offset-distance: 0%; opacity: 0; }
+  26.731% { opacity: 1; }
+  27.771% { offset-distance: 100%; opacity: 1; }
+  27.971% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-e1b { animation-name: label-e1b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-e1b {
+  0% { opacity: 0; }
+  26.471% { opacity: 0; }
+  26.531% { opacity: 1; }
+  27.921% { opacity: 1; }
+  27.981% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#e2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-e2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-e2a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  29.412% { opacity: 0; stroke-dashoffset: var(--len); }
+  29.472% { opacity: 1; }
+  30.712% { stroke-dashoffset: 0; opacity: 1; }
+  30.912% { stroke-dashoffset: 0; opacity: 1; }
+  30.922% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-e2a { animation-name: dot-e2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-e2a {
+  0% { offset-distance: 0%; opacity: 0; }
+  29.522% { offset-distance: 0%; opacity: 0; }
+  29.672% { opacity: 1; }
+  30.712% { offset-distance: 100%; opacity: 1; }
+  30.912% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-e2a { animation-name: label-e2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-e2a {
+  0% { opacity: 0; }
+  29.412% { opacity: 0; }
+  29.472% { opacity: 1; }
+  30.862% { opacity: 1; }
+  30.922% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#e2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-e2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-e2b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  32.353% { opacity: 0; stroke-dashoffset: var(--len); }
+  32.413% { opacity: 1; }
+  33.653% { stroke-dashoffset: 0; opacity: 1; }
+  33.853% { stroke-dashoffset: 0; opacity: 1; }
+  33.863% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-e2b { animation-name: dot-e2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-e2b {
+  0% { offset-distance: 0%; opacity: 0; }
+  32.463% { offset-distance: 0%; opacity: 0; }
+  32.613% { opacity: 1; }
+  33.653% { offset-distance: 100%; opacity: 1; }
+  33.853% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-e2b { animation-name: label-e2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-e2b {
+  0% { opacity: 0; }
+  32.353% { opacity: 0; }
+  32.413% { opacity: 1; }
+  33.803% { opacity: 1; }
+  33.863% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#e3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-e3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-e3a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  35.294% { opacity: 0; stroke-dashoffset: var(--len); }
+  35.354% { opacity: 1; }
+  36.594% { stroke-dashoffset: 0; opacity: 1; }
+  36.794% { stroke-dashoffset: 0; opacity: 1; }
+  36.804% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-e3a { animation-name: dot-e3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-e3a {
+  0% { offset-distance: 0%; opacity: 0; }
+  35.404% { offset-distance: 0%; opacity: 0; }
+  35.554% { opacity: 1; }
+  36.594% { offset-distance: 100%; opacity: 1; }
+  36.794% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-e3a { animation-name: label-e3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-e3a {
+  0% { opacity: 0; }
+  35.294% { opacity: 0; }
+  35.354% { opacity: 1; }
+  36.744% { opacity: 1; }
+  36.804% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#e3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-e3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-e3b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  38.235% { opacity: 0; stroke-dashoffset: var(--len); }
+  38.295% { opacity: 1; }
+  39.535% { stroke-dashoffset: 0; opacity: 1; }
+  39.735% { stroke-dashoffset: 0; opacity: 1; }
+  39.745% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-e3b { animation-name: dot-e3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-e3b {
+  0% { offset-distance: 0%; opacity: 0; }
+  38.345% { offset-distance: 0%; opacity: 0; }
+  38.495% { opacity: 1; }
+  39.535% { offset-distance: 100%; opacity: 1; }
+  39.735% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-e3b { animation-name: label-e3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-e3b {
+  0% { opacity: 0; }
+  38.235% { opacity: 0; }
+  38.295% { opacity: 1; }
+  39.685% { opacity: 1; }
+  39.745% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#e4 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-e4; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-e4 {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  41.176% { opacity: 0; stroke-dashoffset: var(--len); }
+  41.236% { opacity: 1; }
+  42.476% { stroke-dashoffset: 0; opacity: 1; }
+  42.676% { stroke-dashoffset: 0; opacity: 1; }
+  42.686% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-e4 { animation-name: dot-e4; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-e4 {
+  0% { offset-distance: 0%; opacity: 0; }
+  41.286% { offset-distance: 0%; opacity: 0; }
+  41.436% { opacity: 1; }
+  42.476% { offset-distance: 100%; opacity: 1; }
+  42.676% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-e4 { animation-name: label-e4; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-e4 {
+  0% { opacity: 0; }
+  41.176% { opacity: 0; }
+  41.236% { opacity: 1; }
+  42.626% { opacity: 1; }
+  42.686% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#f1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-f1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-f1 {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  47.059% { opacity: 0; stroke-dashoffset: var(--len); }
+  47.119% { opacity: 1; }
+  48.359% { stroke-dashoffset: 0; opacity: 1; }
+  48.559% { stroke-dashoffset: 0; opacity: 1; }
+  48.569% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-f1 { animation-name: dot-f1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-f1 {
+  0% { offset-distance: 0%; opacity: 0; }
+  47.169% { offset-distance: 0%; opacity: 0; }
+  47.319% { opacity: 1; }
+  48.359% { offset-distance: 100%; opacity: 1; }
+  48.559% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-f1 { animation-name: label-f1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-f1 {
+  0% { opacity: 0; }
+  47.059% { opacity: 0; }
+  47.119% { opacity: 1; }
+  48.509% { opacity: 1; }
+  48.569% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#f2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-f2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-f2a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  52.941% { opacity: 0; stroke-dashoffset: var(--len); }
+  53.001% { opacity: 1; }
+  54.241% { stroke-dashoffset: 0; opacity: 1; }
+  54.441% { stroke-dashoffset: 0; opacity: 1; }
+  54.451% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-f2a { animation-name: dot-f2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-f2a {
+  0% { offset-distance: 0%; opacity: 0; }
+  53.051% { offset-distance: 0%; opacity: 0; }
+  53.201% { opacity: 1; }
+  54.241% { offset-distance: 100%; opacity: 1; }
+  54.441% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-f2a { animation-name: label-f2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-f2a {
+  0% { opacity: 0; }
+  52.941% { opacity: 0; }
+  53.001% { opacity: 1; }
+  54.391% { opacity: 1; }
+  54.451% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#f2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-f2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-f2b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  55.882% { opacity: 0; stroke-dashoffset: var(--len); }
+  55.942% { opacity: 1; }
+  57.182% { stroke-dashoffset: 0; opacity: 1; }
+  57.382% { stroke-dashoffset: 0; opacity: 1; }
+  57.392% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-f2b { animation-name: dot-f2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-f2b {
+  0% { offset-distance: 0%; opacity: 0; }
+  55.992% { offset-distance: 0%; opacity: 0; }
+  56.142% { opacity: 1; }
+  57.182% { offset-distance: 100%; opacity: 1; }
+  57.382% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-f2b { animation-name: label-f2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-f2b {
+  0% { opacity: 0; }
+  55.882% { opacity: 0; }
+  55.942% { opacity: 1; }
+  57.332% { opacity: 1; }
+  57.392% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#f3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-f3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-f3a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  58.824% { opacity: 0; stroke-dashoffset: var(--len); }
+  58.884% { opacity: 1; }
+  60.124% { stroke-dashoffset: 0; opacity: 1; }
+  60.324% { stroke-dashoffset: 0; opacity: 1; }
+  60.334% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-f3a { animation-name: dot-f3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-f3a {
+  0% { offset-distance: 0%; opacity: 0; }
+  58.934% { offset-distance: 0%; opacity: 0; }
+  59.084% { opacity: 1; }
+  60.124% { offset-distance: 100%; opacity: 1; }
+  60.324% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-f3a { animation-name: label-f3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-f3a {
+  0% { opacity: 0; }
+  58.824% { opacity: 0; }
+  58.884% { opacity: 1; }
+  60.274% { opacity: 1; }
+  60.334% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#f3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-f3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-f3b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  60.784% { opacity: 0; stroke-dashoffset: var(--len); }
+  60.844% { opacity: 1; }
+  62.084% { stroke-dashoffset: 0; opacity: 1; }
+  62.284% { stroke-dashoffset: 0; opacity: 1; }
+  62.294% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-f3b { animation-name: dot-f3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-f3b {
+  0% { offset-distance: 0%; opacity: 0; }
+  60.894% { offset-distance: 0%; opacity: 0; }
+  61.044% { opacity: 1; }
+  62.084% { offset-distance: 100%; opacity: 1; }
+  62.284% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-f3b { animation-name: label-f3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-f3b {
+  0% { opacity: 0; }
+  60.784% { opacity: 0; }
+  60.844% { opacity: 1; }
+  62.234% { opacity: 1; }
+  62.294% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#f3c { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-f3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-f3c {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  62.745% { opacity: 0; stroke-dashoffset: var(--len); }
+  62.805% { opacity: 1; }
+  64.045% { stroke-dashoffset: 0; opacity: 1; }
+  64.245% { stroke-dashoffset: 0; opacity: 1; }
+  64.255% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-f3c { animation-name: dot-f3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-f3c {
+  0% { offset-distance: 0%; opacity: 0; }
+  62.855% { offset-distance: 0%; opacity: 0; }
+  63.005% { opacity: 1; }
+  64.045% { offset-distance: 100%; opacity: 1; }
+  64.245% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-f3c { animation-name: label-f3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-f3c {
+  0% { opacity: 0; }
+  62.745% { opacity: 0; }
+  62.805% { opacity: 1; }
+  64.195% { opacity: 1; }
+  64.255% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#g1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-g1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-g1 {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  64.706% { opacity: 0; stroke-dashoffset: var(--len); }
+  64.766% { opacity: 1; }
+  66.006% { stroke-dashoffset: 0; opacity: 1; }
+  66.206% { stroke-dashoffset: 0; opacity: 1; }
+  66.216% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-g1 { animation-name: dot-g1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-g1 {
+  0% { offset-distance: 0%; opacity: 0; }
+  64.816% { offset-distance: 0%; opacity: 0; }
+  64.966% { opacity: 1; }
+  66.006% { offset-distance: 100%; opacity: 1; }
+  66.206% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-g1 { animation-name: label-g1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-g1 {
+  0% { opacity: 0; }
+  64.706% { opacity: 0; }
+  64.766% { opacity: 1; }
+  66.156% { opacity: 1; }
+  66.216% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#g2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-g2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-g2a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  70.588% { opacity: 0; stroke-dashoffset: var(--len); }
+  70.648% { opacity: 1; }
+  71.888% { stroke-dashoffset: 0; opacity: 1; }
+  72.088% { stroke-dashoffset: 0; opacity: 1; }
+  72.098% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-g2a { animation-name: dot-g2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-g2a {
+  0% { offset-distance: 0%; opacity: 0; }
+  70.698% { offset-distance: 0%; opacity: 0; }
+  70.848% { opacity: 1; }
+  71.888% { offset-distance: 100%; opacity: 1; }
+  72.088% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-g2a { animation-name: label-g2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-g2a {
+  0% { opacity: 0; }
+  70.588% { opacity: 0; }
+  70.648% { opacity: 1; }
+  72.038% { opacity: 1; }
+  72.098% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#g2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-g2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-g2b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  73.529% { opacity: 0; stroke-dashoffset: var(--len); }
+  73.589% { opacity: 1; }
+  74.829% { stroke-dashoffset: 0; opacity: 1; }
+  75.029% { stroke-dashoffset: 0; opacity: 1; }
+  75.039% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-g2b { animation-name: dot-g2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-g2b {
+  0% { offset-distance: 0%; opacity: 0; }
+  73.639% { offset-distance: 0%; opacity: 0; }
+  73.789% { opacity: 1; }
+  74.829% { offset-distance: 100%; opacity: 1; }
+  75.029% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-g2b { animation-name: label-g2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-g2b {
+  0% { opacity: 0; }
+  73.529% { opacity: 0; }
+  73.589% { opacity: 1; }
+  74.979% { opacity: 1; }
+  75.039% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#g3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-g3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-g3a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  76.471% { opacity: 0; stroke-dashoffset: var(--len); }
+  76.531% { opacity: 1; }
+  77.771% { stroke-dashoffset: 0; opacity: 1; }
+  77.971% { stroke-dashoffset: 0; opacity: 1; }
+  77.981% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-g3a { animation-name: dot-g3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-g3a {
+  0% { offset-distance: 0%; opacity: 0; }
+  76.581% { offset-distance: 0%; opacity: 0; }
+  76.731% { opacity: 1; }
+  77.771% { offset-distance: 100%; opacity: 1; }
+  77.971% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-g3a { animation-name: label-g3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-g3a {
+  0% { opacity: 0; }
+  76.471% { opacity: 0; }
+  76.531% { opacity: 1; }
+  77.921% { opacity: 1; }
+  77.981% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#g3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-g3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-g3b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  78.431% { opacity: 0; stroke-dashoffset: var(--len); }
+  78.491% { opacity: 1; }
+  79.731% { stroke-dashoffset: 0; opacity: 1; }
+  79.931% { stroke-dashoffset: 0; opacity: 1; }
+  79.941% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-g3b { animation-name: dot-g3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-g3b {
+  0% { offset-distance: 0%; opacity: 0; }
+  78.541% { offset-distance: 0%; opacity: 0; }
+  78.691% { opacity: 1; }
+  79.731% { offset-distance: 100%; opacity: 1; }
+  79.931% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-g3b { animation-name: label-g3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-g3b {
+  0% { opacity: 0; }
+  78.431% { opacity: 0; }
+  78.491% { opacity: 1; }
+  79.881% { opacity: 1; }
+  79.941% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#g3c { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-g3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-g3c {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  80.392% { opacity: 0; stroke-dashoffset: var(--len); }
+  80.452% { opacity: 1; }
+  81.692% { stroke-dashoffset: 0; opacity: 1; }
+  81.892% { stroke-dashoffset: 0; opacity: 1; }
+  81.902% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-g3c { animation-name: dot-g3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-g3c {
+  0% { offset-distance: 0%; opacity: 0; }
+  80.502% { offset-distance: 0%; opacity: 0; }
+  80.652% { opacity: 1; }
+  81.692% { offset-distance: 100%; opacity: 1; }
+  81.892% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-g3c { animation-name: label-g3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-g3c {
+  0% { opacity: 0; }
+  80.392% { opacity: 0; }
+  80.452% { opacity: 1; }
+  81.842% { opacity: 1; }
+  81.902% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#h1 { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-h1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-h1 {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  82.353% { opacity: 0; stroke-dashoffset: var(--len); }
+  82.413% { opacity: 1; }
+  83.653% { stroke-dashoffset: 0; opacity: 1; }
+  83.853% { stroke-dashoffset: 0; opacity: 1; }
+  83.863% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-h1 { animation-name: dot-h1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-h1 {
+  0% { offset-distance: 0%; opacity: 0; }
+  82.463% { offset-distance: 0%; opacity: 0; }
+  82.613% { opacity: 1; }
+  83.653% { offset-distance: 100%; opacity: 1; }
+  83.853% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-h1 { animation-name: label-h1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-h1 {
+  0% { opacity: 0; }
+  82.353% { opacity: 0; }
+  82.413% { opacity: 1; }
+  83.803% { opacity: 1; }
+  83.863% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#h2a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-h2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-h2a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  88.235% { opacity: 0; stroke-dashoffset: var(--len); }
+  88.295% { opacity: 1; }
+  89.535% { stroke-dashoffset: 0; opacity: 1; }
+  89.735% { stroke-dashoffset: 0; opacity: 1; }
+  89.745% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-h2a { animation-name: dot-h2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-h2a {
+  0% { offset-distance: 0%; opacity: 0; }
+  88.345% { offset-distance: 0%; opacity: 0; }
+  88.495% { opacity: 1; }
+  89.535% { offset-distance: 100%; opacity: 1; }
+  89.735% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-h2a { animation-name: label-h2a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-h2a {
+  0% { opacity: 0; }
+  88.235% { opacity: 0; }
+  88.295% { opacity: 1; }
+  89.685% { opacity: 1; }
+  89.745% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#h2b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-h2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-h2b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  91.176% { opacity: 0; stroke-dashoffset: var(--len); }
+  91.236% { opacity: 1; }
+  92.476% { stroke-dashoffset: 0; opacity: 1; }
+  92.676% { stroke-dashoffset: 0; opacity: 1; }
+  92.686% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-h2b { animation-name: dot-h2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-h2b {
+  0% { offset-distance: 0%; opacity: 0; }
+  91.286% { offset-distance: 0%; opacity: 0; }
+  91.436% { opacity: 1; }
+  92.476% { offset-distance: 100%; opacity: 1; }
+  92.676% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-h2b { animation-name: label-h2b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-h2b {
+  0% { opacity: 0; }
+  91.176% { opacity: 0; }
+  91.236% { opacity: 1; }
+  92.626% { opacity: 1; }
+  92.686% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#h3a { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-h3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-h3a {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  94.118% { opacity: 0; stroke-dashoffset: var(--len); }
+  94.178% { opacity: 1; }
+  95.418% { stroke-dashoffset: 0; opacity: 1; }
+  95.618% { stroke-dashoffset: 0; opacity: 1; }
+  95.628% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-h3a { animation-name: dot-h3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-h3a {
+  0% { offset-distance: 0%; opacity: 0; }
+  94.228% { offset-distance: 0%; opacity: 0; }
+  94.378% { opacity: 1; }
+  95.418% { offset-distance: 100%; opacity: 1; }
+  95.618% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-h3a { animation-name: label-h3a; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-h3a {
+  0% { opacity: 0; }
+  94.118% { opacity: 0; }
+  94.178% { opacity: 1; }
+  95.568% { opacity: 1; }
+  95.628% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#h3b { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-h3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-h3b {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  96.078% { opacity: 0; stroke-dashoffset: var(--len); }
+  96.138% { opacity: 1; }
+  97.378% { stroke-dashoffset: 0; opacity: 1; }
+  97.578% { stroke-dashoffset: 0; opacity: 1; }
+  97.588% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-h3b { animation-name: dot-h3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-h3b {
+  0% { offset-distance: 0%; opacity: 0; }
+  96.188% { offset-distance: 0%; opacity: 0; }
+  96.338% { opacity: 1; }
+  97.378% { offset-distance: 100%; opacity: 1; }
+  97.578% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-h3b { animation-name: label-h3b; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-h3b {
+  0% { opacity: 0; }
+  96.078% { opacity: 0; }
+  96.138% { opacity: 1; }
+  97.528% { opacity: 1; }
+  97.588% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#h3c { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; animation-name: draw-h3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes draw-h3c {
+  0% { opacity: 0; stroke-dashoffset: var(--len); }
+  98.039% { opacity: 0; stroke-dashoffset: var(--len); }
+  98.099% { opacity: 1; }
+  99.339% { stroke-dashoffset: 0; opacity: 1; }
+  99.539% { stroke-dashoffset: 0; opacity: 1; }
+  99.549% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+#dot-h3c { animation-name: dot-h3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes dot-h3c {
+  0% { offset-distance: 0%; opacity: 0; }
+  98.149% { offset-distance: 0%; opacity: 0; }
+  98.299% { opacity: 1; }
+  99.339% { offset-distance: 100%; opacity: 1; }
+  99.539% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#lbl-h3c { animation-name: label-h3c; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes label-h3c {
+  0% { opacity: 0; }
+  98.039% { opacity: 0; }
+  98.099% { opacity: 1; }
+  99.489% { opacity: 1; }
+  99.549% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#hl-32 { animation-name: glow-32; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-32 {
+  0% { transform: scale(1); filter: none; }
+  0.000% { transform: scale(1); filter: none; }
+  0.300% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  5.582% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  5.882% { transform: scale(1); filter: none; }
+  41.176% { transform: scale(1); filter: none; }
+  41.476% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  52.641% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  52.941% { transform: scale(1); filter: none; }
+  58.824% { transform: scale(1); filter: none; }
+  59.124% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  70.288% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  70.588% { transform: scale(1); filter: none; }
+  76.471% { transform: scale(1); filter: none; }
+  76.771% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  87.935% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  88.235% { transform: scale(1); filter: none; }
+  94.118% { transform: scale(1); filter: none; }
+  94.418% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  99.700% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fiu-stroke)); }
+  100.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-3 { animation-name: glow-3; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-3 {
+  0% { transform: scale(1); filter: none; }
+  5.882% { transform: scale(1); filter: none; }
+  6.182% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  11.465% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  11.765% { transform: scale(1); filter: none; }
+  23.529% { transform: scale(1); filter: none; }
+  23.829% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  29.112% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  29.412% { transform: scale(1); filter: none; }
+  52.941% { transform: scale(1); filter: none; }
+  53.241% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  64.406% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-core-stroke)); }
+  64.706% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-13 { animation-name: glow-13; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-13 {
+  0% { transform: scale(1); filter: none; }
+  5.882% { transform: scale(1); filter: none; }
+  6.182% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  11.465% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  11.765% { transform: scale(1); filter: none; }
+  23.529% { transform: scale(1); filter: none; }
+  23.829% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  29.112% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  29.412% { transform: scale(1); filter: none; }
+  52.941% { transform: scale(1); filter: none; }
+  53.241% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  64.406% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  64.706% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-6 { animation-name: glow-6; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-6 {
+  0% { transform: scale(1); filter: none; }
+  11.765% { transform: scale(1); filter: none; }
+  12.065% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  17.347% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  17.647% { transform: scale(1); filter: none; }
+  29.412% { transform: scale(1); filter: none; }
+  29.712% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  34.994% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  35.294% { transform: scale(1); filter: none; }
+  70.588% { transform: scale(1); filter: none; }
+  70.888% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  82.053% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  82.353% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-18 { animation-name: glow-18; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-18 {
+  0% { transform: scale(1); filter: none; }
+  11.765% { transform: scale(1); filter: none; }
+  12.065% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  17.347% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  17.647% { transform: scale(1); filter: none; }
+  29.412% { transform: scale(1); filter: none; }
+  29.712% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  34.994% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  35.294% { transform: scale(1); filter: none; }
+  70.588% { transform: scale(1); filter: none; }
+  70.888% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  82.053% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  82.353% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-12 { animation-name: glow-12; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-12 {
+  0% { transform: scale(1); filter: none; }
+  17.647% { transform: scale(1); filter: none; }
+  17.947% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  23.229% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  23.529% { transform: scale(1); filter: none; }
+  35.294% { transform: scale(1); filter: none; }
+  35.594% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  40.876% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  41.176% { transform: scale(1); filter: none; }
+  88.235% { transform: scale(1); filter: none; }
+  88.535% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  99.700% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-aa-gw-stroke)); }
+  100.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#hl-27 { animation-name: glow-27; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes glow-27 {
+  0% { transform: scale(1); filter: none; }
+  17.647% { transform: scale(1); filter: none; }
+  17.947% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  23.229% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  23.529% { transform: scale(1); filter: none; }
+  35.294% { transform: scale(1); filter: none; }
+  35.594% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  40.876% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  41.176% { transform: scale(1); filter: none; }
+  88.235% { transform: scale(1); filter: none; }
+  88.535% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  99.700% { transform: scale(1.1); filter: drop-shadow(0 0 7px var(--dgm-fip-stroke)); }
+  100.000% { transform: scale(1); filter: none; }
+  100% { transform: scale(1); filter: none; }
+}
+#cap-top0 { animation-name: cap-top0; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top0 {
+  0% { opacity: 0; }
+  0.000% { opacity: 0; }
+  0.250% { opacity: 1; }
+  5.632% { opacity: 1; }
+  5.882% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top1 { animation-name: cap-top1; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top1 {
+  0% { opacity: 0; }
+  5.882% { opacity: 0; }
+  6.132% { opacity: 1; }
+  11.515% { opacity: 1; }
+  11.765% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top2 { animation-name: cap-top2; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top2 {
+  0% { opacity: 0; }
+  11.765% { opacity: 0; }
+  12.015% { opacity: 1; }
+  17.397% { opacity: 1; }
+  17.647% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top3 { animation-name: cap-top3; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top3 {
+  0% { opacity: 0; }
+  17.647% { opacity: 0; }
+  17.897% { opacity: 1; }
+  23.279% { opacity: 1; }
+  23.529% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top4 { animation-name: cap-top4; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top4 {
+  0% { opacity: 0; }
+  23.529% { opacity: 0; }
+  23.779% { opacity: 1; }
+  29.162% { opacity: 1; }
+  29.412% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top5 { animation-name: cap-top5; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top5 {
+  0% { opacity: 0; }
+  29.412% { opacity: 0; }
+  29.662% { opacity: 1; }
+  35.044% { opacity: 1; }
+  35.294% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top6 { animation-name: cap-top6; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top6 {
+  0% { opacity: 0; }
+  35.294% { opacity: 0; }
+  35.544% { opacity: 1; }
+  40.926% { opacity: 1; }
+  41.176% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top7 { animation-name: cap-top7; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top7 {
+  0% { opacity: 0; }
+  41.176% { opacity: 0; }
+  41.426% { opacity: 1; }
+  46.809% { opacity: 1; }
+  47.059% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top8 { animation-name: cap-top8; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top8 {
+  0% { opacity: 0; }
+  47.059% { opacity: 0; }
+  47.309% { opacity: 1; }
+  52.691% { opacity: 1; }
+  52.941% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top9 { animation-name: cap-top9; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top9 {
+  0% { opacity: 0; }
+  52.941% { opacity: 0; }
+  53.191% { opacity: 1; }
+  58.574% { opacity: 1; }
+  58.824% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top10 { animation-name: cap-top10; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top10 {
+  0% { opacity: 0; }
+  58.824% { opacity: 0; }
+  59.074% { opacity: 1; }
+  64.456% { opacity: 1; }
+  64.706% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top11 { animation-name: cap-top11; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top11 {
+  0% { opacity: 0; }
+  64.706% { opacity: 0; }
+  64.956% { opacity: 1; }
+  70.338% { opacity: 1; }
+  70.588% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top12 { animation-name: cap-top12; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top12 {
+  0% { opacity: 0; }
+  70.588% { opacity: 0; }
+  70.838% { opacity: 1; }
+  76.221% { opacity: 1; }
+  76.471% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top13 { animation-name: cap-top13; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top13 {
+  0% { opacity: 0; }
+  76.471% { opacity: 0; }
+  76.721% { opacity: 1; }
+  82.103% { opacity: 1; }
+  82.353% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top14 { animation-name: cap-top14; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top14 {
+  0% { opacity: 0; }
+  82.353% { opacity: 0; }
+  82.603% { opacity: 1; }
+  87.985% { opacity: 1; }
+  88.235% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top15 { animation-name: cap-top15; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top15 {
+  0% { opacity: 0; }
+  88.235% { opacity: 0; }
+  88.485% { opacity: 1; }
+  93.868% { opacity: 1; }
+  94.118% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#cap-top16 { animation-name: cap-top16; animation-duration: 56.0s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes cap-top16 {
+  0% { opacity: 0; }
+  94.118% { opacity: 0; }
+  94.368% { opacity: 1; }
+  99.750% { opacity: 1; }
+  100.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
 </style>
 </head>
 <body>
@@ -1452,9 +1209,7 @@
         <g class="bg-node"><rect x="398.99" y="100.85" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="116.55">AA-1 Core</tspan></text></g><g class="bg-node"><rect x="398.99" y="127.74" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="143.44">AA-1 GW</tspan></text></g><g class="bg-node"><rect x="636.58" y="251.88" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="267.57">AA-2 Core</tspan></text></g><g class="bg-node"><rect x="636.58" y="278.77" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="294.47">AA-2 GW</tspan></text></g><g class="bg-node"><rect x="608.89" y="430.00" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="445.70">AA-3 Core</tspan></text></g><g class="bg-node"><rect x="608.89" y="456.90" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="466.94">AA-3 GW</tspan><tspan x="661.73" y="477.57">(C-AA)</tspan></text></g><g class="bg-node"><rect x="298.00" y="430.00" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="445.70">AA-4 Core</tspan></text></g><g class="bg-node"><rect x="298.00" y="456.90" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="466.94">AA-4 GW</tspan><tspan x="350.84" y="477.57">(L-AA)</tspan></text></g><g class="bg-node"><rect x="250.08" y="258.35" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="274.04">AA-17 Core</tspan></text></g><g class="bg-node"><rect x="250.08" y="285.24" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="300.94">AA-17 GW</tspan></text></g><g class="bg-node"><rect x="240.47" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="298.12" y="28.36">FIP-1</tspan></text></g><g class="bg-node"><rect x="782.71" y="252.13" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="280.49">FIP-3</tspan></text></g><g class="bg-node"><rect x="394.19" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="28.36">FIP-2</tspan></text></g><g class="bg-node"><rect x="547.91" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="605.55" y="28.36">FIP-3</tspan></text></g><g class="bg-node"><rect x="782.71" y="176.49" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="204.85">FIP-2</tspan></text></g><g class="bg-node"><rect x="782.71" y="327.77" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="356.13">FIP-4</tspan></text></g><g class="bg-node"><rect x="33.92" y="267.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="295.36">FIP-5</tspan></text></g><g class="bg-node"><rect x="33.92" y="191.36" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="219.73">FIP-4</tspan></text></g><g class="bg-node"><rect x="33.92" y="342.64" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="371.00">FIP-6</tspan></text></g><g class="bg-node"><circle cx="350.84" cy="681.54" r="8.07" fill="none" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="689.61" x2="350.84" y2="704.74" stroke="#333" stroke-width="1.6"/><line x1="336.43" y1="693.40" x2="365.25" y2="693.40" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="336.43" y2="723.90" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="365.25" y2="723.90" stroke="#333" stroke-width="1.6"/><text x="350.84" y="737.90" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Priya</text></g><g class="bg-node"><rect x="298.00" y="572.62" width="115.29" height="50.43" fill="#0050ef" stroke="#001DBC" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="355.65" y="600.99">FIU</tspan></text></g><path class="bg-edge" d="M 451.83 100.85 L 298.12 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 451.83 100.85 L 451.83 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 451.83 100.85 L 605.55 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 201.70" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 277.34" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 352.98" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 285.24 L 149.21 216.58" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 285.24 L 149.21 292.21" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 291.96 L 149.21 367.85" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/>
       </g>
 
-      <g id="foreground-arrows">
-        <path id="d1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-d1)" style="--len:269.31;"/><circle r="5" fill="#3b6fd6" class="dot" id="dot-d1" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="d2a" class="arrow" d="M 661.73 456.9 L 451.83 127.74" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-d2a)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-d2a" style="offset-path: path('M 661.73 456.9 L 451.83 127.74');"/><path id="d2b" class="arrow" d="M 451.83 100.85 L 298.12 50.43" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-d2b)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-d2b" style="offset-path: path('M 451.83 100.85 L 298.12 50.43');"/><path id="d3a" class="arrow" d="M 661.73 456.9 L 689.42 305.66" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-d3a)" style="--len:153.75;"/><circle r="5" fill="#e8590c" class="dot" id="dot-d3a" style="offset-path: path('M 661.73 456.9 L 689.42 305.66');"/><path id="d3b" class="arrow" d="M 742.26 278.77 L 782.71 352.98" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-d3b)" style="--len:84.52;"/><circle r="5" fill="#e8590c" class="dot" id="dot-d3b" style="offset-path: path('M 742.26 278.77 L 782.71 352.98');"/><path id="d4a" class="arrow" d="M 608.89 470.34 L 355.76 298.69" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-d4a)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-d4a" style="offset-path: path('M 608.89 470.34 L 355.76 298.69');"/><path id="d4b" class="arrow" d="M 250.08 291.96 L 149.21 367.85" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-d4b)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-d4b" style="offset-path: path('M 250.08 291.96 L 149.21 367.85');"/><path id="e1a" class="arrow" d="M 298.12 50.43 L 451.83 100.85" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-e1a)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-e1a" style="offset-path: path('M 298.12 50.43 L 451.83 100.85');"/><path id="e1b" class="arrow" d="M 451.83 127.74 L 661.73 456.9" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-e1b)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-e1b" style="offset-path: path('M 451.83 127.74 L 661.73 456.9');"/><path id="e2a" class="arrow" d="M 782.71 352.98 L 742.26 278.77" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-e2a)" style="--len:84.52;"/><circle r="5" fill="#e8590c" class="dot" id="dot-e2a" style="offset-path: path('M 782.71 352.98 L 742.26 278.77');"/><path id="e2b" class="arrow" d="M 689.42 305.66 L 661.73 456.9" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-e2b)" style="--len:153.75;"/><circle r="5" fill="#e8590c" class="dot" id="dot-e2b" style="offset-path: path('M 689.42 305.66 L 661.73 456.9');"/><path id="e3a" class="arrow" d="M 149.21 367.85 L 250.08 291.96" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-e3a)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-e3a" style="offset-path: path('M 149.21 367.85 L 250.08 291.96');"/><path id="e3b" class="arrow" d="M 355.76 298.69 L 608.89 470.34" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-e3b)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-e3b" style="offset-path: path('M 355.76 298.69 L 608.89 470.34');"/><path id="e4" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-e4)" style="--len:269.31;"/><circle r="5" fill="#3b6fd6" class="dot" id="dot-e4" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/><path id="f1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f1)" style="--len:269.31;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-f1" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="f2a" class="arrow" d="M 661.73 456.9 L 451.83 127.74" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f2a)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-f2a" style="offset-path: path('M 661.73 456.9 L 451.83 127.74');"/><path id="f2b" class="arrow" d="M 451.83 100.85 L 298.12 50.43" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f2b)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-f2b" style="offset-path: path('M 451.83 100.85 L 298.12 50.43');"/><path id="f3a" class="arrow" d="M 298.12 50.43 L 451.83 100.85" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f3a)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-f3a" style="offset-path: path('M 298.12 50.43 L 451.83 100.85');"/><path id="f3b" class="arrow" d="M 451.83 127.74 L 661.73 456.9" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f3b)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-f3b" style="offset-path: path('M 451.83 127.74 L 661.73 456.9');"/><path id="f3c" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f3c)" style="--len:269.31;"/><circle r="5" fill="#2f9e44" class="dot" id="dot-f3c" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/><path id="g1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g1)" style="--len:269.31;"/><circle r="5" fill="#e8590c" class="dot" id="dot-g1" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="g2a" class="arrow" d="M 661.73 456.9 L 689.42 305.66" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g2a)" style="--len:153.75;"/><circle r="5" fill="#e8590c" class="dot" id="dot-g2a" style="offset-path: path('M 661.73 456.9 L 689.42 305.66');"/><path id="g2b" class="arrow" d="M 742.26 278.77 L 782.71 352.98" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g2b)" style="--len:84.52;"/><circle r="5" fill="#e8590c" class="dot" id="dot-g2b" style="offset-path: path('M 742.26 278.77 L 782.71 352.98');"/><path id="g3a" class="arrow" d="M 782.71 352.98 L 742.26 278.77" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g3a)" style="--len:84.52;"/><circle r="5" fill="#e8590c" class="dot" id="dot-g3a" style="offset-path: path('M 782.71 352.98 L 742.26 278.77');"/><path id="g3b" class="arrow" d="M 689.42 305.66 L 661.73 456.9" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g3b)" style="--len:153.75;"/><circle r="5" fill="#e8590c" class="dot" id="dot-g3b" style="offset-path: path('M 689.42 305.66 L 661.73 456.9');"/><path id="g3c" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g3c)" style="--len:269.31;"/><circle r="5" fill="#e8590c" class="dot" id="dot-g3c" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/><path id="h1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h1)" style="--len:269.31;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-h1" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="h2a" class="arrow" d="M 608.89 470.34 L 355.76 298.69" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h2a)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-h2a" style="offset-path: path('M 608.89 470.34 L 355.76 298.69');"/><path id="h2b" class="arrow" d="M 250.08 291.96 L 149.21 367.85" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h2b)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-h2b" style="offset-path: path('M 250.08 291.96 L 149.21 367.85');"/><path id="h3a" class="arrow" d="M 149.21 367.85 L 250.08 291.96" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h3a)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-h3a" style="offset-path: path('M 149.21 367.85 L 250.08 291.96');"/><path id="h3b" class="arrow" d="M 355.76 298.69 L 608.89 470.34" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h3b)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-h3b" style="offset-path: path('M 355.76 298.69 L 608.89 470.34');"/><path id="h3c" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h3c)" style="--len:269.31;"/><circle r="5" fill="#9c36b5" class="dot" id="dot-h3c" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/>
-      </g>
+      <g id="foreground-arrows"><path id="d1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-d1)" style="--len:269.31;"/><circle r="5" fill="#3b6fd6" id="dot-d1" class="dot" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="d2a" class="arrow" d="M 661.73 456.9 L 451.83 127.74" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-d2a)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" id="dot-d2a" class="dot" style="offset-path: path('M 661.73 456.9 L 451.83 127.74');"/><path id="d2b" class="arrow" d="M 451.83 100.85 L 298.12 50.43" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-d2b)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" id="dot-d2b" class="dot" style="offset-path: path('M 451.83 100.85 L 298.12 50.43');"/><path id="d3a" class="arrow" d="M 661.73 456.9 L 689.42 305.66" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-d3a)" style="--len:153.75;"/><circle r="5" fill="#e8590c" id="dot-d3a" class="dot" style="offset-path: path('M 661.73 456.9 L 689.42 305.66');"/><path id="d3b" class="arrow" d="M 742.26 278.77 L 782.71 352.98" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-d3b)" style="--len:84.52;"/><circle r="5" fill="#e8590c" id="dot-d3b" class="dot" style="offset-path: path('M 742.26 278.77 L 782.71 352.98');"/><path id="d4a" class="arrow" d="M 608.89 470.34 L 355.76 298.69" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-d4a)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" id="dot-d4a" class="dot" style="offset-path: path('M 608.89 470.34 L 355.76 298.69');"/><path id="d4b" class="arrow" d="M 250.08 291.96 L 149.21 367.85" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-d4b)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" id="dot-d4b" class="dot" style="offset-path: path('M 250.08 291.96 L 149.21 367.85');"/><path id="e1a" class="arrow" d="M 298.12 50.43 L 451.83 100.85" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-e1a)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" id="dot-e1a" class="dot" style="offset-path: path('M 298.12 50.43 L 451.83 100.85');"/><path id="e1b" class="arrow" d="M 451.83 127.74 L 661.73 456.9" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-e1b)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" id="dot-e1b" class="dot" style="offset-path: path('M 451.83 127.74 L 661.73 456.9');"/><path id="e2a" class="arrow" d="M 782.71 352.98 L 742.26 278.77" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-e2a)" style="--len:84.52;"/><circle r="5" fill="#e8590c" id="dot-e2a" class="dot" style="offset-path: path('M 782.71 352.98 L 742.26 278.77');"/><path id="e2b" class="arrow" d="M 689.42 305.66 L 661.73 456.9" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-e2b)" style="--len:153.75;"/><circle r="5" fill="#e8590c" id="dot-e2b" class="dot" style="offset-path: path('M 689.42 305.66 L 661.73 456.9');"/><path id="e3a" class="arrow" d="M 149.21 367.85 L 250.08 291.96" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-e3a)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" id="dot-e3a" class="dot" style="offset-path: path('M 149.21 367.85 L 250.08 291.96');"/><path id="e3b" class="arrow" d="M 355.76 298.69 L 608.89 470.34" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-e3b)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" id="dot-e3b" class="dot" style="offset-path: path('M 355.76 298.69 L 608.89 470.34');"/><path id="e4" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-e4)" style="--len:269.31;"/><circle r="5" fill="#3b6fd6" id="dot-e4" class="dot" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/><path id="f1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f1)" style="--len:269.31;"/><circle r="5" fill="#2f9e44" id="dot-f1" class="dot" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="f2a" class="arrow" d="M 661.73 456.9 L 451.83 127.74" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f2a)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" id="dot-f2a" class="dot" style="offset-path: path('M 661.73 456.9 L 451.83 127.74');"/><path id="f2b" class="arrow" d="M 451.83 100.85 L 298.12 50.43" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f2b)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" id="dot-f2b" class="dot" style="offset-path: path('M 451.83 100.85 L 298.12 50.43');"/><path id="f3a" class="arrow" d="M 298.12 50.43 L 451.83 100.85" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f3a)" style="--len:161.77;"/><circle r="5" fill="#2f9e44" id="dot-f3a" class="dot" style="offset-path: path('M 298.12 50.43 L 451.83 100.85');"/><path id="f3b" class="arrow" d="M 451.83 127.74 L 661.73 456.9" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f3b)" style="--len:390.39;"/><circle r="5" fill="#2f9e44" id="dot-f3b" class="dot" style="offset-path: path('M 451.83 127.74 L 661.73 456.9');"/><path id="f3c" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#2f9e44" stroke-width="2.4" fill="none" marker-end="url(#head-f3c)" style="--len:269.31;"/><circle r="5" fill="#2f9e44" id="dot-f3c" class="dot" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/><path id="g1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g1)" style="--len:269.31;"/><circle r="5" fill="#e8590c" id="dot-g1" class="dot" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="g2a" class="arrow" d="M 661.73 456.9 L 689.42 305.66" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g2a)" style="--len:153.75;"/><circle r="5" fill="#e8590c" id="dot-g2a" class="dot" style="offset-path: path('M 661.73 456.9 L 689.42 305.66');"/><path id="g2b" class="arrow" d="M 742.26 278.77 L 782.71 352.98" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g2b)" style="--len:84.52;"/><circle r="5" fill="#e8590c" id="dot-g2b" class="dot" style="offset-path: path('M 742.26 278.77 L 782.71 352.98');"/><path id="g3a" class="arrow" d="M 782.71 352.98 L 742.26 278.77" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g3a)" style="--len:84.52;"/><circle r="5" fill="#e8590c" id="dot-g3a" class="dot" style="offset-path: path('M 782.71 352.98 L 742.26 278.77');"/><path id="g3b" class="arrow" d="M 689.42 305.66 L 661.73 456.9" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g3b)" style="--len:153.75;"/><circle r="5" fill="#e8590c" id="dot-g3b" class="dot" style="offset-path: path('M 689.42 305.66 L 661.73 456.9');"/><path id="g3c" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#head-g3c)" style="--len:269.31;"/><circle r="5" fill="#e8590c" id="dot-g3c" class="dot" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/><path id="h1" class="arrow" d="M 413.29 587.75 L 661.73 483.79" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h1)" style="--len:269.31;"/><circle r="5" fill="#9c36b5" id="dot-h1" class="dot" style="offset-path: path('M 413.29 587.75 L 661.73 483.79');"/><path id="h2a" class="arrow" d="M 608.89 470.34 L 355.76 298.69" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h2a)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" id="dot-h2a" class="dot" style="offset-path: path('M 608.89 470.34 L 355.76 298.69');"/><path id="h2b" class="arrow" d="M 250.08 291.96 L 149.21 367.85" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h2b)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" id="dot-h2b" class="dot" style="offset-path: path('M 250.08 291.96 L 149.21 367.85');"/><path id="h3a" class="arrow" d="M 149.21 367.85 L 250.08 291.96" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h3a)" style="--len:126.23;"/><circle r="5" fill="#9c36b5" id="dot-h3a" class="dot" style="offset-path: path('M 149.21 367.85 L 250.08 291.96');"/><path id="h3b" class="arrow" d="M 355.76 298.69 L 608.89 470.34" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h3b)" style="--len:305.84;"/><circle r="5" fill="#9c36b5" id="dot-h3b" class="dot" style="offset-path: path('M 355.76 298.69 L 608.89 470.34');"/><path id="h3c" class="arrow" d="M 661.73 483.79 L 413.29 587.75" stroke="#9c36b5" stroke-width="2.4" fill="none" marker-end="url(#head-h3c)" style="--len:269.31;"/><circle r="5" fill="#9c36b5" id="dot-h3c" class="dot" style="offset-path: path('M 661.73 483.79 L 413.29 587.75');"/></g>
       <g id="foreground-nodes">
         <g id="hl-32" class="hl-node" style="transform-origin:355.65px 597.84px;"><rect x="298.00" y="572.62" width="115.29" height="50.43" fill="#0050ef" stroke="#001DBC" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="355.65" y="602.74">FIU</tspan></text></g><g id="hl-3" class="hl-node" style="transform-origin:451.83px 114.30px;"><rect x="398.99" y="100.85" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="118.00">AA-1 Core</tspan></text></g><g id="hl-13" class="hl-node" style="transform-origin:298.12px 25.21px;"><rect x="240.47" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="298.12" y="30.11">FIP-1</tspan></text></g><g id="hl-6" class="hl-node" style="transform-origin:689.42px 292.22px;"><rect x="636.58" y="278.77" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="295.92">AA-2 GW</tspan></text></g><g id="hl-18" class="hl-node" style="transform-origin:840.36px 352.98px;"><rect x="782.71" y="327.77" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="357.88">FIP-4</tspan></text></g><g id="hl-12" class="hl-node" style="transform-origin:302.92px 298.69px;"><rect x="250.08" y="285.24" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="302.39">AA-17 GW</tspan></text></g><g id="hl-27" class="hl-node" style="transform-origin:91.56px 367.85px;"><rect x="33.92" y="342.64" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="372.75">FIP-6</tspan></text></g><g id="hl-7" class="hl-node-static" style="filter: drop-shadow(0 0 6px #d79b00);"><rect x="608.89" y="430.00" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="447.15">AA-3 Core</tspan></text></g><g id="hl-8" class="hl-node-static" style="filter: drop-shadow(0 0 6px #d79b00);"><rect x="608.89" y="456.90" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="468.94">AA-3 GW</tspan><tspan x="661.73" y="479.57">(C-AA)</tspan></text></g>
       </g>
@@ -1464,7 +1219,7 @@
     </svg>
   </div>
   <div class="caption-box">
-    <div class="caption" id="cap-top0">① FIU requests financial information — /FI/Request</div><div class="caption" id="cap-top1">② AA-3 sends /FI/Request to FIP-1 via AA-1's gateway</div><div class="caption" id="cap-top2">③ AA-3 sends /FI/Request to FIP-4 via AA-2's gateway</div><div class="caption" id="cap-top3">④ AA-3 sends /FI/Request to FIP-6 via AA-17's gateway</div><div class="caption" id="cap-top4">⑤ FIP-1 sends /FI/Notification back to AA-3 via AA-1's gateway</div><div class="caption" id="cap-top5">⑥ FIP-4 sends /FI/Notification back to AA-3 via AA-2's gateway</div><div class="caption" id="cap-top6">⑦ FIP-6 sends /FI/Notification back to AA-3 via AA-17's gateway</div><div class="caption" id="cap-top7">⑧ AA-3 sends /FI/Notification to the FIU</div><div class="caption" id="cap-top8">⑨ FIU sends /FI/Fetch to AA-3 (AA-1 branch)</div><div class="caption" id="cap-top9">⑩ AA-3 forwards /FI/Fetch to FIP-1 via AA-1’s gateway</div><div class="caption" id="cap-top10">⑪ FIP-1 returns 200 OK (data packet) to the FIU via AA-1 and AA-3</div><div class="caption" id="cap-top11">⑫ FIU sends /FI/Fetch to AA-3 (AA-2 branch)</div><div class="caption" id="cap-top12">⑬ AA-3 forwards /FI/Fetch to FIP-4 via AA-2’s gateway</div><div class="caption" id="cap-top13">⑭ FIP-4 returns 200 OK (data packet) to the FIU via AA-2 and AA-3</div><div class="caption" id="cap-top14">⑮ FIU sends /FI/Fetch to AA-3 (AA-17 branch)</div><div class="caption" id="cap-top15">⑯ AA-3 forwards /FI/Fetch to FIP-6 via AA-17’s gateway</div><div class="caption" id="cap-top16">⑰ FIP-6 returns 200 OK (data packet) to the FIU via AA-17 and AA-3</div>
+    <div id="cap-top0" class="caption">① FIU requests financial information — /FI/Request</div><div id="cap-top1" class="caption">② AA-3 sends /FI/Request to FIP-1 via AA-1's gateway</div><div id="cap-top2" class="caption">③ AA-3 sends /FI/Request to FIP-4 via AA-2's gateway</div><div id="cap-top3" class="caption">④ AA-3 sends /FI/Request to FIP-6 via AA-17's gateway</div><div id="cap-top4" class="caption">⑤ FIP-1 sends /FI/Notification back to AA-3 via AA-1's gateway</div><div id="cap-top5" class="caption">⑥ FIP-4 sends /FI/Notification back to AA-3 via AA-2's gateway</div><div id="cap-top6" class="caption">⑦ FIP-6 sends /FI/Notification back to AA-3 via AA-17's gateway</div><div id="cap-top7" class="caption">⑧ AA-3 sends /FI/Notification to the FIU</div><div id="cap-top8" class="caption">⑨ FIU sends /FI/Fetch to AA-3 (AA-1 branch)</div><div id="cap-top9" class="caption">⑩ AA-3 forwards /FI/Fetch to FIP-1 via AA-1’s gateway</div><div id="cap-top10" class="caption">⑪ FIP-1 returns 200 OK (data packet) to the FIU via AA-1 and AA-3</div><div id="cap-top11" class="caption">⑫ FIU sends /FI/Fetch to AA-3 (AA-2 branch)</div><div id="cap-top12" class="caption">⑬ AA-3 forwards /FI/Fetch to FIP-4 via AA-2’s gateway</div><div id="cap-top13" class="caption">⑭ FIP-4 returns 200 OK (data packet) to the FIU via AA-2 and AA-3</div><div id="cap-top14" class="caption">⑮ FIU sends /FI/Fetch to AA-3 (AA-17 branch)</div><div id="cap-top15" class="caption">⑯ AA-3 forwards /FI/Fetch to FIP-6 via AA-17’s gateway</div><div id="cap-top16" class="caption">⑰ FIP-6 returns 200 OK (data packet) to the FIU via AA-17 and AA-3</div>
   </div>
   <div class="legend">
     <span><i class="dotline" style="border-color:#3b6fd6;"></i>FIU &harr; AA-3</span>

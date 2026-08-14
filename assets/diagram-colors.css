@@ -1,0 +1,141 @@
+/* ==========================================================================
+   diagram-colors.css — single place to change the SCENARIO DIAGRAM palette
+   (pages 1–4). The generated SVG hardcodes hex colors in fill=/stroke=
+   attributes; SVG attributes cannot reference var() directly, so this file
+   remaps each original hex to a CSS variable via attribute selectors
+   (a CSS rule always beats a presentation attribute).
+
+   ► To change a color: edit the variable values in :root below. Nothing
+     else needs to change. The original hexes in the selectors are KEYS —
+     never edit those, they must keep matching the markup.
+
+   Node roles                         Flow (arrow/label/dot) roles
+   ---------------------------------  ---------------------------------
+   --dgm-fip-*    FIP tiles (green)   --flow-request     FIU/user requests
+   --dgm-fiu-*    FIU tile  (blue)    --flow-discovery   cross-AA discovery
+   --dgm-aa-core-* AA Core tiles      --flow-consent     consent/redirect
+   --dgm-aa-gw-*  AA GW tiles         --flow-orange      FI/Request leg
+   --dgm-caa-*    Customer-AA tiles   --flow-violet      notification leg
+   --dgm-laa-*    Linking-AA tiles    --flow-green       data fetch leg
+                                      --flow-amber2 / --flow-cyan / --flow-gray
+   ========================================================================== */
+
+:root {
+  /* Node tiles — harmonized with the theme.css families */
+  --dgm-fip-fill: #4F8A1E;      --dgm-fip-stroke: #2D5A12;
+  --dgm-fiu-fill: #2F5FC4;      --dgm-fiu-stroke: #1D3F8F;
+  --dgm-aa-core-fill: #F1EFE8;  --dgm-aa-core-stroke: #5F5E5A;
+  --dgm-aa-gw-fill: #E6F1FB;    --dgm-aa-gw-stroke: #185FA5;
+  --dgm-caa-fill: #FAEEDA;      --dgm-caa-stroke: #B26A00;
+  --dgm-laa-fill: #E1F5EE;      --dgm-laa-stroke: #0F6E56;
+  --dgm-ink: #333333;           /* Priya stick figure, neutral icon strokes */
+
+  /* Flow colors — arrows, arrowheads, moving dots, label borders/text */
+  --flow-request: #3b6fd6;
+  --flow-discovery: #7048C6;
+  --flow-consent: #C07C00;
+  --flow-orange: #D9480F;
+  --flow-violet: #862E9C;
+  --flow-green: #2B8A3E;
+  --flow-amber2: #E67700;
+  --flow-cyan: #0B7285;
+  --flow-gray: #6B7280;
+}
+
+/* ---------- Node tiles (background + highlighted foreground copies) ------ */
+#background [fill="#60a917"], #foreground-nodes [fill="#60a917"] { fill: var(--dgm-fip-fill); }
+#background [stroke="#2D7600"], #foreground-nodes [stroke="#2D7600"] { stroke: var(--dgm-fip-stroke); }
+
+#background [fill="#0050ef"], #foreground-nodes [fill="#0050ef"] { fill: var(--dgm-fiu-fill); }
+#background [stroke="#001DBC"], #foreground-nodes [stroke="#001DBC"] { stroke: var(--dgm-fiu-stroke); }
+
+#background [fill="#f5f5f5"], #foreground-nodes [fill="#f5f5f5"] { fill: var(--dgm-aa-core-fill); }
+#background [stroke="#666666"], #foreground-nodes [stroke="#666666"] { stroke: var(--dgm-aa-core-stroke); }
+
+#background [fill="#dae8fc"], #foreground-nodes [fill="#dae8fc"] { fill: var(--dgm-aa-gw-fill); }
+#background [stroke="#6c8ebf"], #foreground-nodes [stroke="#6c8ebf"] { stroke: var(--dgm-aa-gw-stroke); }
+
+#background [fill="#ffe6cc"], #foreground-nodes [fill="#ffe6cc"] { fill: var(--dgm-caa-fill); }
+#background rect[stroke="#d79b00"], #foreground-nodes rect[stroke="#d79b00"] { stroke: var(--dgm-caa-stroke); }
+
+#background [fill="#b0e3e6"], #foreground-nodes [fill="#b0e3e6"] { fill: var(--dgm-laa-fill); }
+#background rect[stroke="#0e8088"], #foreground-nodes rect[stroke="#0e8088"] { stroke: var(--dgm-laa-stroke); }
+
+#background [stroke="#333"], #foreground-nodes [stroke="#333"] { stroke: var(--dgm-ink); }
+
+/* ---------- Flows: arrows, arrowhead markers, dots, edge labels ---------- */
+/* request (blue) */
+defs marker path[fill="#3b6fd6"], marker path[fill="#3b6fd6"] { fill: var(--flow-request); }
+#foreground-arrows [stroke="#3b6fd6"] { stroke: var(--flow-request); }
+#foreground-arrows [fill="#3b6fd6"] { fill: var(--flow-request); }
+#edge-labels [stroke="#3b6fd6"] { stroke: var(--flow-request); }
+#edge-labels [fill="#3b6fd6"] { fill: var(--flow-request); }
+.legend [style*="#3b6fd6"] { border-color: var(--flow-request) !important; }
+
+/* discovery (purple) */
+marker path[fill="#8b5cf6"] { fill: var(--flow-discovery); }
+#foreground-arrows [stroke="#8b5cf6"] { stroke: var(--flow-discovery); }
+#foreground-arrows [fill="#8b5cf6"] { fill: var(--flow-discovery); }
+#edge-labels [stroke="#8b5cf6"] { stroke: var(--flow-discovery); }
+#edge-labels [fill="#8b5cf6"] { fill: var(--flow-discovery); }
+.legend [style*="#8b5cf6"] { border-color: var(--flow-discovery) !important; }
+
+/* consent / redirect (amber) */
+marker path[fill="#d79b00"] { fill: var(--flow-consent); }
+#foreground-arrows [stroke="#d79b00"] { stroke: var(--flow-consent); }
+#foreground-arrows [fill="#d79b00"] { fill: var(--flow-consent); }
+#edge-labels rect[stroke="#d79b00"] { stroke: var(--flow-consent); }
+#edge-labels [fill="#d79b00"] { fill: var(--flow-consent); }
+.legend [style*="#d79b00"] { border-color: var(--flow-consent) !important; }
+
+/* FI/Request leg (orange) */
+marker path[fill="#e8590c"] { fill: var(--flow-orange); }
+#foreground-arrows [stroke="#e8590c"] { stroke: var(--flow-orange); }
+#foreground-arrows [fill="#e8590c"] { fill: var(--flow-orange); }
+#edge-labels [stroke="#e8590c"] { stroke: var(--flow-orange); }
+#edge-labels [fill="#e8590c"] { fill: var(--flow-orange); }
+.legend [style*="#e8590c"] { border-color: var(--flow-orange) !important; }
+
+/* notification leg (violet) */
+marker path[fill="#9c36b5"] { fill: var(--flow-violet); }
+#foreground-arrows [stroke="#9c36b5"] { stroke: var(--flow-violet); }
+#foreground-arrows [fill="#9c36b5"] { fill: var(--flow-violet); }
+#edge-labels [stroke="#9c36b5"] { stroke: var(--flow-violet); }
+#edge-labels [fill="#9c36b5"] { fill: var(--flow-violet); }
+.legend [style*="#9c36b5"] { border-color: var(--flow-violet) !important; }
+
+/* data fetch leg (green) */
+marker path[fill="#2f9e44"] { fill: var(--flow-green); }
+#foreground-arrows [stroke="#2f9e44"] { stroke: var(--flow-green); }
+#foreground-arrows [fill="#2f9e44"] { fill: var(--flow-green); }
+#edge-labels [stroke="#2f9e44"] { stroke: var(--flow-green); }
+#edge-labels [fill="#2f9e44"] { fill: var(--flow-green); }
+.legend [style*="#2f9e44"] { border-color: var(--flow-green) !important; }
+
+/* secondary amber */
+marker path[fill="#f08c00"] { fill: var(--flow-amber2); }
+#foreground-arrows [stroke="#f08c00"] { stroke: var(--flow-amber2); }
+#foreground-arrows [fill="#f08c00"] { fill: var(--flow-amber2); }
+#edge-labels [stroke="#f08c00"] { stroke: var(--flow-amber2); }
+#edge-labels [fill="#f08c00"] { fill: var(--flow-amber2); }
+.legend [style*="#f08c00"] { border-color: var(--flow-amber2) !important; }
+
+/* cyan */
+marker path[fill="#0b7285"] { fill: var(--flow-cyan); }
+#foreground-arrows [stroke="#0b7285"] { stroke: var(--flow-cyan); }
+#foreground-arrows [fill="#0b7285"] { fill: var(--flow-cyan); }
+#edge-labels [stroke="#0b7285"] { stroke: var(--flow-cyan); }
+#edge-labels [fill="#0b7285"] { fill: var(--flow-cyan); }
+.legend [style*="#0b7285"] { border-color: var(--flow-cyan) !important; }
+
+/* gray */
+marker path[fill="#6b7280"] { fill: var(--flow-gray); }
+#foreground-arrows [stroke="#6b7280"] { stroke: var(--flow-gray); }
+#foreground-arrows [fill="#6b7280"] { fill: var(--flow-gray); }
+#edge-labels [stroke="#6b7280"] { stroke: var(--flow-gray); }
+#edge-labels [fill="#6b7280"] { fill: var(--flow-gray); }
+.legend [style*="#6b7280"] { border-color: var(--flow-gray) !important; }
+
+/* teal flow accents on page 1 (label text etc. that reuse the L-AA teal) */
+#foreground-arrows [stroke="#0e8088"] { stroke: var(--dgm-laa-stroke); }
+#edge-labels [fill="#0e8088"] { fill: var(--dgm-laa-stroke); }

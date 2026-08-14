@@ -1,0 +1,574 @@
+{
+  "page": "3_consent_scenario.html",
+  "duration_s": 36.0,
+  "arrows": [
+    {
+      "id": "c1",
+      "flow": "request",
+      "d": "M 413.29 587.75 L 630.03 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 0.0,
+        "end": 1.44,
+        "fade": 0.072,
+        "dim": {
+          "at": 1.656,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 0.108,
+        "end": 1.44,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 0.0,
+          "hide": 1.6596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "flow": "discovery",
+      "d": "M 661.73 483.79 L 350.84 673.47",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 3.6,
+        "end": 5.04,
+        "fade": 0.072,
+        "dim": {
+          "at": 5.256,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 3.708,
+        "end": 5.04,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 3.6,
+          "hide": 5.2596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "flow": "green",
+      "d": "M 375.84 673.47 L 686.73 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 7.2,
+        "end": 8.64,
+        "fade": 0.072,
+        "dim": {
+          "at": 8.856,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 7.308,
+        "end": 8.64,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 7.2,
+          "hide": 8.8596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "flow": "gray",
+      "d": "M 640.00 430.00 Q 661.73 388.00 683.00 430.00",
+      "width": 2.4,
+      "dashed": true,
+      "draw": {
+        "start": 10.8,
+        "end": 12.24,
+        "fade": 0.072,
+        "dim": {
+          "at": 12.456,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 10.908,
+        "end": 12.24,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 10.8,
+          "hide": 12.4596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "flow": "amber2",
+      "d": "M 651.17 483.79 L 384.47 572.62",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 14.4,
+        "end": 15.84,
+        "fade": 0.072,
+        "dim": {
+          "at": 16.056,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 14.508,
+        "end": 15.84,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 14.4,
+          "hide": 16.0596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c6a",
+      "flow": "laa-teal",
+      "d": "M 661.73 456.90 L 451.83 127.74",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 18.0,
+        "end": 19.44,
+        "fade": 0.072,
+        "dim": {
+          "at": 19.656,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 18.108,
+        "end": 19.44,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      }
+    },
+    {
+      "id": "c6b",
+      "flow": "laa-teal",
+      "d": "M 451.83 100.85 L 298.12 50.43",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 19.8,
+        "end": 21.24,
+        "fade": 0.072,
+        "dim": {
+          "at": 21.456,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 19.908,
+        "end": 21.24,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 19.8,
+          "hide": 21.4596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c7a",
+      "flow": "orange",
+      "d": "M 661.73 456.90 L 689.42 305.66",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 21.6,
+        "end": 23.04,
+        "fade": 0.072,
+        "dim": {
+          "at": 23.256,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 21.708,
+        "end": 23.04,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      }
+    },
+    {
+      "id": "c7b",
+      "flow": "orange",
+      "d": "M 742.26 278.77 L 782.71 352.98",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 23.4,
+        "end": 24.84,
+        "fade": 0.072,
+        "dim": {
+          "at": 25.056,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 23.508,
+        "end": 24.84,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 23.4,
+          "hide": 25.0596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c8a",
+      "flow": "violet",
+      "d": "M 608.89 470.34 L 355.76 298.69",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 25.2,
+        "end": 26.64,
+        "fade": 0.072,
+        "dim": {
+          "at": 26.856,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 25.308,
+        "end": 26.64,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      }
+    },
+    {
+      "id": "c8b",
+      "flow": "violet",
+      "d": "M 250.08 291.96 L 149.21 367.85",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 27.0,
+        "end": 28.44,
+        "fade": 0.072,
+        "dim": {
+          "at": 28.656,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 27.108,
+        "end": 28.44,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 27.0,
+          "hide": 28.6596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "flow": "request",
+      "d": "M 355.65 572.62 L 672.30 483.79",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 28.8,
+        "end": 30.24,
+        "fade": 0.072,
+        "dim": {
+          "at": 30.456,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 28.908,
+        "end": 30.24,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 28.8,
+          "hide": 30.4596,
+          "fade": 0.072
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "flow": "cyan",
+      "d": "M 693.44 483.79 L 326.83 572.62",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 32.4,
+        "end": 33.84,
+        "fade": 0.072,
+        "dim": {
+          "at": 34.056,
+          "to": 0.2
+        }
+      },
+      "dot": {
+        "start": 32.508,
+        "end": 33.84,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      },
+      "label": [
+        {
+          "show": 32.4,
+          "hide": 34.0596,
+          "fade": 0.072
+        }
+      ]
+    }
+  ],
+  "glows": {
+    "hl-32": {
+      "color": "var(--dgm-fiu-stroke)",
+      "windows": [
+        {
+          "on": 0.0,
+          "off": 3.6,
+          "ramp": 0.54
+        },
+        {
+          "on": 14.4,
+          "off": 18.0,
+          "ramp": 0.54
+        },
+        {
+          "on": 28.8,
+          "off": 36.0,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-31": {
+      "color": "var(--dgm-ink)",
+      "windows": [
+        {
+          "on": 3.6,
+          "off": 10.8,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-3": {
+      "color": "var(--dgm-aa-core-stroke)",
+      "windows": [
+        {
+          "on": 18.0,
+          "off": 21.6,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-13": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 19.8,
+          "off": 21.6,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-6": {
+      "color": "var(--dgm-aa-gw-stroke)",
+      "windows": [
+        {
+          "on": 21.6,
+          "off": 25.2,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-18": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 23.4,
+          "off": 25.2,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-12": {
+      "color": "var(--dgm-aa-gw-stroke)",
+      "windows": [
+        {
+          "on": 25.2,
+          "off": 28.8,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-27": {
+      "color": "var(--dgm-fip-stroke)",
+      "windows": [
+        {
+          "on": 27.0,
+          "off": 28.8,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    }
+  },
+  "captions": [
+    {
+      "id": "cap-top0",
+      "text": "① FIU requests consent — /Consent",
+      "windows": [
+        {
+          "show": 0.0,
+          "hide": 3.6,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top1",
+      "text": "② AA-3 asks Priya for her consent",
+      "windows": [
+        {
+          "show": 3.6,
+          "hide": 7.2,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top2",
+      "text": "③ Priya grants her consent",
+      "windows": [
+        {
+          "show": 7.2,
+          "hide": 10.8,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top3",
+      "text": "④ AA-3 generates the consent artefact",
+      "windows": [
+        {
+          "show": 10.8,
+          "hide": 14.4,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top4",
+      "text": "⑤ AA-3 notifies the FIU directly — /Consent/Notification",
+      "windows": [
+        {
+          "show": 14.4,
+          "hide": 18.0,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top5",
+      "text": "⑥ AA-3 sends /Consent/Notification to FIP-1 via AA-1’s gateway",
+      "windows": [
+        {
+          "show": 18.0,
+          "hide": 21.6,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top6",
+      "text": "⑦ AA-3 sends /Consent/Notification to FIP-4 via AA-2’s gateway",
+      "windows": [
+        {
+          "show": 21.6,
+          "hide": 25.2,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top7",
+      "text": "⑧ AA-3 sends /Consent/Notification to FIP-6 via AA-17’s gateway",
+      "windows": [
+        {
+          "show": 25.2,
+          "hide": 28.8,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top8",
+      "text": "⑨ FIU fetches the consent artefact — /Consent/fetch",
+      "windows": [
+        {
+          "show": 28.8,
+          "hide": 32.4,
+          "fade": 0.108
+        }
+      ]
+    },
+    {
+      "id": "cap-top9",
+      "text": "⑩ AA-3 returns the consent artefact to the FIU",
+      "windows": [
+        {
+          "show": 32.4,
+          "hide": 36.0,
+          "fade": 0.108
+        }
+      ]
+    }
+  ]
+}

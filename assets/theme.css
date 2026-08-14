@@ -1,0 +1,60 @@
+/* ==========================================================================
+   theme.css — single source of truth for all colors used across the
+   AA Interop Architecture pages (index.html + the five diagram pages).
+   Change a value here and every page picks it up.
+   ========================================================================== */
+
+:root {
+  /* -- Shell / page chrome (index.html, mesh page) -- */
+  --page-bg: #ffffff;
+  --sidebar-bg: #fafaf8;
+  --card-bg: #ffffff;
+  --border: #e2e2e2;
+  --border-strong: #888780;
+  --text-primary: #222222;
+  --text-secondary: #666666;
+  --accent: #3b6fd6;
+  --accent-bg: #eaf1fd;
+
+  /* -- Diagram color families (fill / stroke / title text / subtitle text) -- */
+  --gray-fill: #F1EFE8;   --gray-stroke: #5F5E5A;  --gray-th: #2C2C2A;  --gray-ts: #444441;
+  --blue-fill: #E6F1FB;   --blue-stroke: #185FA5;  --blue-th: #042C53;  --blue-ts: #0C447C;
+  --amber-fill: #FAEEDA;  --amber-stroke: #854F0B; --amber-th: #412402; --amber-ts: #633806;
+  --teal-fill:  #E1F5EE;  --teal-stroke:  #0F6E56; --teal-th:  #04342C; --teal-ts:  #085041;
+  --purple-fill:#EFEAFB;  --purple-stroke:#5B3FA6; --purple-th:#2E1E5C; --purple-ts:#3A2A66;
+
+  /* -- Animated scenario pages (1–4) chrome. These pages are light-only
+        by design; the values below are their current hardcoded colors. -- */
+  --scenario-bg: #fafafa;
+  --scenario-text: #333;
+  --scenario-heading: #222;
+  --scenario-muted: #777;
+  --scenario-canvas-bg: #fff;
+  --scenario-canvas-border: #e2e2e2;
+  --scenario-caption-bg: #f4f4f8;
+  --scenario-caption-border: #e4e4ee;
+  --scenario-legend-text: #555;
+  --btn-bg: #3b6fd6;
+  --btn-bg-hover: #325ebd;
+  --btn-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #1c1c1a;
+    --sidebar-bg: #202020;
+    --card-bg: #242422;
+    --border: #3a3a37;
+    --border-strong: #6a6963;
+    --text-primary: #e8e6dd;
+    --text-secondary: #b4b2a9;
+    --accent: #85B7EB;
+    --accent-bg: #0C447C;
+
+    --gray-fill: #444441;   --gray-stroke: #B4B2A9;  --gray-th: #D3D1C7;  --gray-ts: #B4B2A9;
+    --blue-fill: #0C447C;   --blue-stroke: #85B7EB;  --blue-th: #B5D4F4;  --blue-ts: #85B7EB;
+    --amber-fill: #633806;  --amber-stroke: #EF9F27; --amber-th: #FAC775; --amber-ts: #EF9F27;
+    --teal-fill:  #085041;  --teal-stroke:  #5DCAA5; --teal-th:  #9FE1CB; --teal-ts:  #5DCAA5;
+    --purple-fill:#3A2A66;  --purple-stroke:#B9A6EE; --purple-th:#DCD2F7; --purple-ts:#B9A6EE;
+  }
+}

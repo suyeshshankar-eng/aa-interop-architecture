@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AA Ecosystem — Discovery &amp; Redirect Scenario</title>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/scenario.css">
+<style>
+  /* Page-specific caption sizing; shared chrome lives in assets/scenario.css */
+  .caption-box { height: 46px; }
+  .caption { font-size: 14px; padding: 10px 14px; }
+
+  
+    #a1 {
+      stroke-dasharray: var(--len);
+      stroke-dashoffset: var(--len);
+      opacity: 0;
+      animation-name: draw-a1; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
+    }
+    @keyframes draw-a1 {
+      0%   { opacity: 0; stroke-dashoffset: var(--len); }
+      0.00% { opacity: 0; stroke-dashoffset: var(--len); }
+      0.30% { opacity: 1; }
+      8.00% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    
+
+    @keyframes dot-a1 {
+      0%   { offset-distance: 0%; opacity: 0; }
+      2.00% { offset-distance: 0%; opacity: 0; }
+      2.50% { opacity: 1; }
+      14.00% { offset-distance: 100%; opacity: 1; }
+      15.00% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    
+
+    #a2 {
+      stroke-dasharray: var(--len);
+      stroke-dashoffset: var(--len);
+      opacity: 0;
+      animation-name: draw-a2; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
+    }
+    @keyframes draw-a2 {
+      0%   { opacity: 0; stroke-dashoffset: var(--len); }
+      20.00% { opacity: 0; stroke-dashoffset: var(--len); }
+      20.30% { opacity: 1; }
+      28.00% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    
+
+    @keyframes dot-a2 {
+      0%   { offset-distance: 0%; opacity: 0; }
+      22.00% { offset-distance: 0%; opacity: 0; }
+      22.50% { opacity: 1; }
+      34.00% { offset-distance: 100%; opacity: 1; }
+      35.00% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    
+
+        @keyframes label-a2 {
+          0%   { opacity: 0; }
+          20.00% { opacity: 0; }
+          20.30% { opacity: 1; }
+          100% { opacity: 1; }
+        }
+        
+
+    #a3 {
+      stroke-dasharray: var(--len);
+      stroke-dashoffset: var(--len);
+      opacity: 0;
+      animation-name: draw-a3; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
+    }
+    @keyframes draw-a3 {
+      0%   { opacity: 0; stroke-dashoffset: var(--len); }
+      40.00% { opacity: 0; stroke-dashoffset: var(--len); }
+      40.30% { opacity: 1; }
+      48.00% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    
+
+    @keyframes dot-a3 {
+      0%   { offset-distance: 0%; opacity: 0; }
+      42.00% { offset-distance: 0%; opacity: 0; }
+      42.50% { opacity: 1; }
+      54.00% { offset-distance: 100%; opacity: 1; }
+      55.00% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    
+
+
+    #a4 {
+      stroke-dasharray: var(--len);
+      stroke-dashoffset: var(--len);
+      opacity: 0;
+      animation-name: draw-a4; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
+    }
+    @keyframes draw-a4 {
+      0%   { opacity: 0; stroke-dashoffset: var(--len); }
+      60.00% { opacity: 0; stroke-dashoffset: var(--len); }
+      60.30% { opacity: 1; }
+      68.00% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    
+
+    @keyframes dot-a4 {
+      0%   { offset-distance: 0%; opacity: 0; }
+      62.00% { offset-distance: 0%; opacity: 0; }
+      62.50% { opacity: 1; }
+      74.00% { offset-distance: 100%; opacity: 1; }
+      75.00% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    
+
+        @keyframes label-a4 {
+          0%   { opacity: 0; }
+          60.00% { opacity: 0; }
+          60.30% { opacity: 1; }
+          100% { opacity: 1; }
+        }
+        
+
+    #a5 {
+      stroke-dasharray: var(--len);
+      stroke-dashoffset: var(--len);
+      opacity: 0;
+      animation-name: draw-a5; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards;
+    }
+    @keyframes draw-a5 {
+      0%   { opacity: 0; stroke-dashoffset: var(--len); }
+      80.00% { opacity: 0; stroke-dashoffset: var(--len); }
+      80.30% { opacity: 1; }
+      88.00% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    
+
+    @keyframes dot-a5 {
+      0%   { offset-distance: 0%; opacity: 0; }
+      82.00% { offset-distance: 0%; opacity: 0; }
+      82.50% { opacity: 1; }
+      94.00% { offset-distance: 100%; opacity: 1; }
+      95.00% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    
+#a4.arrow-dash { stroke-dasharray: 8 5; }
+#a4 { stroke-dasharray: 8 5; }
+
+    #hl-31 { animation-name: glow-31; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    @keyframes glow-31 {
+      0% { transform: scale(1); filter: none; }
+      0.00% { transform: scale(1); filter: none; }
+      2.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #333333); }
+      18.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #333333); }
+      20.00% { transform: scale(1); filter: none; }
+      100% { transform: scale(1); filter: none; }
+    }
+    
+
+    #hl-32 { animation-name: glow-32; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    @keyframes glow-32 {
+      0% { transform: scale(1); filter: none; }
+      0.00% { transform: scale(1); filter: none; }
+      2.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #001DBC); }
+      38.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #001DBC); }
+      40.00% { transform: scale(1); filter: none; }
+      40.00% { transform: scale(1); filter: none; }
+      60.00% { transform: scale(1); filter: none; }
+      62.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #001DBC); }
+      98.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #001DBC); }
+      100.00% { transform: scale(1); filter: none; }
+    }
+    
+
+    #hl-9 { animation-name: glow-9; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    @keyframes glow-9 {
+      0% { transform: scale(1); filter: none; }
+      0.00% { transform: scale(1); filter: none; }
+      20.00% { transform: scale(1); filter: none; }
+      22.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #0e8088); }
+      78.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #0e8088); }
+      80.00% { transform: scale(1); filter: none; }
+      100% { transform: scale(1); filter: none; }
+    }
+    
+
+    #hl-10 { animation-name: glow-10; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    @keyframes glow-10 {
+      0% { transform: scale(1); filter: none; }
+      0.00% { transform: scale(1); filter: none; }
+      20.00% { transform: scale(1); filter: none; }
+      22.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #0e8088); }
+      78.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #0e8088); }
+      80.00% { transform: scale(1); filter: none; }
+      100% { transform: scale(1); filter: none; }
+    }
+    
+
+    #hl-7 { animation-name: glow-7; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    @keyframes glow-7 {
+      0% { transform: scale(1); filter: none; }
+      0.00% { transform: scale(1); filter: none; }
+      40.00% { transform: scale(1); filter: none; }
+      42.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      58.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      60.00% { transform: scale(1); filter: none; }
+      60.00% { transform: scale(1); filter: none; }
+      80.00% { transform: scale(1); filter: none; }
+      82.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      98.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      100.00% { transform: scale(1); filter: none; }
+    }
+    
+
+    #hl-8 { animation-name: glow-8; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    @keyframes glow-8 {
+      0% { transform: scale(1); filter: none; }
+      0.00% { transform: scale(1); filter: none; }
+      40.00% { transform: scale(1); filter: none; }
+      42.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      58.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      60.00% { transform: scale(1); filter: none; }
+      60.00% { transform: scale(1); filter: none; }
+      80.00% { transform: scale(1); filter: none; }
+      82.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      98.00% { transform: scale(1.09); filter: drop-shadow(0 0 7px #d79b00); }
+      100.00% { transform: scale(1); filter: none; }
+    }
+    
+
+    @keyframes cap-step0 {
+      0% { opacity: 0; }
+      0.00% { opacity: 0; }
+      2.00% { opacity: 1; }
+      38.00% { opacity: 1; }
+      40.00% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+
+    @keyframes cap-step1 {
+      0% { opacity: 0; }
+      40.00% { opacity: 0; }
+      42.00% { opacity: 1; }
+      98.00% { opacity: 1; }
+      100.00% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    
+    #dot-a1 { animation-name: dot-a1; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #dot-a2 { animation-name: dot-a2; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #dot-a3 { animation-name: dot-a3; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #dot-a4 { animation-name: dot-a4; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #dot-a5 { animation-name: dot-a5; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #label-a2 { animation-name: label-a2; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #label-a4 { animation-name: label-a4; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #cap-step0 { animation-name: cap-step0; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    #cap-step1 { animation-name: cap-step1; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: forwards; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1>Cross-AA Discovery &amp; Redirect — Priya's request via L-AA to AA-3 (C-AA)</h1>
+      <div class="subtitle">Priya connects to the FIU and asks it to fetch her account through her Linking AA (L-AA). The L-AA discovers the account actually lives with AA-3, then redirects the FIU to connect there directly. Press Animate to play through once — full ecosystem shown dimmed for context.</div>
+    </div>
+    <button id="playBtn" onclick="playOnce()">▶ Animate</button>
+  </div>
+  <div class="canvas">
+    <svg viewBox="-16.08 -50.00 964.08 823.90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="bgArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#999"/>
+        </marker>
+        <marker id="head-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fd6"/></marker><marker id="head-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fd6"/></marker><marker id="head-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b5cf6"/></marker><marker id="head-a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d79b00"/></marker><marker id="head-a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d79b00"/></marker>
+      </defs>
+      <g id="background">
+        <g class="bg-node"><rect x="398.99" y="100.85" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="116.55">AA-1 Core</tspan></text></g><g class="bg-node"><rect x="398.99" y="127.74" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="143.44">AA-1 GW</tspan></text></g><g class="bg-node"><rect x="636.58" y="251.88" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="267.57">AA-2 Core</tspan></text></g><g class="bg-node"><rect x="636.58" y="278.77" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="689.42" y="294.47">AA-2 GW</tspan></text></g><g class="bg-node"><rect x="608.89" y="430.00" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="445.70">AA-3 Core</tspan></text></g><g class="bg-node"><rect x="608.89" y="456.90" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="466.94">AA-3 GW</tspan><tspan x="661.73" y="477.57">(C-AA)</tspan></text></g><g class="bg-node"><rect x="298.00" y="430.00" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="445.70">AA-4 Core</tspan></text></g><g class="bg-node"><rect x="298.00" y="456.90" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="466.94">AA-4 GW</tspan><tspan x="350.84" y="477.57">(L-AA)</tspan></text></g><g class="bg-node"><rect x="250.08" y="258.35" width="105.68" height="26.89" fill="#f5f5f5" stroke="#666666" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="274.04">AA-17 Core</tspan></text></g><g class="bg-node"><rect x="250.08" y="285.24" width="105.68" height="26.89" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="302.92" y="300.94">AA-17 GW</tspan></text></g><g class="bg-node"><rect x="240.47" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="298.12" y="28.36">FIP-1</tspan></text></g><g class="bg-node"><rect x="782.71" y="252.13" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="280.49">FIP-3</tspan></text></g><g class="bg-node"><rect x="394.19" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="451.83" y="28.36">FIP-2</tspan></text></g><g class="bg-node"><rect x="547.91" y="0.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="605.55" y="28.36">FIP-3</tspan></text></g><g class="bg-node"><rect x="782.71" y="176.49" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="204.85">FIP-2</tspan></text></g><g class="bg-node"><rect x="782.71" y="327.77" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="840.36" y="356.13">FIP-4</tspan></text></g><g class="bg-node"><rect x="33.92" y="267.00" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="295.36">FIP-5</tspan></text></g><g class="bg-node"><rect x="33.92" y="191.36" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="219.73">FIP-4</tspan></text></g><g class="bg-node"><rect x="33.92" y="342.64" width="115.29" height="50.43" fill="#60a917" stroke="#2D7600" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="91.56" y="371.00">FIP-6</tspan></text></g><g class="bg-node"><circle cx="350.84" cy="681.54" r="8.07" fill="none" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="689.61" x2="350.84" y2="704.74" stroke="#333" stroke-width="1.6"/><line x1="336.43" y1="693.40" x2="365.25" y2="693.40" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="336.43" y2="723.90" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="365.25" y2="723.90" stroke="#333" stroke-width="1.6"/><text x="350.84" y="737.90" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Priya</text></g><g class="bg-node"><rect x="298.00" y="572.62" width="115.29" height="50.43" fill="#0050ef" stroke="#001DBC" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="355.65" y="600.99">FIU</tspan></text></g><path class="bg-edge" d="M 451.83 100.85 L 298.12 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 451.83 100.85 L 451.83 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 451.83 100.85 L 605.55 50.43" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 201.70" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 277.34" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 742.26 278.77 L 782.71 352.98" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 285.24 L 149.21 216.58" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 285.24 L 149.21 292.21" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/><path class="bg-edge" d="M 250.08 291.96 L 149.21 367.85" stroke="#999" stroke-width="1.3" fill="none" marker-end="url(#bgArrow)"/>
+      </g>
+      <g id="foreground-arrows">
+        <path id="a1" class="arrow " d="M 350.84 673.47 L 355.65 623.05" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-a1)" style="--len:50.65;"/><circle r="5" fill="#3b6fd6" id="dot-a1" class="dot" style="offset-path: path('M 350.84 673.47 L 355.65 623.05');"/><path id="a2" class="arrow " d="M 340.65 572.62 L 335.84 483.79" stroke="#3b6fd6" stroke-width="2.4" fill="none" marker-end="url(#head-a2)" style="--len:88.96;"/><circle r="5" fill="#3b6fd6" id="dot-a2" class="dot" style="offset-path: path('M 340.65 572.62 L 335.84 483.79');"/><path id="a3" class="arrow " d="M 403.68 443.45 L 608.89 443.45" stroke="#8b5cf6" stroke-width="2.4" fill="none" marker-end="url(#head-a3)" style="--len:205.21;"/><circle r="5" fill="#8b5cf6" id="dot-a3" class="dot" style="offset-path: path('M 403.68 443.45 L 608.89 443.45');"/><path id="a4" class="arrow arrow-dash" d="M 365.84 483.79 L 370.65 572.62" stroke="#d79b00" stroke-width="2.4" fill="none" marker-end="url(#head-a4)" style="--len:88.96;"/><circle r="5" fill="#d79b00" id="dot-a4" class="dot" style="offset-path: path('M 365.84 483.79 L 370.65 572.62');"/><path id="a5" class="arrow " d="M 413.29 592.79 L 661.73 483.79" stroke="#d79b00" stroke-width="2.4" fill="none" marker-end="url(#head-a5)" style="--len:271.30;"/><circle r="5" fill="#d79b00" id="dot-a5" class="dot" style="offset-path: path('M 413.29 592.79 L 661.73 483.79');"/>
+      </g>
+      <g id="foreground-nodes">
+        <g id="hl-31" class="hl-node" style="transform-origin:350.84px 698.69px;"><circle cx="350.84" cy="681.54" r="8.07" fill="none" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="689.61" x2="350.84" y2="704.74" stroke="#333" stroke-width="1.6"/><line x1="336.43" y1="693.40" x2="365.25" y2="693.40" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="336.43" y2="723.90" stroke="#333" stroke-width="1.6"/><line x1="350.84" y1="704.74" x2="365.25" y2="723.90" stroke="#333" stroke-width="1.6"/><text x="350.84" y="737.90" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Priya</text></g><g id="hl-32" class="hl-node" style="transform-origin:355.65px 597.84px;"><rect x="298.00" y="572.62" width="115.29" height="50.43" fill="#0050ef" stroke="#001DBC" stroke-width="1.3"/><text text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="355.65" y="600.99">FIU</tspan></text></g><g id="hl-9" class="hl-node" style="transform-origin:350.84px 443.45px;"><rect x="298.00" y="430.00" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="445.70">AA-4 Core</tspan></text></g><g id="hl-10" class="hl-node" style="transform-origin:350.84px 470.34px;"><rect x="298.00" y="456.90" width="105.68" height="26.89" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="350.84" y="466.94">AA-4 GW</tspan><tspan x="350.84" y="477.57">(L-AA)</tspan></text></g><g id="hl-7" class="hl-node" style="transform-origin:661.73px 443.45px;"><rect x="608.89" y="430.00" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="10" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="445.70">AA-3 Core</tspan></text></g><g id="hl-8" class="hl-node" style="transform-origin:661.73px 470.34px;"><rect x="608.89" y="456.90" width="105.68" height="26.89" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/><text text-anchor="middle" font-size="8.5" font-weight="500" fill="#333333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="661.73" y="466.94">AA-3 GW</tspan><tspan x="661.73" y="477.57">(C-AA)</tspan></text></g>
+      </g>
+      <g id="edge-labels">
+        <g id="label-a2" class="edge-label"><rect x="140.00" y="505.00" width="185.00" height="41.15" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#3b6fd6" stroke-width="1"/><text text-anchor="end" font-size="8.5" font-weight="600" fill="#333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="315.00" y="514.77">Priya at the FIU and trying to</tspan><tspan x="315.00" y="525.82">discover which is her ‘Customer</tspan><tspan x="315.00" y="536.87">AA’, where she is registered</tspan></text></g><g id="label-a4" class="edge-label"><rect x="372.00" y="510.00" width="150.00" height="30.10" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#d79b00" stroke-width="1"/><text text-anchor="start" font-size="8.5" font-weight="600" fill="#333" font-family="Segoe UI, Helvetica, Arial, sans-serif"><tspan x="380.00" y="519.77">Redirect Priya (via FIU)</tspan><tspan x="380.00" y="530.82">to AA-3 where she is registered</tspan></text></g>
+      </g>
+    </svg>
+  </div>
+  <div class="caption-box">
+    <div id="cap-step0" class="caption">① Priya connects to FIU and queries L-AA for her account</div><div id="cap-step1" class="caption">② L-AA finds the account in AA-3 and redirects the FIU to connect to AA-3 (C-AA)</div>
+  </div>
+  <div class="legend">
+    <span><i class="dotline" style="border-color:#3b6fd6;"></i>User / FIU request</span>
+    <span><i class="dotline" style="border-color:#8b5cf6;"></i>Cross-AA discovery</span>
+    <span><i class="dotline" style="border-color:#d79b00;"></i>Redirect &amp; connect to C-AA</span>
+  </div>
+</div>
+<script>
+  function playOnce() {
+    var btn = document.getElementById('playBtn');
+    var els = document.querySelectorAll('.arrow, .dot, .edge-label, .caption, .hl-node');
+    document.body.classList.remove('playing');
+    btn.disabled = true;
+    els.forEach(function(el) { el.style.animation = 'none'; });
+    void document.body.offsetHeight;
+    els.forEach(function(el) { el.style.animation = ''; });
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        document.body.classList.add('playing');
+      });
+    });
+    setTimeout(function() { btn.disabled = false; }, 8000);
+  }
+</script>
+</body>
+</html>

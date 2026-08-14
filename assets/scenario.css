@@ -1,0 +1,56 @@
+/* ==========================================================================
+   scenario.css — shared chrome for the four animated scenario pages
+   (1_Priya…, 2_discovery…, 3_consent…, 4_data_pull). Layout, header,
+   play button, canvas card, captions and legend live here — edit once,
+   all four pages update. Colors come from assets/theme.css.
+
+   Page-specific bits (caption box height, caption font size, and all the
+   generated SVG animation keyframes) stay inside each page's own <style>.
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--scenario-bg);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--scenario-text);
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 20px 16px 28px; }
+.header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+h1 { font-size: 16.5px; font-weight: 600; margin: 0 0 2px; color: var(--scenario-heading); }
+.subtitle { font-size: 12.5px; color: var(--scenario-muted); margin-bottom: 12px; }
+.canvas { position: relative; background: var(--scenario-canvas-bg); border: 1px solid var(--scenario-canvas-border); border-radius: 10px; padding: 8px; }
+svg { width: 100%; height: auto; display: block; }
+.bg-node { opacity: 0.22; }
+.bg-edge { opacity: 0.18; }
+.edge-label { opacity: 0; }
+.caption-box { position: relative; margin-top: 10px; }
+.caption {
+  position: absolute; left: 0; top: 0; width: 100%;
+  text-align: center; font-weight: 600;
+  color: var(--scenario-heading);
+  background: var(--scenario-caption-bg);
+  border: 1px solid var(--scenario-caption-border);
+  border-radius: 8px;
+  opacity: 0;
+}
+.dot { offset-distance: 0%; opacity: 0; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; color: var(--scenario-legend-text); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dotline { width: 20px; height: 0; border-top: 3px solid; display: inline-block; }
+
+/* Animations stay paused until the Play button adds body.playing */
+.arrow, .dot, .edge-label, .caption, .hl-node { animation-play-state: paused; }
+body.playing .arrow, body.playing .dot, body.playing .edge-label, body.playing .caption, body.playing .hl-node {
+  animation-play-state: running;
+}
+
+button#playBtn {
+  border: 1px solid var(--btn-bg); background: var(--btn-bg); color: var(--btn-text);
+  font-size: 13px; font-weight: 600;
+  padding: 7px 16px; border-radius: 6px; cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+button#playBtn:hover { background: var(--btn-bg-hover); }
+button#playBtn:active { transform: translateY(1px); }
+button#playBtn:disabled { opacity: 0.6; cursor: default; }

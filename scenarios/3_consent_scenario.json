@@ -3,13 +3,13 @@
   "duration_s": 36,
   "arrows": [
     {
-      "id": "c1",
+      "id": "c1a",
       "flow": "request",
-      "d": "M 413.29 587.75 L 630.03 483.79",
+      "d": "M 298.00 580.00 L 278.00 580.00 L 278.00 436.00 L 298.00 436.00",
       "width": 2.4,
       "dashed": false,
       "draw": {
-        "start": 0,
+        "start": 0.0,
         "end": 1.44,
         "fade": 0.072,
         "dim": {
@@ -25,11 +25,34 @@
       },
       "label": [
         {
-          "show": 0,
-          "hide": 1.6596,
+          "show": 0.0,
+          "hide": 3.456,
           "fade": 0.072
         }
-      ]
+      ],
+      "label_id": "label-c1"
+    },
+    {
+      "id": "c1b",
+      "flow": "request",
+      "d": "M 403.68 436.00 L 608.89 462.00",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 1.8,
+        "end": 3.24,
+        "fade": 0.072,
+        "dim": {
+          "at": 3.456,
+          "to": 0
+        }
+      },
+      "dot": {
+        "start": 1.908,
+        "end": 3.24,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      }
     },
     {
       "id": "c2",
@@ -119,9 +142,9 @@
       ]
     },
     {
-      "id": "c5",
+      "id": "c5a",
       "flow": "amber2",
-      "d": "M 651.17 483.79 L 384.47 572.62",
+      "d": "M 608.89 478.00 L 403.68 448.00",
       "width": 2.4,
       "dashed": false,
       "draw": {
@@ -142,10 +165,33 @@
       "label": [
         {
           "show": 14.4,
-          "hide": 16.0596,
+          "hide": 17.856,
           "fade": 0.072
         }
-      ]
+      ],
+      "label_id": "label-c5"
+    },
+    {
+      "id": "c5b",
+      "flow": "amber2",
+      "d": "M 298.00 448.00 L 262.00 448.00 L 262.00 590.00 L 298.00 590.00",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 16.2,
+        "end": 17.64,
+        "fade": 0.072,
+        "dim": {
+          "at": 17.856,
+          "to": 0
+        }
+      },
+      "dot": {
+        "start": 16.308,
+        "end": 17.64,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      }
     },
     {
       "id": "c6a",
@@ -301,9 +347,9 @@
       ]
     },
     {
-      "id": "c9",
+      "id": "c9a",
       "flow": "request",
-      "d": "M 355.65 572.62 L 672.30 483.79",
+      "d": "M 298.00 600.00 L 286.00 600.00 L 286.00 440.00 L 298.00 440.00",
       "width": 2.4,
       "dashed": false,
       "draw": {
@@ -324,15 +370,38 @@
       "label": [
         {
           "show": 28.8,
-          "hide": 30.4596,
+          "hide": 32.256,
           "fade": 0.072
         }
-      ]
+      ],
+      "label_id": "label-c9"
     },
     {
-      "id": "c10",
+      "id": "c9b",
+      "flow": "request",
+      "d": "M 403.68 440.00 L 608.89 468.00",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 30.6,
+        "end": 32.04,
+        "fade": 0.072,
+        "dim": {
+          "at": 32.256,
+          "to": 0
+        }
+      },
+      "dot": {
+        "start": 30.708,
+        "end": 32.04,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      }
+    },
+    {
+      "id": "c10a",
       "flow": "cyan",
-      "d": "M 693.44 483.79 L 326.83 572.62",
+      "d": "M 608.89 474.00 L 403.68 452.00",
       "width": 2.4,
       "dashed": false,
       "draw": {
@@ -353,10 +422,33 @@
       "label": [
         {
           "show": 32.4,
-          "hide": 34.0596,
+          "hide": 35.856,
           "fade": 0.072
         }
-      ]
+      ],
+      "label_id": "label-c10"
+    },
+    {
+      "id": "c10b",
+      "flow": "cyan",
+      "d": "M 298.00 452.00 L 270.00 452.00 L 270.00 610.00 L 298.00 610.00",
+      "width": 2.4,
+      "dashed": false,
+      "draw": {
+        "start": 34.2,
+        "end": 35.64,
+        "fade": 0.072,
+        "dim": {
+          "at": 35.856,
+          "to": 0
+        }
+      },
+      "dot": {
+        "start": 34.308,
+        "end": 35.64,
+        "fade_in": 0.072,
+        "fade_out": 0.108
+      }
     }
   ],
   "glows": {
@@ -376,6 +468,27 @@
         {
           "on": 28.8,
           "off": 36,
+          "ramp": 0.54
+        }
+      ],
+      "scale": 1.1
+    },
+    "hl-9": {
+      "color": "var(--dgm-laa-stroke)",
+      "windows": [
+        {
+          "on": 0.0,
+          "off": 3.6,
+          "ramp": 0.54
+        },
+        {
+          "on": 14.4,
+          "off": 18.0,
+          "ramp": 0.54
+        },
+        {
+          "on": 28.8,
+          "off": 36.0,
           "ramp": 0.54
         }
       ],
@@ -462,7 +575,7 @@
   "captions": [
     {
       "id": "cap-top0",
-      "text": "① FIU requests consent — /Consent",
+      "text": "① FIU 4 requests consent through its L-AA, AA-4 — /Consent",
       "windows": [
         {
           "show": 0,
@@ -506,7 +619,7 @@
     },
     {
       "id": "cap-top4",
-      "text": "⑤ AA-3 notifies the FIU directly — /Consent/Notification",
+      "text": "⑤ AA-3 notifies the FIU back through AA-4 — /Consent/Notification",
       "windows": [
         {
           "show": 14.4,
@@ -550,7 +663,7 @@
     },
     {
       "id": "cap-top8",
-      "text": "⑨ FIU fetches the consent artefact — /Consent/fetch",
+      "text": "⑨ FIU fetches the consent artefact through AA-4 — /Consent/fetch",
       "windows": [
         {
           "show": 28.8,
@@ -561,7 +674,7 @@
     },
     {
       "id": "cap-top9",
-      "text": "⑩ AA-3 returns the consent artefact to the FIU",
+      "text": "⑩ AA-3 returns the consent artefact to the FIU via AA-4",
       "windows": [
         {
           "show": 32.4,

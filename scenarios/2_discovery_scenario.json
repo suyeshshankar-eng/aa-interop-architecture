@@ -1,6 +1,6 @@
 {
   "page": "2_discovery_scenario.html",
-  "duration_s": 10.0,
+  "duration_s": 10,
   "arrows": [
     {
       "id": "s1",
@@ -9,7 +9,7 @@
       "width": 2.4,
       "dashed": false,
       "draw": {
-        "start": 0.0,
+        "start": 0,
         "end": 0.5,
         "fade": 0.03
       },
@@ -21,7 +21,7 @@
       },
       "label": [
         {
-          "show": 0.0,
+          "show": 0,
           "hide": null,
           "fade": 0.03
         }
@@ -30,17 +30,17 @@
     {
       "id": "s2a",
       "flow": "green",
-      "d": "M 661.73 456.90 L 451.83 127.74",
+      "d": "M 661.73 456.9 L 504.67 147.38",
       "width": 2.4,
       "dashed": false,
       "draw": {
         "start": 2.5,
-        "end": 3.0,
+        "end": 3,
         "fade": 0.03
       },
       "dot": {
         "start": 2.55,
-        "end": 3.0,
+        "end": 3,
         "fade_in": 0.03,
         "fade_out": 0.06
       },
@@ -84,7 +84,7 @@
       "width": 2.4,
       "dashed": false,
       "draw": {
-        "start": 5.0,
+        "start": 5,
         "end": 5.5,
         "fade": 0.03
       },
@@ -96,7 +96,7 @@
       },
       "label": [
         {
-          "show": 5.0,
+          "show": 5,
           "hide": null,
           "fade": 0.03
         }
@@ -135,12 +135,12 @@
       "dashed": false,
       "draw": {
         "start": 7.5,
-        "end": 8.0,
+        "end": 8,
         "fade": 0.03
       },
       "dot": {
         "start": 7.55,
-        "end": 8.0,
+        "end": 8,
         "fade_in": 0.03,
         "fade_out": 0.06
       },
@@ -183,7 +183,7 @@
       "color": "var(--dgm-ink)",
       "windows": [
         {
-          "on": 0.0,
+          "on": 0,
           "off": 2.5,
           "ramp": 0.2
         }
@@ -195,7 +195,7 @@
       "windows": [
         {
           "on": 2.5,
-          "off": 5.0,
+          "off": 5,
           "ramp": 0.2
         }
       ],
@@ -206,7 +206,7 @@
       "windows": [
         {
           "on": 3.75,
-          "off": 5.0,
+          "off": 5,
           "ramp": 0.2
         }
       ],
@@ -216,7 +216,7 @@
       "color": "var(--dgm-aa-gw-stroke)",
       "windows": [
         {
-          "on": 5.0,
+          "on": 5,
           "off": 7.5,
           "ramp": 0.2
         }
@@ -239,7 +239,7 @@
       "windows": [
         {
           "on": 7.5,
-          "off": 10.0,
+          "off": 10,
           "ramp": 0.2
         }
       ],
@@ -250,7 +250,7 @@
       "windows": [
         {
           "on": 8.75,
-          "off": 10.0,
+          "off": 10,
           "ramp": 0.2
         }
       ],
@@ -263,7 +263,7 @@
       "text": "<div>① Priya uses AA to discover her accounts",
       "windows": [
         {
-          "show": 0.0,
+          "show": 0,
           "hide": 2.5,
           "fade": 0.2
         }
@@ -275,7 +275,7 @@
       "windows": [
         {
           "show": 2.5,
-          "hide": 5.0,
+          "hide": 5,
           "fade": 0.2
         }
       ]
@@ -285,7 +285,7 @@
       "text": "<div>③ AA-3 asks AA-2 to discover Priya’s accounts",
       "windows": [
         {
-          "show": 5.0,
+          "show": 5,
           "hide": 7.5,
           "fade": 0.2
         }
@@ -297,7 +297,7 @@
       "windows": [
         {
           "show": 7.5,
-          "hide": 10.0,
+          "hide": 10,
           "fade": 0.2
         }
       ]
